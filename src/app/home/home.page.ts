@@ -1,92 +1,58 @@
-import { Component, ChangeDetectorRef, inject } from '@angular/core';
-import { PexelsService } from '../services/pexels';
-import { FavoritosService } from '../services/favoritos';
+import { Component, OnInit } from '@angular/core';
+
+import { DataService, Item } from '../services/data';
+import { Router } from '@angular/router';
+import { AlertController } from '@ionic/angular';
 
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
-  standalone: false
+  standalone: false,
 })
-export class HomePage {
+export class HomePage implements OnInit {
 
-  private pexels = inject(PexelsService);
-  private cdr = inject(ChangeDetectorRef);
+  items: Item[] = [];
 
-  busca = '';
-  fotos: any[] = [];
-  fotoSelecionada: any = null;
+  constructor(
+    private dataService: DataService,
+    private router: Router,
+    private alertController: AlertController
+  ) {}
 
-  private favoritosService = inject(FavoritosService);
-
-  favoritar(foto: any) {
-
-    const existe = this.favoritosService.favoritos.some(
-      item => item.id === foto.id
-    );
-
-    if (existe) {
-
-      this.favoritosService.favoritos =
-        this.favoritosService.favoritos.filter(
-          item => item.id !== foto.id
-        );
-
-    } else {
-
-      this.favoritosService.favoritos = [
-        ...this.favoritosService.favoritos,
-        foto
-      ];
-
-    }
-
-    this.cdr.markForCheck();
-  }
-
-  pesquisar() {
-
-    const termo = this.busca.trim();
-
-    console.log('PESQUISANDO:', termo);
-
-    if (!termo) {
-      return;
-    }
-
-    this.pexels.buscarFotos(termo).subscribe({
-
-      next: (resultado) => {
-
-        console.log('RESULTADO:', resultado);
-
-        this.fotos = resultado.photos;
-
-        this.cdr.markForCheck();
-
-      },
-
-      error: (erro) => {
-        console.error('ERRO:', erro);
-      }
-
+  ngOnInit() {
+    this.dataService.getItems().subscribe(res => {
+      this.items = res;
     });
   }
 
-  abrirFoto(foto: any) {
-
-    this.fotoSelecionada = foto;
-
-    this.cdr.markForCheck();
-
+  addItem() {
+    this.router.navigateByUrl('/item-detail');
   }
 
-  fecharFoto() {
-
-    this.fotoSelecionada = null;
-
-    this.cdr.markForCheck();
-
+  editItem(item: Item) {
+    this.router.navigateByUrl(`/item-detail/${item.id}`);
   }
 
+  async deleteItem(id: string) {
+    const alert = await this.alertController.create({
+      header: 'Confirmar Exclusão',
+      message: 'Tem certeza que deseja excluir?',
+      buttons: [
+        {
+          text: 'Cancelar',
+          role: 'cancel',
+          cssClass: 'secondary'
+        },
+        {
+          text: 'Excluir',
+          handler: () => {
+            this.dataService.deleteItem(id);
+          },
+        },
+      ],
+    });
+
+    await alert.present();
+  }
 }
