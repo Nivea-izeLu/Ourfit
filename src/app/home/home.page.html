@@ -1,84 +1,38 @@
-<ion-toolbar>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>
+      meus itens
+    </ion-title>
 
-  <ion-title>Fotos Pexels</ion-title>
-
-  <ion-buttons slot="end">
-
-    <ion-button routerLink="/favoritos">
-      ❤️
-    </ion-button>
-
-  </ion-buttons>
-
-</ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button (click)="addItem()">
+        <ion-icon name="add"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
 
 <ion-content class="ion-padding">
 
-  <ion-searchbar
-    [(ngModel)]="busca"
-    placeholder="Digite o que deseja pesquisar"
-    (keyup.enter)="pesquisar()">
-  </ion-searchbar>
+  <ion-list>
+    <ion-item *ngIf="items.length === 0">
+      <ion-label>Nenhum item cadastrado ainda</ion-label>
+    </ion-item>
 
-  <ion-button
-    expand="block"
-    (click)="pesquisar()">
-    Buscar fotos
-  </ion-button>
+    <ion-item-sliding *ngFor="let item of items">
+      <ion-item lines="full" button (click)="editItem(item)">
+        <ion-label>
+          <h2>{{ item.name }}</h2>
+          <p>{{ item.description }}</p>
+        </ion-label>
+      </ion-item>
 
-  <div class="galeria">
-
-  @for (foto of fotos; track foto.id) {
-
-    <div
-      class="foto"
-      (click)="abrirFoto(foto)">
-
-      <img
-        [src]="foto.src.medium"
-        [alt]="foto.alt">
-
-    </div>
-
-  }
-
-</div>
-
-@if (fotoSelecionada) {
-
-  <div
-    class="modal-foto"
-    (click)="fecharFoto()">
-
-    <div class="conteudo-modal"
-         (click)="$event.stopPropagation()">
-
-      <img
-        class="foto-grande"
-        [src]="fotoSelecionada.src.large"
-        [alt]="fotoSelecionada.alt">
-
-      <ion-button
-        expand="block"
-        (click)="favoritar(fotoSelecionada)">
-
-        Favoritar
-
-      </ion-button>
-
-      <ion-button
-        expand="block"
-        fill="outline"
-        (click)="fecharFoto()">
-
-        Fechar
-
-      </ion-button>
-
-    </div>
-
-  </div>
-
-}
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="deleteItem(item.id!)">
+          <ion-icon slot="icon-only" name="trash"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
 
 </ion-content>
