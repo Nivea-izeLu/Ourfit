@@ -10,7 +10,7 @@ export class PexelsService {
 
   private apiUrl = 'https://api.pexels.com/v1/search';
 
-  private apiKey = 'PEXELS_API_KEY';
+  private apiKey = 'j72cgfc3YH0UJbIXbN66FpsAPcCjhn2o6gxM2hrORvaHt9nTHSAqHmW3';
 
   buscarFotos(query: string, page: number = 1) {
 
