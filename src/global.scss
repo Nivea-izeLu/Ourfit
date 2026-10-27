@@ -60,3 +60,32 @@ ion-router-outlet {
   font-weight: 600 !important;
   font-size: 15px !important;
 }
+.acoes {
+  ion-button {
+    height: 48px;
+    margin: 0 0 12px;
+    font-weight: 600;
+    text-transform: none;
+    font-size: 14px;
+  }
+
+  .btn-entrar {
+    --background: linear-gradient(90deg, #7c4dff, #a88bff);
+    --border-radius: 12px;
+    --box-shadow: none;
+  }
+
+  .btn-criar {
+    --color: #fff;
+    --border-color: rgba(255, 255, 255, 0.4);
+    --border-radius: 12px;
+    --background: rgba(255, 255, 255, 0.05);
+  }
+
+  .termos {
+    text-align: center;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 8px;
+  }
+}
