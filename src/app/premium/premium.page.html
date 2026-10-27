@@ -1,0 +1,39 @@
+<ion-content [fullscreen]="true" class="premium-content">
+  <div class="topo">
+    <button class="circulo" (click)="voltar()">
+      <ion-icon name="arrow-back"></ion-icon>
+    </button>
+    <span class="titulo">OurFit Premium</span>
+  </div>
+
+  <div class="card-plano">
+    <ion-icon name="star" class="estrela"></ion-icon>
+    <h1>OurFit</h1>
+    <div class="preco">
+      <span class="reais">R$</span>
+      <span class="valor">14,90</span>
+      <span class="mes">/mês</span>
+    </div>
+  </div>
+
+  <div class="tabela">
+    <div class="linha cabecalho">
+      <span class="col-nome">Recurso</span>
+      <span class="col-free">Gratuito</span>
+      <span class="col-pro">Pro</span>
+    </div>
+    <div class="linha" *ngFor="let r of recursos">
+      <span class="col-nome">{{ r.nome }}</span>
+      <span class="col-free">
+        <ion-icon *ngIf="r.gratuito" name="checkmark"></ion-icon>
+        <span *ngIf="!r.gratuito" class="traco">—</span>
+      </span>
+      <span class="col-pro">
+        <ion-icon name="checkmark"></ion-icon>
+      </span>
+    </div>
+  </div>
+
+  <button class="assinar" (click)="assinar()">Assinar Premium</button>
+  <button class="avatar" (click)="verAvatar()">Ver Avatar Virtual</button>
+</ion-content>

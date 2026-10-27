@@ -25,7 +25,19 @@ const routes: Routes = [
     path: "",
     redirectTo: "tabs/home",
     pathMatch: "full",
+  },  {
+    path: 'calendario',
+    loadChildren: () => import('./calendario/calendario.module').then( m => m.CalendarioPageModule)
   },
+  {
+    path: 'premium',
+    loadChildren: () => import('./premium/premium.module').then( m => m.PremiumPageModule)
+  },
+  {
+    path: 'pecas-sem-uso',
+    loadChildren: () => import('./pecas-sem-uso/pecas-sem-uso.module').then( m => m.PecasSemUsoPageModule)
+  },
+
 ];
 
 @NgModule({
