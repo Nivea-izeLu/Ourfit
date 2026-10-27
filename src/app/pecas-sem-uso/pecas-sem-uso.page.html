@@ -1,0 +1,38 @@
+<ion-content [fullscreen]="true">
+  <div class="header">
+    <button class="btn-voltar" (click)="voltar()">
+      <ion-icon name="arrow-back"></ion-icon>
+    </button>
+    <div>
+      <h1>Peças sem uso</h1>
+      <p>Selecione e gere um look novo</p>
+    </div>
+  </div>
+
+  <div class="conteudo">
+    <span class="contador">{{ totalSelecionadas }} selecionadas</span>
+
+    <div class="grid">
+      <div class="card" *ngFor="let peca of pecas"
+           [class.ativo]="peca.selecionada" (click)="alternar(peca)">
+        <div class="foto">
+          <img [src]="peca.imagem" [alt]="peca.nome" (error)="imagemErro($event)" />
+          <span class="check" *ngIf="peca.selecionada">
+            <ion-icon name="checkmark"></ion-icon>
+          </span>
+        </div>
+        <div class="info">
+          <strong>{{ peca.nome }}</strong>
+          <small>{{ peca.categoria }} · sem uso há +30 dias</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rodape" *ngIf="totalSelecionadas > 0">
+    <button class="btn-gerar" (click)="gerarLook()">
+      <ion-icon name="sparkles"></ion-icon>
+      Gerar look ({{ totalSelecionadas }})
+    </button>
+  </div>
+</ion-content>

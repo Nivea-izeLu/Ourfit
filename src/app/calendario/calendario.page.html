@@ -1,0 +1,50 @@
+<ion-header class="ion-no-border">
+  <div class="topo">
+<button class="circulo" (click)="voltar()">
+  <ion-icon name="arrow-back"></ion-icon>
+</button>
+    <button class="circulo"><ion-icon name="chevron-back"></ion-icon></button>
+    <h1>Agosto 2026</h1>
+    <button class="circulo"><ion-icon name="chevron-forward"></ion-icon></button>
+    <button class="circulo"><ion-icon name="add"></ion-icon></button>
+  </div>
+</ion-header>
+
+<ion-content>
+  <div class="card calendario">
+    <div class="semana">
+      <span *ngFor="let d of semana">{{ d }}</span>
+    </div>
+    <div class="dias">
+      <span *ngFor="let dia of dias"
+            [class.selecionado]="dia === 14"
+            [class.evento]="dia === 17 || dia === 22">
+        {{ dia }}
+      </span>
+    </div>
+  </div>
+
+  <div class="card compromisso">
+    <div class="linha">
+      <span class="bolinha"></span>
+      <strong>Reunião cliente</strong>
+      <span class="hora">09:00</span>
+    </div>
+    <p>Look: <span class="roxo">Minimalista Clean</span></p>
+    <div class="botoes">
+      <button class="btn principal">Ver look</button>
+      <button class="btn editar">Editar</button>
+      <button class="btn excluir">Excluir</button>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <nav class="abas">
+    <a routerLink="/home" class="ativo"><ion-icon name="home-outline"></ion-icon>Início</a>
+    <a><ion-icon name="shirt-outline"></ion-icon>Guarda-roupa</a>
+    <a><ion-icon name="star-outline"></ion-icon>Looks</a>
+    <a><ion-icon name="compass-outline"></ion-icon>Explore</a>
+    <a><ion-icon name="person-outline"></ion-icon>Perfil</a>
+  </nav>
+</ion-footer>

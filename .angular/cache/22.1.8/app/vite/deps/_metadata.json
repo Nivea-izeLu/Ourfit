@@ -1,0 +1,558 @@
+{
+  "hash": "3ba72e7d",
+  "configHash": "d6be5b1b",
+  "lockfileHash": "8b3f3496",
+  "browserHash": "a3a06765",
+  "optimized": {
+    "@angular/common": {
+      "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
+      "file": "@angular_common.js",
+      "fileHash": "09fa5878",
+      "needsInterop": false
+    },
+    "@angular/core": {
+      "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "837c1446",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "b5bc9496",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "3e7fc5ce",
+      "needsInterop": false
+    },
+    "@angular/router": {
+      "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
+      "file": "@angular_router.js",
+      "fileHash": "7934699c",
+      "needsInterop": false
+    },
+    "@ionic/angular": {
+      "src": "../../../../../../node_modules/@ionic/angular/dist/standalone/index.js",
+      "file": "@ionic_angular.js",
+      "fileHash": "5f4c3aa4",
+      "needsInterop": false
+    },
+    "@ionic/angular/lazy": {
+      "src": "../../../../../../node_modules/@ionic/angular/dist/lazy/index.js",
+      "file": "@ionic_angular_lazy.js",
+      "fileHash": "34a277a9",
+      "needsInterop": false
+    },
+    "firebase/app": {
+      "src": "../../../../../../node_modules/firebase/app/dist/esm/index.esm.js",
+      "file": "firebase_app.js",
+      "fileHash": "bbf80676",
+      "needsInterop": false
+    },
+    "firebase/firestore": {
+      "src": "../../../../../../node_modules/firebase/firestore/dist/esm/index.esm.js",
+      "file": "firebase_firestore.js",
+      "fileHash": "3b252bc3",
+      "needsInterop": false
+    },
+    "ionicons": {
+      "src": "../../../../../../node_modules/ionicons/dist/index.js",
+      "file": "ionicons.js",
+      "fileHash": "1593f9d2",
+      "needsInterop": false
+    },
+    "ionicons/icons": {
+      "src": "../../../../../../node_modules/ionicons/icons/index.mjs",
+      "file": "ionicons_icons.js",
+      "fileHash": "290abc1e",
+      "needsInterop": false
+    },
+    "rxjs": {
+      "src": "../../../../../../node_modules/rxjs/dist/esm5/index.js",
+      "file": "rxjs.js",
+      "fileHash": "554beb3f",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "animation-DRatc9mc-vK5A3Pb3": {
+      "file": "animation-DRatc9mc-vK5A3Pb3.js",
+      "isDynamicEntry": false
+    },
+    "attribute-controller-BrbFqJRn-CPUrX8C4": {
+      "file": "attribute-controller-BrbFqJRn-CPUrX8C4.js",
+      "isDynamicEntry": false
+    },
+    "button-active-Cn0mS9NP-DUqJeG4r": {
+      "file": "button-active-Cn0mS9NP-DUqJeG4r.js",
+      "isDynamicEntry": false
+    },
+    "capacitor-DOXE6jIG-BuVqIs1o": {
+      "file": "capacitor-DOXE6jIG-BuVqIs1o.js",
+      "isDynamicEntry": false
+    },
+    "common-B5GEZwXI": {
+      "file": "common-B5GEZwXI.js",
+      "isDynamicEntry": false
+    },
+    "compare-with-utils-sObYyvOy-PfxWXB4Z": {
+      "file": "compare-with-utils-sObYyvOy-PfxWXB4Z.js",
+      "isDynamicEntry": false
+    },
+    "config-DWCzVL3Y-CxfCWjLC": {
+      "file": "config-DWCzVL3Y-CxfCWjLC.js",
+      "isDynamicEntry": false
+    },
+    "core-CL3afZLG": {
+      "file": "core-CL3afZLG.js",
+      "isDynamicEntry": false
+    },
+    "cubic-bezier-hHmYLOfE-CQJriwBy": {
+      "file": "cubic-bezier-hHmYLOfE-CQJriwBy.js",
+      "isDynamicEntry": false
+    },
+    "dir-Dojwmvde-JWsS7_L7": {
+      "file": "dir-Dojwmvde-JWsS7_L7.js",
+      "isDynamicEntry": false
+    },
+    "esm5-RuGfJbdS": {
+      "file": "esm5-RuGfJbdS.js",
+      "isDynamicEntry": false
+    },
+    "focus-visible-BmVRXR1y-BtHv7wfJ": {
+      "file": "focus-visible-BmVRXR1y-BtHv7wfJ.js",
+      "isDynamicEntry": true
+    },
+    "format-Cd2aRger-FVy7_DS4": {
+      "file": "format-Cd2aRger-FVy7_DS4.js",
+      "isDynamicEntry": false
+    },
+    "framework-delegate-Dyvjs63n-CEX3wTxP": {
+      "file": "framework-delegate-Dyvjs63n-CEX3wTxP.js",
+      "isDynamicEntry": false
+    },
+    "gesture-controller-B_gJaBk0-B8pQAih_": {
+      "file": "gesture-controller-B_gJaBk0-B8pQAih_.js",
+      "isDynamicEntry": false
+    },
+    "haptic-B3RodENJ-MhSfSSLO": {
+      "file": "haptic-B3RodENJ-MhSfSSLO.js",
+      "isDynamicEntry": false
+    },
+    "helpers-D3HlaZqB-DCoQ8fXp": {
+      "file": "helpers-D3HlaZqB-DCoQ8fXp.js",
+      "isDynamicEntry": false
+    },
+    "index-65Eftz2j-E91Xfn57": {
+      "file": "index-65Eftz2j-E91Xfn57.js",
+      "isDynamicEntry": false
+    },
+    "index-B2E_HqxY-4nDHzZh9": {
+      "file": "index-B2E_HqxY-4nDHzZh9.js",
+      "isDynamicEntry": false
+    },
+    "index-BBArCvE7-C-GIzQXC": {
+      "file": "index-BBArCvE7-C-GIzQXC.js",
+      "isDynamicEntry": false
+    },
+    "index-BcTd8Van-Bcw-cyct": {
+      "file": "index-BcTd8Van-Bcw-cyct.js",
+      "isDynamicEntry": true
+    },
+    "index-BmLuEdV7-B8ieQZPS": {
+      "file": "index-BmLuEdV7-B8ieQZPS.js",
+      "isDynamicEntry": false
+    },
+    "index-BvabGprD-DxcnQO2v": {
+      "file": "index-BvabGprD-DxcnQO2v.js",
+      "isDynamicEntry": false
+    },
+    "index-C3hi0PAx-CXn6OI3i": {
+      "file": "index-C3hi0PAx-CXn6OI3i.js",
+      "isDynamicEntry": false
+    },
+    "index-Ci0c0wtC-DIXCLWM7": {
+      "file": "index-Ci0c0wtC-DIXCLWM7.js",
+      "isDynamicEntry": false
+    },
+    "index.esm-DNFFyVpL": {
+      "file": "index.esm-DNFFyVpL.js",
+      "isDynamicEntry": false
+    },
+    "input-shims-pdb7CjZn-BR0uZpjt": {
+      "file": "input-shims-pdb7CjZn-BR0uZpjt.js",
+      "isDynamicEntry": true
+    },
+    "input.utils-DTipZVu0-BMde7tGr": {
+      "file": "input.utils-DTipZVu0-BMde7tGr.js",
+      "isDynamicEntry": false
+    },
+    "ion-accordion_2.entry-CzqA_Y6Z": {
+      "file": "ion-accordion_2.entry-CzqA_Y6Z.js",
+      "isDynamicEntry": true
+    },
+    "ion-action-sheet.entry-1ExIJ2Ay": {
+      "file": "ion-action-sheet.entry-1ExIJ2Ay.js",
+      "isDynamicEntry": true
+    },
+    "ion-alert.entry-DrVhBap3": {
+      "file": "ion-alert.entry-DrVhBap3.js",
+      "isDynamicEntry": true
+    },
+    "ion-app_8.entry-XJSwX8YO": {
+      "file": "ion-app_8.entry-XJSwX8YO.js",
+      "isDynamicEntry": true
+    },
+    "ion-avatar_3.entry-DcyrvR8S": {
+      "file": "ion-avatar_3.entry-DcyrvR8S.js",
+      "isDynamicEntry": true
+    },
+    "ion-back-button.entry-Bl4e8U64": {
+      "file": "ion-back-button.entry-Bl4e8U64.js",
+      "isDynamicEntry": true
+    },
+    "ion-backdrop.entry-BRR4ev3w": {
+      "file": "ion-backdrop.entry-BRR4ev3w.js",
+      "isDynamicEntry": true
+    },
+    "ion-breadcrumb_2.entry-BWUAaGI8": {
+      "file": "ion-breadcrumb_2.entry-BWUAaGI8.js",
+      "isDynamicEntry": true
+    },
+    "ion-button_2.entry-D9bYxBg0": {
+      "file": "ion-button_2.entry-D9bYxBg0.js",
+      "isDynamicEntry": true
+    },
+    "ion-card_5.entry-C2Z7du5-": {
+      "file": "ion-card_5.entry-C2Z7du5-.js",
+      "isDynamicEntry": true
+    },
+    "ion-checkbox.entry-WXcsQrv1": {
+      "file": "ion-checkbox.entry-WXcsQrv1.js",
+      "isDynamicEntry": true
+    },
+    "ion-chip.entry-BnLnrqCQ": {
+      "file": "ion-chip.entry-BnLnrqCQ.js",
+      "isDynamicEntry": true
+    },
+    "ion-col_3.entry-WQRpzdzl": {
+      "file": "ion-col_3.entry-WQRpzdzl.js",
+      "isDynamicEntry": true
+    },
+    "ion-datetime-button.entry-CGX4Hgu3": {
+      "file": "ion-datetime-button.entry-CGX4Hgu3.js",
+      "isDynamicEntry": true
+    },
+    "ion-datetime.entry-DXI6QUXk": {
+      "file": "ion-datetime.entry-DXI6QUXk.js",
+      "isDynamicEntry": true
+    },
+    "ion-fab_3.entry-WwRq_m_n": {
+      "file": "ion-fab_3.entry-WwRq_m_n.js",
+      "isDynamicEntry": true
+    },
+    "ion-img.entry-D2iztBcc": {
+      "file": "ion-img.entry-D2iztBcc.js",
+      "isDynamicEntry": true
+    },
+    "ion-infinite-scroll_2.entry-DDAJSqsT": {
+      "file": "ion-infinite-scroll_2.entry-DDAJSqsT.js",
+      "isDynamicEntry": true
+    },
+    "ion-input-otp.entry-CjsHoQ6P": {
+      "file": "ion-input-otp.entry-CjsHoQ6P.js",
+      "isDynamicEntry": true
+    },
+    "ion-input-password-toggle.entry-Bq-FRgcR": {
+      "file": "ion-input-password-toggle.entry-Bq-FRgcR.js",
+      "isDynamicEntry": true
+    },
+    "ion-input.entry-QFW6096H": {
+      "file": "ion-input.entry-QFW6096H.js",
+      "isDynamicEntry": true
+    },
+    "ion-item-option_3.entry-COnEjw60": {
+      "file": "ion-item-option_3.entry-COnEjw60.js",
+      "isDynamicEntry": true
+    },
+    "ion-item_8.entry-lexUyCnc": {
+      "file": "ion-item_8.entry-lexUyCnc.js",
+      "isDynamicEntry": true
+    },
+    "ion-loading.entry-DRCbiSOr": {
+      "file": "ion-loading.entry-DRCbiSOr.js",
+      "isDynamicEntry": true
+    },
+    "ion-menu_3.entry-H9TGNXs1": {
+      "file": "ion-menu_3.entry-H9TGNXs1.js",
+      "isDynamicEntry": true
+    },
+    "ion-modal.entry-BuluX-JU": {
+      "file": "ion-modal.entry-BuluX-JU.js",
+      "isDynamicEntry": true
+    },
+    "ion-nav_2.entry-BN_7MeoQ": {
+      "file": "ion-nav_2.entry-BN_7MeoQ.js",
+      "isDynamicEntry": true
+    },
+    "ion-picker-column-option.entry-w8O8ab7a": {
+      "file": "ion-picker-column-option.entry-w8O8ab7a.js",
+      "isDynamicEntry": true
+    },
+    "ion-picker-column.entry-iOZLfCgh": {
+      "file": "ion-picker-column.entry-iOZLfCgh.js",
+      "isDynamicEntry": true
+    },
+    "ion-picker.entry-2hyfCSb4": {
+      "file": "ion-picker.entry-2hyfCSb4.js",
+      "isDynamicEntry": true
+    },
+    "ion-popover.entry-BQwB3xS9": {
+      "file": "ion-popover.entry-BQwB3xS9.js",
+      "isDynamicEntry": true
+    },
+    "ion-progress-bar.entry-BHjflNby": {
+      "file": "ion-progress-bar.entry-BHjflNby.js",
+      "isDynamicEntry": true
+    },
+    "ion-radio_2.entry-Dh2LCw6G": {
+      "file": "ion-radio_2.entry-Dh2LCw6G.js",
+      "isDynamicEntry": true
+    },
+    "ion-range.entry-BsVf0ykM": {
+      "file": "ion-range.entry-BsVf0ykM.js",
+      "isDynamicEntry": true
+    },
+    "ion-refresher_2.entry-BKbhxt6e": {
+      "file": "ion-refresher_2.entry-BKbhxt6e.js",
+      "isDynamicEntry": true
+    },
+    "ion-reorder_2.entry-Y7pufm1A": {
+      "file": "ion-reorder_2.entry-Y7pufm1A.js",
+      "isDynamicEntry": true
+    },
+    "ion-ripple-effect.entry-MTf5qcAG": {
+      "file": "ion-ripple-effect.entry-MTf5qcAG.js",
+      "isDynamicEntry": true
+    },
+    "ion-route_4.entry-CnOO29u1": {
+      "file": "ion-route_4.entry-CnOO29u1.js",
+      "isDynamicEntry": true
+    },
+    "ion-searchbar.entry-BQDfjWQq": {
+      "file": "ion-searchbar.entry-BQDfjWQq.js",
+      "isDynamicEntry": true
+    },
+    "ion-segment-content.entry-BIsYfS32": {
+      "file": "ion-segment-content.entry-BIsYfS32.js",
+      "isDynamicEntry": true
+    },
+    "ion-segment-view.entry-B5d59XCH": {
+      "file": "ion-segment-view.entry-B5d59XCH.js",
+      "isDynamicEntry": true
+    },
+    "ion-segment_2.entry-4W0lLK1b": {
+      "file": "ion-segment_2.entry-4W0lLK1b.js",
+      "isDynamicEntry": true
+    },
+    "ion-select-modal.entry-DS-u8Mqx": {
+      "file": "ion-select-modal.entry-DS-u8Mqx.js",
+      "isDynamicEntry": true
+    },
+    "ion-select_3.entry-CXkO1MY4": {
+      "file": "ion-select_3.entry-CXkO1MY4.js",
+      "isDynamicEntry": true
+    },
+    "ion-spinner.entry-jPCpDhPN": {
+      "file": "ion-spinner.entry-jPCpDhPN.js",
+      "isDynamicEntry": true
+    },
+    "ion-split-pane.entry-BBemgOly": {
+      "file": "ion-split-pane.entry-BBemgOly.js",
+      "isDynamicEntry": true
+    },
+    "ion-tab-bar_2.entry-0EVsVHAK": {
+      "file": "ion-tab-bar_2.entry-0EVsVHAK.js",
+      "isDynamicEntry": true
+    },
+    "ion-tab_2.entry-CSWBsdZn": {
+      "file": "ion-tab_2.entry-CSWBsdZn.js",
+      "isDynamicEntry": true
+    },
+    "ion-text.entry-Cz9ML6W-": {
+      "file": "ion-text.entry-Cz9ML6W-.js",
+      "isDynamicEntry": true
+    },
+    "ion-textarea.entry-BQKUaF61": {
+      "file": "ion-textarea.entry-BQKUaF61.js",
+      "isDynamicEntry": true
+    },
+    "ion-toast.entry-CYyG3fYD": {
+      "file": "ion-toast.entry-CYyG3fYD.js",
+      "isDynamicEntry": true
+    },
+    "ion-toggle.entry-Yz9fjrs6": {
+      "file": "ion-toggle.entry-Yz9fjrs6.js",
+      "isDynamicEntry": true
+    },
+    "ionic-global-D319UM2i-DyhrTy73": {
+      "file": "ionic-global-D319UM2i-DyhrTy73.js",
+      "isDynamicEntry": false
+    },
+    "ios.transition-CjR-iczx-InNcXYnZ": {
+      "file": "ios.transition-CjR-iczx-InNcXYnZ.js",
+      "isDynamicEntry": false
+    },
+    "item-multiple-inputs-CtLCJNiL-CdK1Wj9c": {
+      "file": "item-multiple-inputs-CtLCJNiL-CdK1Wj9c.js",
+      "isDynamicEntry": false
+    },
+    "keyboard-BPq0DuxS-D0PLYYBL": {
+      "file": "keyboard-BPq0DuxS-D0PLYYBL.js",
+      "isDynamicEntry": true
+    },
+    "keyboard-Fuj-w2n0-B03OB313": {
+      "file": "keyboard-Fuj-w2n0-B03OB313.js",
+      "isDynamicEntry": false
+    },
+    "keyboard-controller-kCdrbtXb-BVZGalbG": {
+      "file": "keyboard-controller-kCdrbtXb-BVZGalbG.js",
+      "isDynamicEntry": false
+    },
+    "lock-controller-B-hirT0v-wdq_Ov9y": {
+      "file": "lock-controller-B-hirT0v-wdq_Ov9y.js",
+      "isDynamicEntry": false
+    },
+    "md.transition-BFmU8zjI-D8wqcR7q": {
+      "file": "md.transition-BFmU8zjI-D8wqcR7q.js",
+      "isDynamicEntry": false
+    },
+    "overlay-control-label-BSQPZ79H-C3sbMJlx": {
+      "file": "overlay-control-label-BSQPZ79H-C3sbMJlx.js",
+      "isDynamicEntry": false
+    },
+    "overlays-D2Bo1FJ7-DoN6uLPe": {
+      "file": "overlays-D2Bo1FJ7-DoN6uLPe.js",
+      "isDynamicEntry": false
+    },
+    "p--8XqAiDn-C2FgWmgZ": {
+      "file": "p--8XqAiDn-C2FgWmgZ.js",
+      "isDynamicEntry": false
+    },
+    "p-BMPN55of-Bt4HbXz4": {
+      "file": "p-BMPN55of-Bt4HbXz4.js",
+      "isDynamicEntry": false
+    },
+    "p-BXD1texH-Bz1VfTk0": {
+      "file": "p-BXD1texH-Bz1VfTk0.js",
+      "isDynamicEntry": false
+    },
+    "p-BjIkK172-BxN_tdr9": {
+      "file": "p-BjIkK172-BxN_tdr9.js",
+      "isDynamicEntry": true
+    },
+    "p-BmVRXR1y-B5jgXKa7": {
+      "file": "p-BmVRXR1y-B5jgXKa7.js",
+      "isDynamicEntry": false
+    },
+    "p-BoK0Zxin-Ci9S2m7d": {
+      "file": "p-BoK0Zxin-Ci9S2m7d.js",
+      "isDynamicEntry": false
+    },
+    "p-CaLdTi8C-D5I7sR0I": {
+      "file": "p-CaLdTi8C-D5I7sR0I.js",
+      "isDynamicEntry": true
+    },
+    "p-D0YpjgON-ChXLmYOV": {
+      "file": "p-D0YpjgON-ChXLmYOV.js",
+      "isDynamicEntry": false
+    },
+    "p-D7-vHX0A-CuagsxSQ": {
+      "file": "p-D7-vHX0A-CuagsxSQ.js",
+      "isDynamicEntry": false
+    },
+    "p-DNT7yQ4z-XXcjltAt": {
+      "file": "p-DNT7yQ4z-XXcjltAt.js",
+      "isDynamicEntry": true
+    },
+    "p-DUE1XLJD-BCcYFSsH": {
+      "file": "p-DUE1XLJD-BCcYFSsH.js",
+      "isDynamicEntry": false
+    },
+    "p-DiqHxuia-BFtR1f4J": {
+      "file": "p-DiqHxuia-BFtR1f4J.js",
+      "isDynamicEntry": false
+    },
+    "p-DrzCm5Hh-mc33GLos": {
+      "file": "p-DrzCm5Hh-mc33GLos.js",
+      "isDynamicEntry": true
+    },
+    "p-ZjP4CjeZ-BnW-oeAv": {
+      "file": "p-ZjP4CjeZ-BnW-oeAv.js",
+      "isDynamicEntry": false
+    },
+    "p-lbvS3btC-DEHdVjzT": {
+      "file": "p-lbvS3btC-DEHdVjzT.js",
+      "isDynamicEntry": false
+    },
+    "p-ls85vUWB-Cr6u7oih": {
+      "file": "p-ls85vUWB-Cr6u7oih.js",
+      "isDynamicEntry": false
+    },
+    "platform-browser-C3UhQim2": {
+      "file": "platform-browser-C3UhQim2.js",
+      "isDynamicEntry": false
+    },
+    "rolldown-runtime-D7D4PA-g": {
+      "file": "rolldown-runtime-D7D4PA-g.js",
+      "isDynamicEntry": false
+    },
+    "router-DRqVG4tn": {
+      "file": "router-DRqVG4tn.js",
+      "isDynamicEntry": false
+    },
+    "routing-99rC8fRm": {
+      "file": "routing-99rC8fRm.js",
+      "isDynamicEntry": false
+    },
+    "select-option-render-m4fqbKrD-DqE8oSK6": {
+      "file": "select-option-render-m4fqbKrD-DqE8oSK6.js",
+      "isDynamicEntry": false
+    },
+    "slot-mutation-controller-B_Gyzsmn-DfPIzUc6": {
+      "file": "slot-mutation-controller-B_Gyzsmn-DfPIzUc6.js",
+      "isDynamicEntry": false
+    },
+    "spinner-configs-D4RIp70E-H9KnQ5S7": {
+      "file": "spinner-configs-D4RIp70E-H9KnQ5S7.js",
+      "isDynamicEntry": false
+    },
+    "status-tap-D3yqZrEP-jbPphstw": {
+      "file": "status-tap-D3yqZrEP-jbPphstw.js",
+      "isDynamicEntry": true
+    },
+    "swipe-back-DDOJz7NH-Ba_pVNYR": {
+      "file": "swipe-back-DDOJz7NH-Ba_pVNYR.js",
+      "isDynamicEntry": true
+    },
+    "theme-byZM6qHV-CVcL0HyM": {
+      "file": "theme-byZM6qHV-CVcL0HyM.js",
+      "isDynamicEntry": false
+    },
+    "tslib.es6-DlmncOnL": {
+      "file": "tslib.es6-DlmncOnL.js",
+      "isDynamicEntry": false
+    },
+    "validity-DJztqcrH-if6nl8R-": {
+      "file": "validity-DJztqcrH-if6nl8R-.js",
+      "isDynamicEntry": false
+    },
+    "watch-options-Dtdm8lKC-Dz-LUoDw": {
+      "file": "watch-options-Dtdm8lKC-Dz-LUoDw.js",
+      "isDynamicEntry": false
+    }
+  }
+}
