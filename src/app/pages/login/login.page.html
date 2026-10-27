@@ -1,0 +1,36 @@
+<ion-content [fullscreen]="true" class="login-content">
+  <div class="overlay">
+    <div class="topo">
+      <span class="estrela">★</span>
+      <h1 class="logo">OurFit</h1>
+      <p class="subtitulo">GUARDA-ROUPA DIGITAL</p>
+    </div>
+
+    <form class="form" (ngSubmit)="fazerLogin()">
+      <label>E-mail</label>
+      <div class="campo">
+        <input type="email" name="email" placeholder="seu@email.com"
+               [(ngModel)]="email" autocomplete="email" />
+      </div>
+
+      <label>Senha</label>
+      <div class="campo">
+        <input [type]="mostrarSenha ? 'text' : 'password'" name="senha"
+               placeholder="••••••••" [(ngModel)]="senha" />
+        <button type="button" class="ver" (click)="mostrarSenha = !mostrarSenha">
+          {{ mostrarSenha ? 'ocultar' : 'ver' }}
+        </button>
+      </div>
+    </form>
+
+    <div class="rodape">
+     <button type="button" class="btn-login" (click)="fazerLogin()">
+  Fazer login
+</button>
+
+      <p class="criar">
+        Não tem conta? <a (click)="criarConta()">Criar conta</a>
+      </p>
+    </div>
+  </div>
+</ion-content>
