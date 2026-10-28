@@ -1,79 +1,79 @@
 {
-  "hash": "511b31a0",
-  "configHash": "26d35a5b",
-  "lockfileHash": "8b3f3496",
-  "browserHash": "6b87a575",
+  "hash": "26ff104d",
+  "configHash": "af3ad610",
+  "lockfileHash": "06d54c12",
+  "browserHash": "a7a6f861",
   "optimized": {
     "@angular/common": {
       "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
       "file": "@angular_common.js",
-      "fileHash": "5e0e964a",
+      "fileHash": "1909acd7",
       "needsInterop": false
     },
     "@angular/core": {
       "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "28d385e5",
+      "fileHash": "d864ac87",
       "needsInterop": false
     },
     "@angular/forms": {
       "src": "../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
       "file": "@angular_forms.js",
-      "fileHash": "ade2b1fa",
+      "fileHash": "09de4130",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "2df7fb04",
+      "fileHash": "24d1f7c9",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "2d98be0b",
+      "fileHash": "c3cae84d",
       "needsInterop": false
     },
     "@ionic/angular": {
       "src": "../../../../../../node_modules/@ionic/angular/dist/standalone/index.js",
       "file": "@ionic_angular.js",
-      "fileHash": "743cb435",
+      "fileHash": "4856a01e",
       "needsInterop": false
     },
     "@ionic/angular/lazy": {
       "src": "../../../../../../node_modules/@ionic/angular/dist/lazy/index.js",
       "file": "@ionic_angular_lazy.js",
-      "fileHash": "c617d375",
+      "fileHash": "6e599180",
       "needsInterop": false
     },
     "firebase/app": {
       "src": "../../../../../../node_modules/firebase/app/dist/esm/index.esm.js",
       "file": "firebase_app.js",
-      "fileHash": "afff7f40",
+      "fileHash": "9c203ff6",
       "needsInterop": false
     },
     "firebase/firestore": {
       "src": "../../../../../../node_modules/firebase/firestore/dist/esm/index.esm.js",
       "file": "firebase_firestore.js",
-      "fileHash": "6cb5b599",
+      "fileHash": "db5645af",
       "needsInterop": false
     },
     "ionicons": {
       "src": "../../../../../../node_modules/ionicons/dist/index.js",
       "file": "ionicons.js",
-      "fileHash": "a5958aa1",
+      "fileHash": "e2a0d77f",
       "needsInterop": false
     },
     "ionicons/icons": {
       "src": "../../../../../../node_modules/ionicons/icons/index.mjs",
       "file": "ionicons_icons.js",
-      "fileHash": "7e9985fe",
+      "fileHash": "d32ab472",
       "needsInterop": false
     },
     "rxjs": {
       "src": "../../../../../../node_modules/rxjs/dist/esm5/index.js",
       "file": "rxjs.js",
-      "fileHash": "d35cb91b",
+      "fileHash": "5dfdff88",
       "needsInterop": false
     }
   },
