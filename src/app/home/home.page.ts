@@ -75,7 +75,7 @@ export class HomePage implements OnInit {
   }
 
   addItem() {
-    this.router.navigateByUrl("/item-detail");
+    this.router.navigateByUrl("/adicionar-peca");
   }
 
   editItem(item: Item) {

@@ -11,14 +11,14 @@ const routes: Routes = [
     path: "item-detail",
     loadChildren: () =>
       import("./pages/pages-detail/pages-detail.module").then(
-        (m) => m.PagesDetailPageModule
+        (m) => m.PagesDetailPageModule,
       ),
   },
   {
     path: "item-detail/:id",
     loadChildren: () =>
       import("./pages/pages-detail/pages-detail.module").then(
-        (m) => m.PagesDetailPageModule
+        (m) => m.PagesDetailPageModule,
       ),
   },
   {
@@ -30,7 +30,7 @@ const routes: Routes = [
     path: "calendario",
     loadChildren: () =>
       import("./calendario/calendario.module").then(
-        (m) => m.CalendarioPageModule
+        (m) => m.CalendarioPageModule,
       ),
   },
   {
@@ -42,25 +42,34 @@ const routes: Routes = [
     path: "pecas-sem-uso",
     loadChildren: () =>
       import("./pecas-sem-uso/pecas-sem-uso.module").then(
-        (m) => m.PecasSemUsoPageModule
+        (m) => m.PecasSemUsoPageModule,
       ),
   },
   {
     path: "boas-vindas",
     loadChildren: () =>
       import("./pages/boas-vindas/boas-vindas.module").then(
-        (m) => m.BoasVindasPageModule
+        (m) => m.BoasVindasPageModule,
       ),
   },
   {
-    path: 'login',
-    loadChildren: () => import('./pages/login/login.module').then( m => m.LoginPageModule)
+    path: "login",
+    loadChildren: () =>
+      import("./pages/login/login.module").then((m) => m.LoginPageModule),
   },
-{
-  path: 'home',
-  loadChildren: () => import('./home/home.module').then( m => m.HomePageModule)
-},
 
+  {
+    path: "adicionar-peca",
+    loadChildren: () =>
+      import("./adicionar-peca/adicionar-peca.module").then(
+        (m) => m.AdicionarPecaPageModule,
+      ),
+  },
+  {
+    path: "home",
+    loadChildren: () =>
+      import("./home/home.module").then((m) => m.HomePageModule),
+  },
 ];
 
 @NgModule({
