@@ -1,0 +1,76 @@
+<ion-content class="editar">
+  <div class="topo">
+    <button class="circulo" (click)="voltar()">
+      <ion-icon name="arrow-back"></ion-icon>
+    </button>
+    <h1>Editar perfil</h1>
+  </div>
+
+  <div class="foto-area">
+    <div class="avatar">
+      <div class="badge">
+        <ion-icon name="create-outline"></ion-icon>
+      </div>
+    </div>
+    <p>Toque para alterar a foto</p>
+  </div>
+
+  <div class="campo">
+  <label>Nome de usuário (@handle)</label>
+  <input [(ngModel)]="usuario" class="input" />
+</div>
+
+<div class="campo">
+  <label>Descrição do perfil</label>
+  <textarea [(ngModel)]="descricao" class="input" rows="3"></textarea>
+</div>
+
+
+  <div class="looks-header">
+    <h2>Looks favoritos no perfil</h2>
+    <span>{{ selecionados }}/5</span>
+  </div>
+
+  <div class="grade">
+    <div
+      *ngFor="let look of looks"
+      class="card-look"
+      [class.selecionado]="look.selecionado"
+      (click)="alternarLook(look)"
+    >
+      <div class="foto-look"></div>
+      <div class="check" *ngIf="look.selecionado">
+        <ion-icon name="checkmark"></ion-icon>
+      </div>
+      <p>{{ look.nome }}</p>
+    </div>
+  </div>
+
+  <button class="btn-salvar" (click)="salvar()">Salvar alterações</button>
+</ion-content>
+
+<ion-footer>
+  <div class="tabbar">
+    <div class="tab">
+      <ion-icon name="home-outline"></ion-icon>
+      <span>Início</span>
+    </div>
+    <div class="tab">
+      <ion-icon name="shirt-outline"></ion-icon>
+      <span>Guarda-roupa</span>
+    </div>
+    <div class="tab">
+      <ion-icon name="star-outline"></ion-icon>
+      <span>Looks</span>
+    </div>
+    <div class="tab">
+      <ion-icon name="compass-outline"></ion-icon>
+      <span>Explore</span>
+    </div>
+    <div class="tab ativa">
+      <ion-icon name="person-outline"></ion-icon>
+      <span>Perfil</span>
+    </div>
+  </div>
+</ion-footer>
+
