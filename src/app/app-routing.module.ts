@@ -75,6 +75,14 @@ const routes: Routes = [
     loadChildren: () =>
       import("./historico/historico.module").then((m) => m.HistoricoPageModule),
   },
+  {
+  path: 'pasta-looks/:id',
+  loadChildren: () => import('./pasta-looks/pasta-looks.module').then(m => m.PastaLooksPageModule)
+},
+{
+  path: 'doacoes',
+  loadChildren: () => import('./doacoes/doacoes.module').then(m => m.DoacoesPageModule)
+},
 ];
 
 @NgModule({
