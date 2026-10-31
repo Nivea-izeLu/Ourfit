@@ -7,15 +7,20 @@
   </div>
 
   <div class="corpo-pag">
-    <div class="pasta" *ngFor="let p of pastas">
-      <div class="pasta-img" [style.background-image]="'url(' + img(p.img, 800, 400) + ')'">
+    <div class="pasta" *ngFor="let p of pastas" (click)="abrir(p)">
+      <div
+        class="pasta-img"
+        [style.background-image]="p.img ? 'url(' + img(p.img, 800, 400) + ')' : 'none'"
+      >
         <div class="pasta-grad"></div>
         <span class="fav" *ngIf="p.fav">Favorito</span>
-        <div class="pasta-txt"><strong>{{ p.nome }}</strong><small>{{ p.desc }}</small></div>
+        <div class="pasta-txt">
+          <strong>{{ p.nome }}</strong><small>{{ p.desc }}</small>
+        </div>
       </div>
       <div class="pasta-rod">
         <div><span class="tag" *ngFor="let t of p.tags">#{{ t }}</span></div>
-        <span class="cont">{{ p.looks }} looks ›</span>
+        <span class="cont">{{ p.lookIds.length }} looks ›</span>
       </div>
     </div>
   </div>

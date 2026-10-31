@@ -1,0 +1,56 @@
+<ion-content class="pagina">
+  <div class="topo">
+    <button class="voltar" (click)="voltar()">←</button>
+    <div class="titulo">
+      <h2>{{ pasta?.nome || 'Pasta' }}</h2>
+      <small>{{ pasta?.desc }}</small>
+    </div>
+  </div>
+
+  <div class="tags" *ngIf="pasta?.tags?.length">
+    <span *ngFor="let t of pasta!.tags">#{{ t }}</span>
+  </div>
+
+  <div class="corpo">
+    <div class="aviso" *ngIf="marcado !== null">
+      Look marcado no calendário de hoje!
+    </div>
+
+    <!-- Estado vazio, com layout -->
+    <div class="vazio" *ngIf="looks.length === 0">
+      <div class="vazio-icone">👗</div>
+      <strong>Pasta vazia</strong>
+      <p>Adicione looks a esta pasta a partir da tela de Looks.</p>
+    </div>
+
+    <!-- Lista de looks -->
+    <div class="look" *ngFor="let l of looks">
+      <div
+        class="look-img"
+        [style.background-image]="'url(' + img(l.img) + ')'"
+      >
+        <div class="look-grad"></div>
+        <span class="tag-ia" *ngIf="l.ia">IA</span>
+        <div class="look-txt">
+          <strong>{{ l.nome }}</strong>
+          <small>{{ l.estilo }} · {{ l.ocasiao }}</small>
+        </div>
+      </div>
+      <div class="look-acoes">
+        <button [class.ativo]="marcado === l.id" (click)="usarHoje(l)">
+          {{ marcado === l.id ? 'Marcado!' : 'Usar hoje' }}
+        </button>
+        <button>Compartilhar</button>
+      </div>
+    </div>
+
+    <input
+      #foto
+      type="file"
+      accept="image/*"
+      hidden
+      (change)="aoEscolher($event)"
+    />
+    <button class="adicionar" (click)="foto.click()">+ Adicionar look</button>
+  </div>
+</ion-content>
