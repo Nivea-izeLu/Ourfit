@@ -70,6 +70,11 @@ const routes: Routes = [
     loadChildren: () =>
       import("./home/home.module").then((m) => m.HomePageModule),
   },
+  {
+    path: "historico",
+    loadChildren: () =>
+      import("./historico/historico.module").then((m) => m.HistoricoPageModule),
+  },
 ];
 
 @NgModule({

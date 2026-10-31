@@ -1,0 +1,17 @@
+<ion-content class="pagina">
+  <div class="topo">
+    <button class="voltar" (click)="voltar()">←</button>
+    <h2>Histórico de Looks</h2>
+  </div>
+
+  <div class="lista">
+    <div class="item" *ngFor="let l of looks">
+      <img [src]="img(l.img)" [alt]="l.nome">
+      <div class="info">
+        <strong>{{ l.nome }}</strong>
+        <small>{{ l.ocasiao }} · {{ l.data }}</small>
+      </div>
+      <button class="reusar" (click)="reusar(l)">Reusar</button>
+    </div>
+  </div>
+</ion-content>
