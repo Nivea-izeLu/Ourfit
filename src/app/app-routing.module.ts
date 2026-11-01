@@ -91,6 +91,10 @@ const routes: Routes = [
   path: 'tema',
   loadChildren: () => import('./tema/tema.module').then(m => m.TemaPageModule)
 },
+{
+  path: 'avatar',
+  loadChildren: () => import('./avatar/avatar.module').then(m => m.AvatarPageModule)
+},
 ];
 
 @NgModule({

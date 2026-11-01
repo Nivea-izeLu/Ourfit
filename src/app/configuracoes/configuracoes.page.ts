@@ -61,6 +61,7 @@ export class ConfiguracoesPage {
 
   irPremium() { this.router.navigateByUrl('/premium'); }
   irTema() { this.router.navigateByUrl('/tema'); }
+  irAvatar() { this.router.navigateByUrl('/avatar'); }
   emBreve() { alert('Em breve!'); }
 
   salvar() {

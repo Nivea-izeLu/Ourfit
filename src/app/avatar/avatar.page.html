@@ -1,0 +1,59 @@
+<ion-content class="pagina">
+  <div class="topo">
+    <button class="voltar" (click)="voltar()"><ion-icon name="arrow-back-outline"></ion-icon></button>
+    <h2>Avatar Virtual</h2>
+    <span class="pro">PRO</span>
+  </div>
+
+  <div class="corpo">
+    <div class="passos">
+      <div class="passo" *ngFor="let p of passos; let i = index" [class.on]="i <= passo">
+        <div class="barra"></div>
+        <span>{{ p }}</span>
+      </div>
+    </div>
+
+    <!-- 1: fotos -->
+    <div *ngIf="passo === 0">
+      <input #arq type="file" accept="image/*" hidden (change)="aoEscolher($event)" />
+      <button class="upload" (click)="arq.click()">
+        <img *ngIf="foto" [src]="foto" alt="Sua foto" />
+        <ng-container *ngIf="!foto">
+          <ion-icon name="add-outline"></ion-icon>
+          <span>Foto de corpo inteiro</span>
+        </ng-container>
+      </button>
+      <button class="principal" (click)="continuar()">Continuar</button>
+    </div>
+
+    <!-- 2: processando -->
+    <div class="proc" *ngIf="passo === 1">
+      <div class="spinner"></div>
+      <strong>Criando seu avatar…</strong>
+      <button class="sec" (click)="pular()">Pular</button>
+    </div>
+
+    <!-- 3: personalizar -->
+    <div *ngIf="passo === 2">
+      <div class="palco claro">
+        <img *ngIf="foto" [src]="foto" alt="Seu avatar" />
+        <ion-icon *ngIf="!foto" name="body-outline"></ion-icon>
+      </div>
+      <button class="principal" (click)="passo = 3">Experimentar looks</button>
+    </div>
+
+    <!-- 4: experimentar -->
+    <div *ngIf="passo === 3">
+      <div class="palco escuro">
+        <img *ngIf="foto" [src]="foto" alt="Seu avatar" />
+        <ion-icon *ngIf="!foto" name="body-outline"></ion-icon>
+        <span class="etiqueta">{{ pecaAtual }}</span>
+      </div>
+      <div class="pecas">
+        <button *ngFor="let p of pecas" [class.sel]="pecaAtual === p.nome" (click)="pecaAtual = p.nome">
+          <img [src]="img(p.img)" [alt]="p.nome" />
+        </button>
+      </div>
+    </div>
+  </div>
+</ion-content>
