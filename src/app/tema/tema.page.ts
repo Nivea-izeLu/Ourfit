@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { addIcons } from 'ionicons';
 import { arrowBackOutline, checkmarkOutline } from 'ionicons/icons';
-import { TemaService } from '../services/tema.service';
 
 @Component({
   selector: 'app-tema',
@@ -20,8 +19,25 @@ export class TemaPage {
   ];
   fontes = ['Outfit', 'Poppins', 'Nunito'];
 
-  constructor(private router: Router, public tema: TemaService) {
+  // estado só da pré-visualização
+  corSel = '#7C3AED';
+  fonteSel = 'Outfit';
+  previewEscuro = false;
+
+  constructor(private router: Router) {
     addIcons({ arrowBackOutline, checkmarkOutline });
+  }
+
+  get fundoPreview() {
+    return this.previewEscuro
+      ? 'linear-gradient(135deg, #2A1E3F, #1C1124)'
+      : `linear-gradient(135deg, ${this.corSel}, #C4B5FD)`;
+  }
+
+  restaurar() {
+    this.corSel = '#7C3AED';
+    this.fonteSel = 'Outfit';
+    this.previewEscuro = false;
   }
 
   voltar() { this.router.navigateByUrl('/configuracoes'); }

@@ -1,37 +1,54 @@
 <ion-content class="pagina">
   <div class="topo">
-    <button class="voltar" (click)="voltar()"><ion-icon name="arrow-back-outline"></ion-icon></button>
+    <button class="voltar" (click)="voltar()">
+      <ion-icon name="arrow-back-outline"></ion-icon>
+    </button>
     <h2>Personalização</h2>
     <span class="pro">PRO</span>
   </div>
 
   <div class="corpo">
     <div class="preview">
-      <div class="preview-topo">
+      <div
+        class="preview-topo"
+        [style.background]="fundoPreview"
+        [style.font-family]="fonteSel"
+      >
         <strong>OurFit</strong>
         <span>Guarda-Roupa Digital</span>
       </div>
       <div class="preview-rodape">
         <span>Pré-visualização</span>
-        <button (click)="tema.definirEscuro(!tema.escuro)">{{ tema.escuro ? 'Modo claro' : 'Modo escuro' }}</button>
+        <button (click)="previewEscuro = !previewEscuro">
+          {{ previewEscuro ? 'Modo claro' : 'Modo escuro' }}
+        </button>
       </div>
     </div>
 
     <p class="titulo">Cor de destaque</p>
     <div class="cores">
-      <button *ngFor="let c of cores" (click)="tema.definirDestaque(c.cor)">
-        <span class="bola" [style.background]="c.cor" [class.sel]="tema.destaque === c.cor"></span>
+      <button *ngFor="let c of cores" (click)="corSel = c.cor">
+        <span
+          class="bola"
+          [style.background]="c.cor"
+          [class.sel]="corSel === c.cor"
+        ></span>
         <small>{{ c.nome }}</small>
       </button>
     </div>
 
     <p class="titulo">Fonte</p>
-    <button class="fonte" *ngFor="let f of fontes" [class.sel]="tema.fonte === f"
-            [style.font-family]="f" (click)="tema.definirFonte(f)">
+    <button
+      class="fonte"
+      *ngFor="let f of fontes"
+      [class.sel]="fonteSel === f"
+      [style.font-family]="f"
+      (click)="fonteSel = f"
+    >
       {{ f }}
-      <ion-icon *ngIf="tema.fonte === f" name="checkmark-outline"></ion-icon>
+      <ion-icon *ngIf="fonteSel === f" name="checkmark-outline"></ion-icon>
     </button>
 
-    <button class="restaurar" (click)="tema.restaurar()">Restaurar padrão</button>
+    <button class="restaurar" (click)="restaurar()">Restaurar padrão</button>
   </div>
 </ion-content>
