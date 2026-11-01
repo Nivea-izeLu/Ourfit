@@ -1,26 +1,36 @@
-.busca {
-  width: 100%;
-  margin-top: 12px;
-  padding: 10px 14px;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
-  outline: none;
-  font-size: 14px;
-  &::placeholder {
-    color: rgba(255, 255, 255, 0.75);
-  }
+.busca { width: 100%; margin-top: 12px; padding: 10px 14px; border-radius: 16px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.18); color: #fff; outline: none; font-size: 14px; box-sizing: border-box; &::placeholder { color: rgba(255,255,255,.75); } }
+
+.mosaico { columns: 2; column-gap: 12px; }
+.card { position: relative; margin-bottom: 12px; break-inside: avoid; border-radius: 16px; overflow: hidden; border: 1px solid #DDD6FE;
+  img { width: 100%; display: block; }
 }
-.mosaico {
-  columns: 2;
-  column-gap: 12px;
-  img {
-    width: 100%;
-    display: block;
-    margin-bottom: 12px;
-    border-radius: 16px;
-    border: 1px solid #ddd6fe;
-    break-inside: avoid;
-  }
+.mini-fav { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 50%; background: #EF4444; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+
+.gerando { display: flex; align-items: center; gap: 12px; padding: 16px; margin-bottom: 12px; border-radius: 16px; background: linear-gradient(135deg, #EDE9FE, #DDD6FE); color: #7C3AED; font-size: 14px; font-weight: 500; }
+.spinner { width: 20px; height: 20px; border: 2px solid #7C3AED; border-top-color: transparent; border-radius: 50%; animation: gira 1s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+
+.tela-cheia { position: fixed; inset: 0; z-index: 1000; overflow-y: auto; background: #000; }
+.principal { position: relative; height: 560px; overflow: hidden;
+  img { width: 100%; height: 100%; object-fit: contain; transition: filter .08s; }
+}
+.fade-topo { position: absolute; top: 0; left: 0; right: 0; height: 96px; background: linear-gradient(to bottom, rgba(0,0,0,.75), transparent); pointer-events: none; }
+.fade-base { position: absolute; bottom: 0; left: 0; right: 0; height: 144px; background: linear-gradient(to bottom, transparent, rgba(0,0,0,.95)); pointer-events: none; }
+
+.fechar { position: absolute; top: 40px; right: 16px; width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(0,0,0,.5); color: #fff; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+.dica { position: absolute; bottom: 72px; left: 0; right: 0; text-align: center; margin: 0; font-size: 10px; color: rgba(255,255,255,.5); pointer-events: none; }
+
+.acoes { position: absolute; bottom: 12px; left: 16px; right: 16px; display: flex; gap: 12px;
+  button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px; border-radius: 16px; font-size: 12px; font-weight: 600; color: #fff; }
+  .gerar { border: none; background: linear-gradient(135deg, #7C3AED, #A78BFA); }
+  .favoritar { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3);
+    &.on { background: #EF4444; border-color: #EF4444; } }
+}
+
+.similares { padding: 24px 16px 40px; background: linear-gradient(to bottom, #0A0010, #111);
+  strong { display: block; color: #fff; font-size: 14px; }
+  small { display: block; margin: 2px 0 16px; font-size: 10px; color: rgba(255,255,255,.45); }
+  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  button { padding: 0; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; overflow: hidden; background: none; }
+  img { width: 100%; display: block; }
 }

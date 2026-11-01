@@ -83,6 +83,10 @@ const routes: Routes = [
   path: 'doacoes',
   loadChildren: () => import('./doacoes/doacoes.module').then(m => m.DoacoesPageModule)
 },
+{
+  path: 'configuracoes',
+  loadChildren: () => import('./configuracoes/configuracoes.module').then(m => m.ConfiguracoesPageModule)
+},
 ];
 
 @NgModule({

@@ -1,29 +1,59 @@
 <ion-content class="pagina">
   <div class="topo-grad">
-    <div class="topo-linha">
-      <h2>Explore</h2>
-      <button class="btn-topo">via Pexels</button>
-    </div>
-    <input class="busca" placeholder="Buscar inspirações..." />
+    <div class="topo-linha"><h2>Explore</h2><button class="btn-topo">via Pexels</button></div>
+    <input class="busca" [(ngModel)]="busca" placeholder="Buscar inspirações..." />
   </div>
 
   <div class="corpo-pag">
     <div class="chips">
-      <button
-        class="chip"
-        *ngFor="let f of filtros"
-        [class.ativo]="f === filtro"
-        (click)="filtro = f"
-      >
-        {{ f }}
-      </button>
+      <button class="chip" *ngFor="let f of filtros" [class.ativo]="f === filtro" (click)="filtro = f">{{ f }}</button>
     </div>
+
+    <div class="gerando" *ngIf="gerando">
+      <div class="spinner"></div>
+      <span>Gerando look similar...</span>
+    </div>
+
     <div class="mosaico">
-      <img
-        *ngFor="let id of imagens; let i = index"
-        [src]="img(id, 400, i % 3 === 0 ? 520 : 360)"
-        alt="Inspiração"
-      />
+      <div class="card" *ngFor="let id of imagens; let i = index" (click)="abrir(id)">
+        <img [src]="img(id, 400, i % 3 === 0 ? 520 : 360)" alt="Inspiração">
+        <span class="mini-fav" *ngIf="curtida(id)"><ion-icon name="heart"></ion-icon></span>
+      </div>
     </div>
   </div>
 </ion-content>
+
+
+<div class="tela-cheia" *ngIf="aberta" #painel (scroll)="aoRolar($event)">
+  <div class="principal">
+    <img [src]="img(aberta, 800, 900)" alt="Inspiração"
+         [style.filter]="'blur(' + blur + 'px)'"
+         [style.transform]="'scale(' + escala + ')'">
+    <div class="fade-topo"></div>
+    <div class="fade-base"></div>
+
+    <button class="fechar" (click)="fechar()"><ion-icon name="close-outline"></ion-icon></button>
+
+    <p class="dica">Deslize para ver looks similares</p>
+
+    <div class="acoes">
+      <button class="gerar" (click)="gerarSimilar()">
+        <ion-icon name="sparkles-outline"></ion-icon> Gerar look similar
+      </button>
+      <button class="favoritar" [class.on]="curtida(aberta)" (click)="alternarCurtida(aberta)">
+        <ion-icon [name]="curtida(aberta) ? 'heart' : 'heart-outline'"></ion-icon>
+        {{ curtida(aberta) ? 'Favoritado' : 'Favoritar' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="similares">
+    <strong>Looks similares</strong>
+    <small>Inspirações relacionadas</small>
+    <div class="grade">
+      <button *ngFor="let s of similares; let i = index" (click)="abrir(s); painel.scrollTo(0, 0)">
+        <img [src]="img(s, 400, i % 2 === 0 ? 300 : 240)" alt="Similar">
+      </button>
+    </div>
+  </div>
+</div>

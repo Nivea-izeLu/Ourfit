@@ -1,0 +1,165 @@
+<ion-content class="pagina">
+  <div class="topo">
+    <button class="voltar" (click)="voltar()">
+      <ion-icon name="arrow-back-outline"></ion-icon>
+    </button>
+    <h2>{{ modo === 'menu' ? 'Configurações' : 'Opções de perfil' }}</h2>
+  </div>
+
+  <!-- menu -->
+  <div class="corpo" *ngIf="modo === 'menu'">
+    <p class="secao">Conta</p>
+    <div class="grupo">
+      <button class="linha" (click)="modo = 'perfil'">
+        <span class="rotulo"
+          ><ion-icon name="person-outline"></ion-icon> Opções de perfil</span
+        >
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </button>
+    </div>
+
+    <p class="secao">Preferências</p>
+    <div class="grupo">
+      <button class="linha" (click)="escuro = !escuro">
+        <span class="rotulo"
+          ><ion-icon name="moon-outline"></ion-icon> {{ escuro ? 'Modo claro' :
+          'Modo escuro' }}</span
+        >
+        <span class="toggle" [class.on]="escuro"
+          ><span class="bolinha"></span
+        ></span>
+      </button>
+
+      <button
+        class="linha topo-borda"
+        (click)="acessibilidadeAberta = !acessibilidadeAberta"
+      >
+        <span class="rotulo"
+          ><ion-icon name="eye-outline"></ion-icon> Acessibilidade</span
+        >
+        <span class="lado">
+          <small *ngIf="modoDaltonismo !== 'Normal'"
+            >{{ modoDaltonismo }}</small
+          >
+          <ion-icon
+            [name]="acessibilidadeAberta ? 'chevron-down-outline' : 'chevron-forward-outline'"
+          ></ion-icon>
+        </span>
+      </button>
+
+      <div class="acessib" *ngIf="acessibilidadeAberta">
+        <p>Ajustes para daltônicos</p>
+        <div class="modos">
+          <button
+            *ngFor="let m of modosDaltonismo"
+            [class.ativo]="modoDaltonismo === m"
+            (click)="modoDaltonismo = m"
+          >
+            {{ m }}
+          </button>
+        </div>
+        <small>{{ descricoes[modoDaltonismo] }}</small>
+      </div>
+    </div>
+
+    <p class="secao">Premium</p>
+    <div class="grupo">
+      <button class="linha destaque" (click)="irPremium()">
+        <span class="rotulo"
+          ><ion-icon name="sparkles-outline"></ion-icon> Assinar Premium</span
+        >
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </button>
+      <button class="linha topo-borda" (click)="emBreve()">
+        <span class="rotulo"
+          ><ion-icon name="color-palette-outline"></ion-icon> Personalização de
+          tema</span
+        >
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </button>
+      <button class="linha topo-borda" (click)="emBreve()">
+        <span class="rotulo"
+          ><ion-icon name="body-outline"></ion-icon> Avatar virtual</span
+        >
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </button>
+    </div>
+
+    <p class="secao">Suporte</p>
+    <div class="grupo">
+      <button class="linha" (click)="emBreve()">
+        <span class="rotulo"
+          ><ion-icon name="help-circle-outline"></ion-icon> Ajuda e
+          documentação</span
+        >
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </button>
+      <button class="linha topo-borda" (click)="emBreve()">
+        <span class="rotulo"
+          ><ion-icon name="document-text-outline"></ion-icon> Termos de
+          uso</span
+        >
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </button>
+    </div>
+
+    <button class="sair" (click)="confirmandoSaida = true">
+      <ion-icon name="log-out-outline"></ion-icon> Sair da conta
+    </button>
+  </div>
+
+  <!-- opcoes de perfil -->
+  <div class="corpo" *ngIf="modo === 'perfil'">
+    <div class="ok" *ngIf="salvo">Dados atualizados!</div>
+
+    <label>Nome completo</label>
+    <input class="campo" [(ngModel)]="form.nome" />
+
+    <label>E-mail</label>
+    <input class="campo" type="email" [(ngModel)]="form.email" />
+
+    <div class="divisor"></div>
+    <p class="secao">Alterar senha</p>
+
+    <label>Nova senha</label>
+    <div class="senha">
+      <input
+        class="campo"
+        [type]="mostrarSenha ? 'text' : 'password'"
+        [(ngModel)]="form.senha"
+        placeholder="••••••••"
+      />
+      <button (click)="mostrarSenha = !mostrarSenha">
+        {{ mostrarSenha ? 'ocultar' : 'ver' }}
+      </button>
+    </div>
+
+    <label>Confirmar nova senha</label>
+    <input
+      class="campo"
+      [class.erro]="senhasDiferentes"
+      type="password"
+      [(ngModel)]="form.senha2"
+      placeholder="••••••••"
+    />
+    <small class="msg-erro" *ngIf="senhasDiferentes"
+      >As senhas não coincidem</small
+    >
+
+    <button class="salvar" (click)="salvar()">Salvar alterações</button>
+  </div>
+
+  <!-- aqui eh confirmar saida -->
+  <div class="overlay" *ngIf="confirmandoSaida">
+    <div class="sheet">
+      <strong>Sair da conta?</strong>
+      <p>Você precisará fazer login novamente.</p>
+      <div class="botoes">
+        <button class="cancelar" (click)="confirmandoSaida = false">
+          Cancelar
+        </button>
+        <button class="perigo" (click)="sair()">Sair</button>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -98,3 +98,30 @@
   color: #fff;
   background: linear-gradient(135deg, #f59e0b, #ef4444);
 }
+.topo-perfil {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+  }
+}
+.icones {
+  display: flex;
+  gap: 8px;
+}
+.icones button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

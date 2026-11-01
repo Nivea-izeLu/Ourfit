@@ -1,6 +1,19 @@
 <ion-content class="pagina">
   <div class="topo-grad perfil-topo">
-    <h2 style="text-align: left">Perfil</h2>
+    <div class="topo-perfil">
+      <h2>Perfil</h2>
+      <div class="icones">
+        <button (click)="irPara('/calendario')">
+          <ion-icon name="calendar-outline"></ion-icon>
+        </button>
+        <button (click)="emBreve()">
+          <ion-icon name="search-outline"></ion-icon>
+        </button>
+        <button (click)="irPara('/configuracoes')">
+          <ion-icon name="settings-outline"></ion-icon>
+        </button>
+      </div>
+    </div>
     <div class="quem">
       <img
         class="foto"
