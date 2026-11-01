@@ -1,14 +1,19 @@
 ion-tab-bar {
+  --background: var(--card);
+  --border: none;
+
   display: grid !important;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: center;
   box-sizing: border-box;
   width: 100%;
   padding: 12px 6px calc(12px + env(safe-area-inset-bottom));
-  background: #ffffff;
-  border-top: 1px solid #ddd6fe;
+  background: var(--card);
+  border-top: 1px solid var(--borda);
   border-radius: 24px 24px 0 0;
   box-shadow: 0 -4px 20px rgba(124, 58, 237, 0.08);
+  position: relative;
+  z-index: 10;
 }
 
 ion-tab-button {
@@ -20,7 +25,7 @@ ion-tab-button {
   max-width: none;
   margin: 0;
   padding: 0;
-  color: #6b6480;
+  color: var(--suave);
 }
 
 ion-tab-button ion-icon {
@@ -29,5 +34,5 @@ ion-tab-button ion-icon {
 }
 
 ion-tab-button.tab-selected {
-  color: #7c3aed;
+  color: var(--destaque);
 }

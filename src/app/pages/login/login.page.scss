@@ -1,5 +1,5 @@
 .login-content {
-  --background: url('/assets/img/login-bg.jpg') center / cover no-repeat;
+  --background: url("/assets/img/login-bg.jpg") center / cover no-repeat;
   --color: #fff; // deixa toda a fonte do conteúdo branca
 
   // faz o conteúdo ocupar a altura toda, pra o botão poder descer
@@ -22,45 +22,70 @@
   pointer-events: auto;
 
   background:
-    linear-gradient(
-      to bottom,
-      rgba(20, 10, 30, 0.15),
-      rgba(20, 10, 30, 0.45)
-    ),
-    url('/assets/img/fundo.png') center / cover no-repeat;
+    linear-gradient(to bottom, rgba(20, 10, 30, 0.15), rgba(20, 10, 30, 0.45)),
+    url("/assets/img/fundo.png") center / cover no-repeat;
 }
-
 
 .topo {
   text-align: center;
   margin-top: 30vh;
-  .estrela { color: #f5d76e; font-size: 14px; display: block; margin-left: 40px; }
-  .logo {
-    font-family: 'DM Serif Display', Georgia, serif;
-    font-size: 46px; margin: 4px 0 6px; font-weight: 400;
+  .estrela {
+    color: #f5d76e;
+    font-size: 14px;
+    display: block;
+    margin-left: 40px;
   }
-  .subtitulo { font-size: 12px; letter-spacing: 2px; opacity: .7; margin: 0; }
+  .logo {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: 46px;
+    margin: 4px 0 6px;
+    font-weight: 400;
+  }
+  .subtitulo {
+    font-size: 12px;
+    letter-spacing: 2px;
+    opacity: 0.7;
+    margin: 0;
+  }
 }
 
 .form {
   margin-top: 40px;
-  label { display: block; font-size: 13px; opacity: .85; margin: 18px 0 8px; }
+  label {
+    display: block;
+    font-size: 13px;
+    opacity: 0.85;
+    margin: 18px 0 8px;
+  }
 }
 
 .campo {
-  display: flex; align-items: center;
-  background: rgba(255, 255, 255, .12);
-  border: 1px solid rgba(255, 255, 255, .25);
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 14px;
-  padding: 0 16px; height: 50px;
+  padding: 0 16px;
+  height: 50px;
   backdrop-filter: blur(8px);
 
   input {
-    flex: 1; background: transparent; border: none; outline: none;
-    color: #fff; font-size: 15px;
-    &::placeholder { color: rgba(255, 255, 255, .5); }
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 15px;
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
   }
-  .ver { background: none; border: none; color: rgba(255,255,255,.7); font-size: 12px; }
+  .ver {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+  }
 }
 
 .rodape {
@@ -73,8 +98,8 @@
     display: block;
     width: 100%;
     height: 52px;
-    background: #fff;
-    color: #7c3aed;
+    background: var(--card);
+    color: var(--destaque);
     border: none;
     border-radius: 14px;
     box-shadow: none;
@@ -87,14 +112,17 @@
   .criar {
     text-align: center;
     font-size: 13px;
-    opacity: .85;
+    opacity: 0.85;
     margin-top: auto;
-width: 100%;
-align-self: stretch;
-padding-top: 32px;
-padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+    width: 100%;
+    align-self: stretch;
+    padding-top: 32px;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
 
-
-    a { color: #c4b5fd; font-weight: 700; cursor: pointer; }
+    a {
+      color: #c4b5fd;
+      font-weight: 700;
+      cursor: pointer;
+    }
   }
 }

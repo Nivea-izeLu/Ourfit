@@ -1,16 +1,16 @@
 .pasta {
   border-radius: 24px;
   overflow: hidden;
-  border: 1px solid #ddd6fe;
+  border: 1px solid var(--borda);
   margin-bottom: 14px;
-  background: #fff;
+  background: var(--card);
 }
 .pasta-img {
   position: relative;
   height: 140px;
   background-size: cover;
   background-position: center;
-  background-color: #7c3aed;
+  background-color: var(--destaque);
 }
 .pasta-grad {
   position: absolute;
@@ -55,8 +55,8 @@
 }
 .tag {
   font-size: 10px;
-  background: #ede9fe;
-  color: #7c3aed;
+  background: var(--superficie);
+  color: var(--destaque);
   padding: 2px 8px;
   border-radius: 999px;
   margin-right: 4px;
@@ -64,5 +64,5 @@
 .cont {
   font-size: 11px;
   font-weight: 600;
-  color: #6b6480;
+  color: var(--suave);
 }

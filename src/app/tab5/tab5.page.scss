@@ -35,8 +35,8 @@
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
   div {
-    background: #fff;
-    border: 1px solid #ddd6fe;
+    background: var(--card);
+    border: 1px solid var(--borda);
     border-radius: 16px;
     padding: 12px 0;
     text-align: center;
@@ -45,11 +45,11 @@
   strong {
     display: block;
     font-size: 18px;
-    color: #7c3aed;
+    color: var(--destaque);
   }
   span {
     font-size: 8px;
-    color: #6b6480;
+    color: var(--suave);
   }
 }
 .favs {
@@ -58,8 +58,8 @@
   gap: 8px;
 }
 .fav-card {
-  background: #fff;
-  border: 1px solid #ddd6fe;
+  background: var(--card);
+  border: 1px solid var(--borda);
   border-radius: 16px;
   overflow: hidden;
   img {
@@ -73,7 +73,7 @@
     padding: 8px;
     font-size: 9px;
     font-weight: 600;
-    color: #1e1b2e;
+    color: var(--texto);
   }
 }
 .btn-verde {

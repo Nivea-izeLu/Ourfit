@@ -87,6 +87,10 @@ const routes: Routes = [
   path: 'configuracoes',
   loadChildren: () => import('./configuracoes/configuracoes.module').then(m => m.ConfiguracoesPageModule)
 },
+{
+  path: 'tema',
+  loadChildren: () => import('./tema/tema.module').then(m => m.TemaPageModule)
+},
 ];
 
 @NgModule({

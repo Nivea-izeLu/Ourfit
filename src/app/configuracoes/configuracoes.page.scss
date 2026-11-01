@@ -1,5 +1,5 @@
 .pagina {
-  --background: #ebe4ff;
+  --background: var(--fundo);
 }
 
 .topo {
@@ -7,13 +7,7 @@
   align-items: center;
   gap: 12px;
   padding: 48px 20px 36px;
-  background: linear-gradient(
-    to bottom,
-    #7c3aed 0%,
-    #8b5cf6 40%,
-    #a78bfa 75%,
-    #ebe4ff 100%
-  );
+  background: var(--grad-topo);
   h2 {
     margin: 0;
     color: #fff;
@@ -46,14 +40,14 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #6b6480;
+  color: var(--suave);
 }
 
 .grupo {
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid #ddd6fe;
-  background: #fff;
+  border: 1px solid var(--borda);
+  background: var(--card);
 }
 .linha {
   width: 100%;
@@ -62,8 +56,8 @@
   justify-content: space-between;
   padding: 14px 16px;
   border: none;
-  background: #fff;
-  color: #1e1b2e;
+  background: var(--card);
+  color: var(--texto);
   font-size: 14px;
   text-align: left;
   .rotulo {
@@ -80,15 +74,15 @@
     gap: 8px;
     small {
       font-size: 10px;
-      color: #6b6480;
+      color: var(--suave);
     }
   }
   &.topo-borda {
-    border-top: 1px solid #ddd6fe;
+    border-top: 1px solid var(--borda);
   }
   &.destaque {
-    background: #ede9fe;
-    color: #7c3aed;
+    background: var(--superficie);
+    color: var(--destaque);
   }
 }
 
@@ -96,7 +90,7 @@
   width: 40px;
   height: 24px;
   border-radius: 999px;
-  background: #ddd6fe;
+  background: var(--borda);
   display: flex;
   align-items: center;
   padding: 0 4px;
@@ -105,11 +99,11 @@
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: #fff;
+    background: var(--card);
     transition: transform 0.2s;
   }
   &.on {
-    background: #7c3aed;
+    background: var(--destaque);
     .bolinha {
       transform: translateX(16px);
     }
@@ -118,13 +112,13 @@
 
 .acessib {
   padding: 16px;
-  background: #faf8ff;
-  border-top: 1px solid #ddd6fe;
+  background: var(--superficie);
+  border-top: 1px solid var(--borda);
   p {
     margin: 0 0 12px;
     font-size: 12px;
     font-weight: 600;
-    color: #6b6480;
+    color: var(--suave);
   }
   .modos {
     display: grid;
@@ -137,19 +131,19 @@
     border-radius: 12px;
     font-size: 12px;
     font-weight: 500;
-    background: #ede9fe;
-    color: #6b6480;
-    border: 1px solid #ddd6fe;
+    background: var(--superficie);
+    color: var(--suave);
+    border: 1px solid var(--borda);
     &.ativo {
-      background: #7c3aed;
+      background: var(--destaque);
       color: #fff;
-      border-color: #7c3aed;
+      border-color: var(--destaque);
     }
   }
   small {
     font-size: 10px;
     line-height: 1.5;
-    color: #6b6480;
+    color: var(--suave);
   }
 }
 
@@ -175,16 +169,16 @@ label {
   margin: 16px 0 6px;
   font-size: 12px;
   font-weight: 500;
-  color: #6b6480;
+  color: var(--suave);
 }
 .campo {
   width: 100%;
   box-sizing: border-box;
   padding: 14px 16px;
   border-radius: 16px;
-  background: #ede9fe;
-  border: 1.5px solid #ddd6fe;
-  color: #1e1b2e;
+  background: var(--superficie);
+  border: 1.5px solid var(--borda);
+  color: var(--texto);
   font-size: 14px;
   outline: none;
   &.erro {
@@ -201,7 +195,7 @@ label {
     border: none;
     background: none;
     font-size: 12px;
-    color: #6b6480;
+    color: var(--suave);
   }
   .campo {
     padding-right: 64px;
@@ -210,7 +204,7 @@ label {
 .divisor {
   height: 1px;
   margin: 20px 0 4px;
-  background: #ddd6fe;
+  background: var(--borda);
 }
 .msg-erro {
   display: block;
@@ -237,7 +231,7 @@ label {
   color: #fff;
   font-size: 14px;
   font-weight: 600;
-  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+  background: linear-gradient(135deg, var(--destaque), #a78bfa);
 }
 
 /* modal */
@@ -252,16 +246,16 @@ label {
 .sheet {
   width: 100%;
   padding: 24px;
-  background: #fff;
+  background: var(--card);
   border-radius: 24px 24px 0 0;
   text-align: center;
   strong {
-    color: #1e1b2e;
+    color: var(--texto);
   }
   p {
     margin: 6px 0 20px;
     font-size: 12px;
-    color: #6b6480;
+    color: var(--suave);
   }
   .botoes {
     display: flex;
@@ -276,8 +270,8 @@ label {
     font-weight: 600;
   }
   .cancelar {
-    background: #ede9fe;
-    color: #1e1b2e;
+    background: var(--superficie);
+    color: var(--texto);
   }
   .perigo {
     background: #ef4444;

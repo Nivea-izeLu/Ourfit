@@ -6,6 +6,7 @@ import {
   chevronDownOutline, sparklesOutline, colorPaletteOutline, bodyOutline,
   helpCircleOutline, documentTextOutline, logOutOutline
 } from 'ionicons/icons';
+import { TemaService } from '../services/tema.service';
 
 @Component({
   selector: 'app-configuracoes',
@@ -16,9 +17,7 @@ import {
 export class ConfiguracoesPage {
   modo: 'menu' | 'perfil' = 'menu';
 
-  escuro = false;
   acessibilidadeAberta = false;
-  modoDaltonismo = 'Normal';
   modosDaltonismo = ['Normal', 'Deuteranopia', 'Protanopia', 'Tritanopia'];
   descricoes: Record<string, string> = {
     Normal: 'Esquema de cores padrão do app.',
@@ -33,13 +32,19 @@ export class ConfiguracoesPage {
   mostrarSenha = false;
   salvo = false;
 
-  constructor(private router: Router) {
+  constructor(private router: Router, private tema: TemaService) {
     addIcons({
       arrowBackOutline, personOutline, moonOutline, eyeOutline, chevronForwardOutline,
       chevronDownOutline, sparklesOutline, colorPaletteOutline, bodyOutline,
       helpCircleOutline, documentTextOutline, logOutOutline
     });
   }
+
+  get escuro() { return this.tema.escuro; }
+  set escuro(v: boolean) { this.tema.definirEscuro(v); }
+
+  get modoDaltonismo() { return this.tema.daltonismo; }
+  set modoDaltonismo(v: string) { this.tema.definirDaltonismo(v); }
 
   get senhasDiferentes() {
     return !!this.form.senha2 && this.form.senha !== this.form.senha2;
@@ -54,17 +59,13 @@ export class ConfiguracoesPage {
     }
   }
 
-  irPremium() {
-    this.router.navigateByUrl('/premium');
-  }
-
-  emBreve() {
-    alert('Em breve!');
-  }
+  irPremium() { this.router.navigateByUrl('/premium'); }
+  irTema() { this.router.navigateByUrl('/tema'); }
+  emBreve() { alert('Em breve!'); }
 
   salvar() {
     if (this.senhasDiferentes) return;
-    // TODO: ligar ao Firebase (atualizar nome, e-mail, senha)
+    // TODO: ligar ao Firebase
     this.salvo = true;
   }
 
