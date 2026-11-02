@@ -1,0 +1,11 @@
+--- src/app/chat/chat.page.ts
++++ src/app/chat/chat.page.ts
+@@ -7,7 +7,7 @@
+ type ChatMessage = { role: 'user' | 'assistant'; content: string };
+ @Component({ selector: 'app-chat', templateUrl: './chat.page.html', styleUrls: ['./chat.page.scss'], standalone: false })
+ export class ChatPage {
+-  mensagens: ChatMessage[] = [{ role: 'assistant', content: 'Oi! Sou o assistente de estilo do Ourfit. Me conte o que você quer vestir ou qual ocasião está planejando. ✨' }];
++  mensagens: ChatMessage[] = [{ role: 'assistant', content: 'Oi! Sou o assistente de estilo do Ourfit. Estou pronto para ajudar você com combinações de roupas, cores e estilo! ✨' }];
+   texto = ''; carregando = false; erro = '';
+   constructor(private http: HttpClient) { addIcons({ sendOutline }); }
+   enviar() {

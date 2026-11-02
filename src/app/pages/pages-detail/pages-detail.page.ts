@@ -1,118 +1,101 @@
-import { Component, OnInit } from '@angular/core';
-
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { DataService, Item } from '../../services/data';
-import { LoadingController, ToastController } from '@ionic/angular';
+import { combineLatest, Subscription, timeout } from 'rxjs';
+import { DataService, Item, Pasta } from '../../services/data';
+import { AuthService } from '../../services/auth.service';
 
-@Component({
-  selector: 'app-pages-detail',
-  templateUrl: './pages-detail.page.html',
-  styleUrls: ['./pages-detail.page.scss'],
-  standalone: false,
-})
-
-export class PagesDetailPage implements OnInit {
-
-  item: Item = {
-    name: '',
-    description: ''
-  };
-
+@Component({selector:'app-pages-detail',templateUrl:'./pages-detail.page.html',styleUrls:['./pages-detail.page.scss'],standalone:false})
+export class PagesDetailPage implements OnInit, OnDestroy {
+  item: Item = { name: '', description: '', category: '' };
   itemId: string | null = null;
-  isNewItem = true;
+  carregando = false;
+  salvando = false;
+  erro = '';
+  msg = '';
+  pastas: Pasta[] = [];
+  pastaSelecionada = '';
 
-  constructor(
-    private route: ActivatedRoute,
-    private dataService: DataService,
-    private router: Router,
-    private loadingController: LoadingController,
-    private toastController: ToastController) { }
-
+  private live = new Subscription();
+  private routeAndAuth?: Subscription;
+  private requestId = 0;
+  constructor(private route: ActivatedRoute, private router: Router, private data: DataService, private auth: AuthService, private cdr: ChangeDetectorRef) {}
 
   ngOnInit() {
-    this.itemId = this.route.snapshot.paramMap.get('id');
-
-    if (this.itemId) {
-      this.isNewItem = false;
-      this.loadItem();
-    }
+    // Só tenta ler o Firestore quando o AuthService tiver um usuário disponível.
+    this.routeAndAuth = combineLatest([this.route.paramMap, this.auth.usuario$]).subscribe(([params, user]) => {
+      this.carregar(params.get('id'), user?.uid || null);
+    });
   }
 
-  async loadItem() {
-    const loading = await this.loadingController.create({
-      message: 'Carregar item...'
-    });
+  private carregar(id: string | null, uid: string | null) {
+    this.live.unsubscribe();
+    this.live = new Subscription();
+    const requestId = ++this.requestId;
+    this.itemId = id;
+    this.erro = '';
+    this.msg = '';
+    this.pastas = [];
+    this.pastaSelecionada = '';
+    this.item = { name: '', description: '', category: '' };
+    this.carregando = !!id && !!uid;this.cdr.markForCheck();
 
-    await loading.present();
+    if (!uid) {
+      if (id) this.erro = 'Faça login para abrir esta peça.';
+      return;
+    }
+    this.live.add(this.data.getFolders().subscribe({
+      next: f => { if (this.requestId === requestId && this.auth.usuario?.uid === uid) this.pastas = f;this.cdr.markForCheck(); },
+      error: e => console.warn('Pastas:', e)
+    }));
+    if (!id) return;
 
-    this.dataService.getItem(this.itemId!).subscribe(res => {
-
-      loading.dismiss();
-      if (res) {
-
-        this.item = res;
-
-      } else {
-
-        this.presentToast('Item não encontrado!', 'danger');
-        this.router.navigateByUrl('/tabs/home');
-
+    this.live.add(this.data.getItem(id).pipe(timeout({ first: 15000 })).subscribe({
+      next: item => {
+        if (this.requestId !== requestId || this.auth.usuario?.uid !== uid) return;
+        if (item) this.item = { ...item };
+        else this.erro = 'Esta peça não foi encontrada nesta conta.';
+        this.carregando = false;this.cdr.markForCheck();
+      },
+      error: e => {
+        if (this.requestId !== requestId) return;
+        console.error('Carregamento da peça:', e);
+        this.erro = e?.name === 'TimeoutError'
+          ? 'A conexão com o Firestore demorou demais. Tente novamente.'
+          : 'Não foi possível carregar esta peça. Verifique sua conexão e as regras do Firestore.';
+        this.carregando = false;this.cdr.markForCheck();
       }
-
-    }, err => {
-      loading.dismiss();
-      this.presentToast('Erro ao carregar item', 'danger');
-      this.router.navigateByUrl('/tabs/home');
-    });
-
+    }));
   }
 
-  async saveItem() {
+  tentarNovamente() { this.carregar(this.route.snapshot.paramMap.get('id'), this.auth.usuario?.uid || null); }
 
-    const loading = await this.loadingController.create({
-      message: 'Salvando item...'
-    });
-
-    await loading.present();
-
-    if (this.isNewItem) {
-      this.dataService.addItem(this.item).then(() => {
-
-        loading.dismiss();
-        this.presentToast('Item adicionado com sucesso', 'success');
-        this.router.navigateByUrl('/tabs/home');
-
-      }, err => {
-
-        loading.dismiss();
-        this.presentToast('Erro ao adicionar item: ' + err, 'danger');
-      });
-
-    } else {
-
-      this.dataService.updateItem(this.item).then(() => {
-
-        loading.dismiss();
-        this.presentToast('Item atualizado com sucesso', 'success');
-        this.router.navigateByUrl('/tabs/home');
-
-      }, err => {
-
-        loading.dismiss();
-        this.presentToast('Erro ao atualizar item: ' + err, 'danger');
-      });
-    }
+  async salvar() {
+    if (!this.item.name.trim() || this.salvando) return;
+    this.salvando = true; this.erro = ''; this.msg = '';
+    try {
+      if (this.itemId) await this.data.updateItem({ ...this.item, id: this.itemId });
+      else { const d = await this.data.addItem(this.item); this.itemId = d.id; this.item.id = d.id; }
+      this.msg = 'Peça salva com sucesso!';
+      await this.router.navigateByUrl('/tabs/tab3');
+    } catch (e) {
+      console.error('Salvar peça:', e);
+      this.erro = 'Não foi possível salvar a peça. Verifique sua conexão.';
+    } finally { this.salvando = false; }
   }
 
-  async presentToast(message: string, color: string = 'primary') {
-
-    const toast = await this.toastController.create({
-      message: message,
-      duration: 2000,
-      color: color
-    });
-
-    toast.present();
+  async adicionarPasta() {
+    if (!this.itemId || !this.pastaSelecionada) return;
+    try {
+      await this.data.salvarNaPasta(this.pastaSelecionada, { ...this.item, id: this.itemId });
+      this.msg = 'Peça adicionada à pasta!';
+    } catch (e) { console.error(e); this.erro = 'Não foi possível adicionar à pasta.'; }
   }
 
+  async excluir() {
+    if (!this.itemId || !confirm('Excluir esta peça do guarda-roupa?')) return;
+    try { await this.data.deleteItem(this.itemId); await this.router.navigateByUrl('/tabs/tab3'); }
+    catch (e) { console.error(e); this.erro = 'Não foi possível excluir a peça.'; }
+  }
+  voltar() { this.router.navigateByUrl('/tabs/tab3'); }
+  ngOnDestroy() { this.requestId++; this.live.unsubscribe(); this.routeAndAuth?.unsubscribe(); }
 }

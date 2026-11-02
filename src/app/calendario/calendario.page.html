@@ -1,50 +1,16 @@
-<ion-header class="ion-no-border">
-  <div class="topo">
-<button class="circulo" (click)="voltar()">
-  <ion-icon name="arrow-back"></ion-icon>
-</button>
-    <button class="circulo"><ion-icon name="chevron-back"></ion-icon></button>
-    <h1>Agosto 2026</h1>
-    <button class="circulo"><ion-icon name="chevron-forward"></ion-icon></button>
-    <button class="circulo"><ion-icon name="add"></ion-icon></button>
-  </div>
-</ion-header>
-
-<ion-content>
-  <div class="card calendario">
-    <div class="semana">
-      <span *ngFor="let d of semana">{{ d }}</span>
-    </div>
-    <div class="dias">
-      <span *ngFor="let dia of dias"
-            [class.selecionado]="dia === 14"
-            [class.evento]="dia === 17 || dia === 22">
-        {{ dia }}
-      </span>
-    </div>
-  </div>
-
-  <div class="card compromisso">
-    <div class="linha">
-      <span class="bolinha"></span>
-      <strong>Reunião cliente</strong>
-      <span class="hora">09:00</span>
-    </div>
-    <p>Look: <span class="roxo">Minimalista Clean</span></p>
-    <div class="botoes">
-      <button class="btn principal">Ver look</button>
-      <button class="btn editar">Editar</button>
-      <button class="btn excluir">Excluir</button>
-    </div>
-  </div>
+<ion-header class="ion-no-border"><div class="topo">
+<button class="circulo" type="button" (click)="voltar()" aria-label="Voltar"><ion-icon name="arrow-back"></ion-icon></button>
+<button class="circulo" type="button" (click)="mudarMes(-1)" aria-label="Mês anterior"><ion-icon name="chevron-back"></ion-icon></button>
+<h1 style="text-transform:capitalize">{{tituloMes}}</h1>
+<button class="circulo" type="button" (click)="mudarMes(1)" aria-label="Próximo mês"><ion-icon name="chevron-forward"></ion-icon></button>
+<button class="circulo" type="button" (click)="novoEvento()" aria-label="Novo compromisso"><ion-icon name="add"></ion-icon></button>
+</div></ion-header>
+<ion-content><div class="card calendario"><div class="semana"><span *ngFor="let d of semana">{{d}}</span></div>
+<div class="dias"><button type="button" *ngFor="let dia of dias" [disabled]="!dia" (click)="escolher(dia)" [class.selecionado]="dia && diaIso(dia)===selecionado" [class.evento]="dia && temEvento(dia)" [attr.aria-label]="dia ? 'Selecionar dia '+dia : 'Sem dia'">{{dia}}</button></div></div>
+<p *ngIf="erro" role="alert" style="color:#f9a8d4;margin-top:16px">{{erro}}</p>
+<div class="card compromisso"><h2 style="color:var(--texto);font-size:16px;margin:0 0 14px">Compromissos de {{selecionado}}</h2>
+<p *ngIf="!eventosDia.length" style="color:var(--suave)">Nenhum compromisso. Use o botão + para adicionar.</p>
+<div *ngFor="let e of eventosDia" style="margin:12px 0;padding:12px;border:1px solid var(--borda);border-radius:12px">
+<div class="linha"><span class="bolinha"></span><strong style="color:var(--texto)">{{e.title}}</strong><span class="hora" style="color:var(--suave)">{{e.time}}</span></div>
+<div class="botoes" style="margin-top:12px"><button type="button" class="btn excluir" (click)="excluir(e)">Excluir</button></div></div></div>
 </ion-content>
-
-<ion-footer class="ion-no-border">
-  <nav class="abas">
-    <a routerLink="/home" class="ativo"><ion-icon name="home-outline"></ion-icon>Início</a>
-    <a><ion-icon name="shirt-outline"></ion-icon>Guarda-roupa</a>
-    <a><ion-icon name="star-outline"></ion-icon>Looks</a>
-    <a><ion-icon name="compass-outline"></ion-icon>Explore</a>
-    <a><ion-icon name="person-outline"></ion-icon>Perfil</a>
-  </nav>
-</ion-footer>

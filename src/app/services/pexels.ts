@@ -1,30 +1,10 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-
-@Injectable({
-  providedIn: 'root'
-})
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../environments/environment';
+@Injectable({ providedIn: 'root' })
 export class PexelsService {
-
   private http = inject(HttpClient);
-
-  private apiUrl = 'https://api.pexels.com/v1/search';
-
-  private apiKey = 'j72cgfc3YH0UJbIXbN66FpsAPcCjhn2o6gxM2hrORvaHt9nTHSAqHmW3';
-
   buscarFotos(query: string, page: number = 1) {
-
-    const headers = new HttpHeaders({
-      Authorization: this.apiKey
-    });
-
-    return this.http.get<any>(this.apiUrl, {
-      headers,
-      params: {
-        query,
-        page,
-        per_page: 20
-      }
-    });
+    return this.http.get<any>(`${environment.apiUrl}/pexels/search`, { params: { query: query.trim(), page: String(page) } });
   }
 }

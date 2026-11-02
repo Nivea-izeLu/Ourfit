@@ -1,0 +1,7 @@
+<ion-header><ion-toolbar><ion-buttons slot="start"><ion-back-button defaultHref="/tabs/home"></ion-back-button></ion-buttons><ion-title>Ourfit IA</ion-title></ion-toolbar></ion-header>
+<ion-content class="chat-content"><div class="mensagens">
+  <div class="mensagem" *ngFor="let m of mensagens" [class.usuario]="m.role === 'user'"><span class="rotulo">{{m.role === 'user' ? 'Você' : 'Ourfit IA'}}</span><p>{{m.content}}</p></div>
+  <div class="mensagem" *ngIf="carregando"><span class="rotulo">Ourfit IA</span><ion-spinner name="dots"></ion-spinner></div>
+  <p class="erro" *ngIf="erro">{{erro}}</p>
+</div></ion-content>
+<form class="entrada" (ngSubmit)="enviar()"><ion-input name="texto" [(ngModel)]="texto" placeholder="Converse sobre seu estilo..." (keydown.enter)="enviar(); $event.preventDefault()"></ion-input><ion-button type="submit" [disabled]="!texto.trim() || carregando"><ion-icon name="send-outline"></ion-icon></ion-button></form>

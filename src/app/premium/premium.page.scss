@@ -156,3 +156,10 @@
   font-weight: 500;
   font-size: 15px;
 }
+
+/* O tema escuro aplica-se ao conteúdo premium também. */
+:host-context(html.escuro) .premium-content { --background: var(--fundo); }
+:host-context(html.escuro) .tabela { background: var(--superficie); }
+:host-context(html.escuro) .tabela .linha { border-color: var(--borda); }
+:host-context(html.escuro) .tabela .col-nome { color: var(--texto); }
+:host-context(html.escuro) .tabela .col-free, :host-context(html.escuro) .tabela .cabecalho { color: var(--suave); }

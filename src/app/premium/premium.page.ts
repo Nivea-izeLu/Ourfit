@@ -19,7 +19,6 @@ export class PremiumPage {
   recursos: Recurso[] = [
     { nome: 'Armazenamento ilimitado', gratuito: false, pro: true },
     { nome: 'IA ilimitada para looks', gratuito: false, pro: true },
-    { nome: 'Avatar virtual', gratuito: false, pro: true },
     { nome: 'Personalização de tema', gratuito: false, pro: true },
     { nome: 'Cadastro de peças (50)', gratuito: true, pro: true },
     { nome: 'Geração de looks (5/mês)', gratuito: true, pro: true },
@@ -37,8 +36,4 @@ export class PremiumPage {
     // TODO: aqui entra a chamada de pagamento/assinatura
   }
 
-  verAvatar() {
-    // TODO: aponte para a rota do seu avatar, ex.:
-    // this.router.navigate(['/tab5']);
-  }
 }

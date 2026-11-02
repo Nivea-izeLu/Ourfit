@@ -1,39 +1,91 @@
 <ion-content class="pagina">
   <div class="topo-grad perfil-topo">
-    <h2 style="text-align: left">Perfil</h2>
+    <div class="topo-perfil">
+      <h2>Perfil</h2>
+      <div class="icones">
+        <button type="button" (click)="irPara('/calendario')" aria-label="Calendário"><ion-icon name="calendar-outline"></ion-icon></button>
+        <button type="button" (click)="abrirBusca()" aria-label="Pesquisar pessoas"><ion-icon name="search-outline"></ion-icon></button>
+        <button type="button" (click)="irPara('/configuracoes')" aria-label="Configurações"><ion-icon name="settings-outline"></ion-icon></button>
+      </div>
+    </div>
     <div class="quem">
-      <img
-        class="foto"
-        [src]="img('1531746020798-e6953c6e8e04', 200, 200)"
-        alt="Ana"
-      />
-      <strong>Ana Costa</strong>
-      <span class="handle">@ana.costa</span>
-      <p>Apaixonada por moda sustentável e looks criativos</p>
+      <img *ngIf="auth.foto" [src]="auth.foto" alt="Minha foto de perfil" class="avatar-perfil" />
+      <div *ngIf="!auth.foto" class="perfil-iniciais">{{ iniciais }}</div>
+      <strong>{{ auth.nome }}</strong>
+      <p>{{ auth.email }}</p>
     </div>
   </div>
 
   <div class="corpo-pag">
     <div class="stats">
-      <div *ngFor="let s of stats">
-        <strong>{{ s.n }}</strong><span>{{ s.l }}</span>
-      </div>
+      <div><strong>{{ favoritos.length }}</strong><span>Favoritos</span></div>
+      <div><strong>{{ publicos.length }}</strong><span>Compartilhados</span></div>
     </div>
+    <button class="btn-claro" type="button" (click)="irPara('/editar-perfil')">Editar perfil</button>
 
-    <button class="btn-claro" routerLink="/editar-perfil">Editar perfil</button>
-
-
-    <p class="titulo-sec">Looks favoritos</p>
-    <div class="favs">
-      <div class="fav-card" *ngFor="let l of favoritos">
-        <img [src]="img(l.img, 400, 240)" [alt]="l.nome" />
+    <div class="titulo-favoritos"><p class="titulo-sec">Looks favoritos</p><small>Até 4 destaques</small></div>
+    <div class="favs" *ngIf="favoritos.length">
+      <div class="fav-card" *ngFor="let l of favoritos | slice:0:4">
+        <img [src]="l.img" [alt]="l.nome" loading="lazy" />
         <span>{{ l.nome }}</span>
       </div>
     </div>
+    <p class="favoritos-vazio" *ngIf="!favoritos.length">Favorite inspirações na aba Explore para vê-las aqui.</p>
+    <div class="compartilhar-antigos" *ngIf="haFavoritosNaoPublicados">
+      <p>Você tem favoritos que ainda não aparecem para outras pessoas.</p>
+      <button type="button" (click)="publicarFavoritosAntigos()" [disabled]="publicando">{{ publicando ? 'Compartilhando...' : 'Compartilhar meus favoritos no perfil público' }}</button>
+    </div>
+    <p class="busca-info" *ngIf="mensagemPublicacao" role="status">{{ mensagemPublicacao }}</p>
 
-    <button class="btn-claro">Histórico de looks ›</button>
-    <button class="btn-verde">Doações e Reaproveitamento</button>
-       <button class="btn-laranja" routerLink="/premium">Assinar premium</button>
+    <button class="btn-claro" routerLink="/historico">Histórico de looks ›</button>
+    <button class="btn-verde" routerLink="/doacoes">Doações e Reaproveitamento</button>
+    <button class="btn-laranja" routerLink="/premium">Assinar premium</button>
   </div>
 
+  <div *ngIf="buscandoPerfil" class="busca-fundo" (click)="fecharBusca()">
+    <section class="busca-modal" aria-label="Pesquisar pessoas" (click)="$event.stopPropagation()">
+      <ng-container *ngIf="!perfilSelecionado; else visualizarPerfil">
+        <header class="busca-cabecalho">
+          <div><small>COMUNIDADE OURFIT</small><h3>Pesquisar pessoas</h3></div>
+          <button class="busca-fechar" type="button" (click)="fecharBusca()" aria-label="Fechar busca"><ion-icon name="close-outline"></ion-icon></button>
+        </header>
+        <div class="busca-form">
+          <ion-icon name="search-outline"></ion-icon>
+          <input name="buscar-pessoas" type="search" [(ngModel)]="termoPerfil" (ngModelChange)="entradaBusca($event)" placeholder="Pesquisar pelo nome" autocomplete="off" aria-label="Pesquisar pelo nome" />
+          <button *ngIf="termoPerfil" class="limpar-busca" type="button" (click)="limparBusca()" aria-label="Limpar busca">✕</button>
+        </div>
+        <p class="busca-descricao">{{ termoPerfil ? 'Resultados da pesquisa' : 'Pessoas no Ourfit' }}</p>
+        <p *ngIf="buscando" class="busca-info" role="status">Procurando pessoas...</p>
+        <p *ngIf="!buscando && mensagemBusca" class="busca-info" role="status">{{ mensagemBusca }}</p>
+        <div class="busca-resultados">
+          <button type="button" *ngFor="let perfil of resultadosPerfis" class="busca-resultado" (click)="abrirPerfilPublico(perfil)">
+            <img *ngIf="perfil.foto" [src]="perfil.foto" alt="Foto de perfil" />
+            <span *ngIf="!perfil.foto" class="busca-iniciais">{{ inicialPerfil(perfil.nome) }}</span>
+            <span class="busca-dados"><strong>{{ perfil.nome }}</strong><small>Ver perfil e favoritos</small></span>
+            <span class="busca-seta">›</span>
+          </button>
+        </div>
+      </ng-container>
+      <ng-template #visualizarPerfil>
+        <header class="busca-cabecalho">
+          <button class="perfil-voltar" type="button" (click)="voltarBusca()"><ion-icon name="arrow-back-outline"></ion-icon> Voltar</button>
+          <button class="busca-fechar" type="button" (click)="fecharBusca()" aria-label="Fechar perfil"><ion-icon name="close-outline"></ion-icon></button>
+        </header>
+        <section class="perfil-publico" *ngIf="perfilSelecionado as pessoa">
+          <img *ngIf="pessoa.foto" class="avatar-publico" [src]="pessoa.foto" alt="Foto pública de perfil" />
+          <div *ngIf="!pessoa.foto" class="perfil-iniciais">{{ inicialPerfil(pessoa.nome) }}</div>
+          <h3>{{ pessoa.nome }}</h3>
+          <p>Perfil público no Ourfit</p>
+          <div class="publico-contagem"><strong>{{ favoritosPerfil.length }}</strong><span>Looks favoritos compartilhados</span></div>
+          <div class="linha-titulo"><ion-icon name="heart-outline"></ion-icon> Inspirações favoritas</div>
+          <p *ngIf="carregandoPerfil" class="busca-info">Carregando inspirações...</p>
+          <p *ngIf="erroPerfil" class="busca-info" role="alert">{{ erroPerfil }}</p>
+          <p *ngIf="!carregandoPerfil && !erroPerfil && !favoritosPerfil.length" class="favoritos-vazio">Esta pessoa ainda não compartilhou looks favoritos.</p>
+          <div class="galeria-publica" *ngIf="favoritosPerfil.length">
+            <a *ngFor="let url of favoritosPerfil" [href]="url" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagem favorita"><img [src]="url" alt="Inspiração favorita compartilhada" loading="lazy" /></a>
+          </div>
+        </section>
+      </ng-template>
+    </section>
+  </div>
 </ion-content>

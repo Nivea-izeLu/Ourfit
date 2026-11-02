@@ -1,5 +1,6 @@
 export const environment = {
   production: false,
+  apiUrl: 'http://localhost:3000/api',
   firebaseConfig: {
     apiKey: 'AIzaSyAwXUtZOrYLkxgkacOhGJX753kOv1Ie69Q',
     authDomain: 'ourfit-guardaroupadigital.firebaseapp.com',

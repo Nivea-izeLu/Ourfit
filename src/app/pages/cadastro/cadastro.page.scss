@@ -1,0 +1,22 @@
+.cadastro-content {--background:#26183f;--color:#fff}
+.fundo{min-height:100%;box-sizing:border-box;padding:38px 24px 28px;color:white;background:linear-gradient(180deg,rgba(123,67,217,.73),rgba(33,19,51,.94)),url('/assets/img/fundo.png') center/cover no-repeat;display:flex;flex-direction:column}
+.cabecalho{display:flex;align-items:center;gap:10px;font-weight:650;font-size:14px}.cabecalho button{border:0;border-radius:50%;width:34px;height:34px;color:#fff;background:#ffffff30;font-size:27px;line-height:1}
+.logo{text-align:center;margin:56px 0 24px;font:400 36px 'DM Serif Display',Georgia,serif}.letra-i{position:relative;display:inline-block}.estrela{position:absolute;left:50%;top:-.28em;transform:translateX(-50%);font-size:.22em;color:#ffd660;line-height:1}
+.formulario{display:flex;flex-direction:column;gap:8px}.formulario label{font-size:12px;color:#e4d6fb;margin-top:8px}.formulario input{box-sizing:border-box;width:100%;height:44px;border:1px solid #ffffff56;border-radius:13px;outline:0;padding:0 13px;background:#ffffff26;color:#fff;font:inherit;font-size:13px}.formulario input::placeholder{color:#ffffff8c}.formulario input:focus{border-color:white}.senha{position:relative}.senha input{padding-right:65px}.senha button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;color:#e5dafa;font-size:11px}.criar{margin-top:12px;background:#f7f4ff;color:#7838ef;border:0;border-radius:13px;height:46px;font-weight:750}.criar:disabled{opacity:.7}.rodape{text-align:center;color:#dbd0ef;font-size:12px;margin:16px 0 0}.rodape button{background:none;border:0;color:white;font:inherit;font-weight:750}
+
+/* A estrela substitui o pingo do i sem ponto (U+0131). */
+.logo .letra-i { position: relative; display: inline-block; }
+.logo .letra-i .estrela { position: absolute; top: -.30em; left: 50%; right: auto; margin: 0; transform: translateX(-50%); display: block; line-height: 1; font-size: .22em; color: #ffd660; pointer-events: none; }
+
+.logo .letra-i .estrela { top: -.19em !important; font-size: .29em !important; }
+
+.senha button { display:grid;place-items:center;width:38px;height:38px;right:4px;cursor:pointer; }
+.senha button ion-icon { font-size:20px;color:#f4ebff; }
+.logo .letra-i .estrela { top:.04em !important;font-size:.26em !important; }
+
+.auth-erro { padding:12px 14px; border-radius:12px; background:rgba(127,29,29,.80); color:#fff; border:1px solid #fca5a5; font-size:13px; margin:12px 0 0; }
+.logo .letra-i .estrela { top:.18em !important; }
+
+/* Centralização precisa do ícone no botão circular */
+.cabecalho button { display: inline-flex; align-items: center; justify-content: center; padding: 0; line-height: 1; flex-shrink: 0; text-align: center; }
+.cabecalho button ion-icon { display:block; margin:0; }

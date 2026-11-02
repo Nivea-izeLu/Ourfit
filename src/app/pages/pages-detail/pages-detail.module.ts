@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
-import { IonicModule } from '@ionic/angular/lazy';
+import { IonContent } from '@ionic/angular';
 
 import { PagesDetailPageRoutingModule } from './pages-detail-routing.module';
 
@@ -12,7 +12,7 @@ import { PagesDetailPage } from './pages-detail.page';
   imports: [
     CommonModule,
     FormsModule,
-    IonicModule,
+    IonContent,
     PagesDetailPageRoutingModule
   ],
   declarations: [PagesDetailPage]

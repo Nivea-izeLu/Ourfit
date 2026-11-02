@@ -1,0 +1,209 @@
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+:root {
+  --ion-font-family: "Outfit", sans-serif;
+
+  --destaque: #7c3aed;
+  --fundo: #ebe4ff;
+  --superficie: #ede9fe;
+  --card: #ffffff;
+  --borda: #ddd6fe;
+  --texto: #1e1b2e;
+  --suave: #6b6480;
+  --grad-topo: linear-gradient(
+    to bottom,
+    var(--destaque) 0%,
+    #8b5cf6 35%,
+    #a78bfa 65%,
+    var(--fundo) 100%
+  );
+}
+
+html.escuro {
+  --fundo: #1c1124;
+  --superficie: #2a1e3f;
+  --card: #231637;
+  --borda: #3d2a5c;
+  --texto: #f5f3ff;
+  --suave: #a78bfa;
+  --grad-topo: linear-gradient(
+    to bottom,
+    #4c1d95 0%,
+    #2a1e3f 55%,
+    #1c1124 100%
+  );
+}
+
+ion-app,
+ion-tabs,
+ion-router-outlet {
+  height: 100%;
+}
+
+.pagina {
+  --background: var(--fundo);
+}
+.topo-grad {
+  background: var(--grad-topo);
+  padding: 48px 20px 44px;
+}
+.topo-grad h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+}
+.topo-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.btn-topo {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.corpo-pag {
+  padding: 0 20px 24px;
+  margin-top: -20px;
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0 12px;
+}
+.chip {
+  white-space: nowrap;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--superficie);
+  color: var(--suave);
+  border: 1px solid var(--borda);
+}
+.chip.ativo {
+  background: var(--destaque);
+  color: #fff;
+  border-color: var(--destaque);
+}
+.btn-roxo {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 16px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  background: linear-gradient(135deg, var(--destaque), #a78bfa);
+  margin-top: 16px;
+}
+.btn-claro {
+  width: 100%;
+  padding: 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  margin-top: 10px;
+}
+.titulo-sec {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--suave);
+  margin: 16px 0 12px;
+}
+
+.btn-laranja {
+  display: block !important;
+  width: 100% !important;
+  padding: 14px !important;
+  margin-top: 10px !important;
+  border: none !important;
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, #f97316, #fb923c) !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  font-size: 15px !important;
+}
+
+.acoes {
+  ion-button {
+    height: 48px;
+    margin: 0 0 12px;
+    font-weight: 600;
+    text-transform: none;
+    font-size: 14px;
+  }
+
+  .btn-entrar {
+    --background: linear-gradient(90deg, #7c4dff, #a88bff);
+    --border-radius: 12px;
+    --box-shadow: none;
+  }
+
+  .btn-criar {
+    --color: #fff;
+    --border-color: rgba(255, 255, 255, 0.4);
+    --border-radius: 12px;
+    --background: rgba(255, 255, 255, 0.05);
+  }
+
+  .termos {
+    text-align: center;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 8px;
+  }
+}
+
+html,
+body,
+ion-app,
+ion-tabs,
+ion-router-outlet {
+  background: var(--fundo);
+}
+
+ion-content {
+  --background: var(--fundo);
+}
+
+/* Paletas acessíveis: evitam depender de distinções vermelho/verde e azul/amarelo. */
+html[data-daltonismo="Deuteranopia"], html[data-daltonismo="Protanopia"] {
+  --fundo:#edf2ff; --superficie:#dfe8ff; --borda:#a6bce9; --suave:#3c5276;
+  --grad-topo:linear-gradient(to bottom,#17419d,#497fcf,var(--fundo));
+}
+html[data-daltonismo="Tritanopia"] {
+  --fundo:#fff0f3; --superficie:#ffe0e8; --borda:#e7a6b7; --suave:#733e53;
+  --grad-topo:linear-gradient(to bottom,#8f224c,#c4567e,var(--fundo));
+}
+html.escuro[data-daltonismo]:not([data-daltonismo="Normal"]) {
+  --fundo:#171b29; --superficie:#242d42; --card:#202638; --borda:#4b5a78; --texto:#f5f7ff; --suave:#c1cce4;
+}
+
+/* Os filtros simulam alterações na percepção das cores em TODA a aplicação,
+   inclusive fotos remotas de roupas e avatares. Não são ferramentas diagnósticas. */
+html[data-daltonismo="Deuteranopia"] ion-app { filter: url(#f-deuteranopia); }
+html[data-daltonismo="Protanopia"] ion-app { filter: url(#f-protanopia); }
+html[data-daltonismo="Tritanopia"] ion-app { filter: url(#f-tritanopia); }

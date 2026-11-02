@@ -5,25 +5,25 @@
     </button>
     <div>
       <h1>Peças sem uso</h1>
-      <p>Selecione e gere um look novo</p>
+      <p>Selecione suas peças para consultar e montar combinações</p>
     </div>
   </div>
 
   <div class="conteudo">
-    <span class="contador">{{ totalSelecionadas }} selecionadas</span>
+    <span class="contador">{{ totalSelecionadas }} selecionadas · {{ pecas.length }} peças disponíveis</span><p *ngIf="mensagem" class="contador">{{mensagem}}</p><p *ngIf="!pecas.length && !mensagem" class="contador">Ainda não há peças no seu guarda-roupa. Salve alguma no Explore para começar.</p>
 
     <div class="grid">
       <div class="card" *ngFor="let peca of pecas"
            [class.ativo]="peca.selecionada" (click)="alternar(peca)">
         <div class="foto">
-          <img [src]="peca.imagem" [alt]="peca.nome" (error)="imagemErro($event)" />
+          <img *ngIf="peca.imagem" [src]="peca.imagem" [alt]="peca.nome" (error)="imagemErro($event)" />
           <span class="check" *ngIf="peca.selecionada">
             <ion-icon name="checkmark"></ion-icon>
           </span>
         </div>
         <div class="info">
           <strong>{{ peca.nome }}</strong>
-          <small>{{ peca.categoria }} · sem uso há +30 dias</small>
+          <small>{{ peca.categoria }}</small>
         </div>
       </div>
     </div>
@@ -32,7 +32,7 @@
   <div class="rodape" *ngIf="totalSelecionadas > 0">
     <button class="btn-gerar" (click)="gerarLook()">
       <ion-icon name="sparkles"></ion-icon>
-      Gerar look ({{ totalSelecionadas }})
+      Abrir primeira peça selecionada ({{ totalSelecionadas }})
     </button>
   </div>
 </ion-content>
