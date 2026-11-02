@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonContent } from '@ionic/angular';
@@ -14,5 +14,6 @@ import { LoginPage } from './login.page';
     LoginPageRoutingModule,
   ],
   declarations: [LoginPage],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class LoginPageModule {}

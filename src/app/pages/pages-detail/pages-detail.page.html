@@ -1,28 +1,15 @@
-<ion-header>
-  <ion-toolbar color="primary">
-    <ion-buttons slot="start">
-      <ion-back-button defaultHref="/tabs/home"></ion-back-button>
-    </ion-buttons>
-
-    <ion-title>{{ isNewItem ? 'Adicionar Novo Item' : 'Editar Item' }}</ion-title>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content class="ion-padding">
-  <form #form="ngForm" (ngSubmit)="saveItem()">
-
-    <ion-item>
-      <ion-label position="floating">Nome</ion-label>
-      <ion-input type="text" [(ngModel)]="item.name" name="name" required></ion-input>
-    </ion-item>
-
-    <ion-item>
-      <ion-label position="floating">Descrição</ion-label>
-      <ion-textarea rows="4" [(ngModel)]="item.description" name="description"></ion-textarea>
-    </ion-item>
-
-    <ion-button expand="full" type="submit" [disabled]="!form.valid" class="ion-margin-top">
-      Salvar
-    </ion-button>
-  </form>
+<ion-content class="pagina">
+  <header class="detalhe-header"><button type="button" (click)="voltar()" aria-label="Voltar">‹</button><div><small>GUARDA-ROUPA</small><h2>{{itemId?'Editar peça':'Nova peça'}}</h2></div></header>
+  <main class="detalhe-corpo"><p class="aviso" *ngIf="carregando">Carregando sua peça...</p><p class="erro" *ngIf="erro" role="alert">{{erro}}</p><button type="button" *ngIf="erro && itemId" (click)="tentarNovamente()">Tentar novamente</button><p class="sucesso" *ngIf="msg">{{msg}}</p>
+    <div *ngIf="!carregando" class="detalhe-card">
+      <div class="preview" *ngIf="item.imageUrl"><img [src]="item.imageUrl" [alt]="item.name || 'Foto da peça'"/><span class="origem">{{item.source==='pexels'?'Inspiração do Pexels':'Sua peça'}}</span></div>
+      <form (ngSubmit)="salvar()"><label for="item-nome">Nome da peça</label><input id="item-nome" name="itemNome" type="text" [(ngModel)]="item.name" maxlength="100" placeholder="Ex.: jaqueta preta" required/>
+        <label for="item-categoria">Categoria</label><select name="itemCategoria" id="item-categoria" [(ngModel)]="item.category"><option value="">Sem categoria</option><option value="Tops">Tops</option><option value="Calças">Calças</option><option value="Vestidos">Vestidos</option><option value="Calçados">Calçados</option><option value="Acessórios">Acessórios</option></select>
+        <label for="item-descricao">Descrição (opcional)</label><textarea id="item-descricao" name="itemDescricao" [(ngModel)]="item.description" rows="4" placeholder="Cor, tecido, estilo, ocasião..."></textarea>
+        <button class="salvar" type="submit" [disabled]="salvando||!item.name.trim()">{{salvando?'Salvando...':'Salvar alterações'}}</button>
+      </form>
+      <div class="pasta-item" *ngIf="itemId"><h3>Adicionar a uma pasta</h3><p>Guarde esta peça em uma coleção do seu armário.</p><div class="pasta-linha"><select [(ngModel)]="pastaSelecionada" aria-label="Escolher pasta"><option value="">Escolha uma pasta</option><option *ngFor="let p of pastas" [value]="p.id">{{p.nome}}</option></select><button (click)="adicionarPasta()" [disabled]="!pastaSelecionada">Adicionar</button></div><small *ngIf="!pastas.length">Crie uma pasta na aba Guarda-roupa.</small></div>
+      <button type="button" class="excluir" *ngIf="itemId" (click)="excluir()">Excluir peça</button>
+    </div>
+  </main>
 </ion-content>

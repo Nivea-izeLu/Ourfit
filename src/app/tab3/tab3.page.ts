@@ -1,79 +1,24 @@
-import { Component } from "@angular/core";
-
-@Component({
-  selector: "app-tab3",
-  templateUrl: "tab3.page.html",
-  styleUrls: ["tab3.page.scss"],
-  standalone: false,
-})
-export class Tab3Page {
-  filtros = ["Tudo", "Tops", "Calças", "Vestidos", "Calçados"];
-  filtro = "Tudo";
-
-  pecas = [
-    {
-      nome: "Blusa linho off-white",
-      cat: "Tops",
-      img: "1594938298603-c8148c4b4a3b",
-    },
-    {
-      nome: "Calça wide leg bege",
-      cat: "Calças",
-      img: "1584464491033-06628f3a6b7b",
-    },
-    {
-      nome: "Vestido midi lavanda",
-      cat: "Vestidos",
-      img: "1595777457583-95e059d581b8",
-    },
-    { nome: "Jaqueta jeans", cat: "Tops", img: "1551537482-f2075a1d41f2" },
-    {
-      nome: "Saia midi plissada",
-      cat: "Vestidos",
-      img: "1583496661160-fb5218afa9a9",
-    },
-    {
-      nome: "Tênis chunky branco",
-      cat: "Calçados",
-      img: "1542291026-7eec264c27ff",
-    },
-  ];
-
-  looks = [
-    {
-      nome: "Minimalista Clean",
-      estilo: "Minimalista",
-      ocasiao: "Trabalho",
-      ia: true,
-      img: "1581044777550-4cfa60707c03",
-    },
-    {
-      nome: "Fim de Semana Fácil",
-      estilo: "Casual",
-      ocasiao: "Lazer",
-      ia: false,
-      img: "1529139574466-a303027c1d8b",
-    },
-    {
-      nome: "Noite Romântica",
-      estilo: "Romântico",
-      ocasiao: "Noite",
-      ia: true,
-      img: "1515886657613-9f3515b0c78f",
-    },
-  ];
-
-  pecasFiltradas() {
-    return this.filtro === "Tudo"
-      ? this.pecas
-      : this.pecas.filter((p) => p.cat === this.filtro);
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { DataService, Item } from '../services/data';
+import { AuthService } from '../services/auth.service';
+@Component({selector:'app-tab3',templateUrl:'tab3.page.html',styleUrls:['tab3.page.scss'],standalone:false})
+export class Tab3Page implements OnInit,OnDestroy {
+  filtros=['Tudo','Tops','Calças','Vestidos','Calçados','Acessórios'];
+  filtro='Tudo';busca='';pecas:Item[]=[]; carregando=false; erro='';
+  private sub?:Subscription; private authSub?:Subscription; private uid:string|null=null;
+  constructor(private data:DataService,private router:Router,private auth:AuthService, private cdr: ChangeDetectorRef){}
+  ngOnInit(){this.authSub=this.auth.usuario$.subscribe(u=>{if(u?.uid===this.uid)return;this.uid=u?.uid||null;this.atualizarPecas();});}
+  ionViewWillEnter(){ if ((!this.sub || this.sub.closed) && this.auth.usuario?.uid) this.atualizarPecas(); }
+  ngOnDestroy(){this.sub?.unsubscribe();this.authSub?.unsubscribe();}
+  atualizarPecas(){
+    this.sub?.unsubscribe();this.pecas=[];this.erro='';this.carregando=!!this.auth.usuario?.uid;this.cdr.markForCheck();
+    const uid=this.auth.usuario?.uid;if(!uid){this.carregando=false;return;}
+    this.sub=this.data.getItems().subscribe({next:items=>{if(this.auth.usuario?.uid===uid){this.pecas=[...items];this.carregando=false;this.cdr.markForCheck();}},error:e=>{console.error('Peças:',e);this.erro='Não foi possível carregar suas peças. Confira as regras do Firestore.';this.carregando=false;this.cdr.markForCheck();}});
   }
-
-  img(id: string, w = 400, h = 500) {
-    return `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&auto=format&q=80`;
-  }
-
-  gerar() {
-    alert("Gerando look com IA... (em breve)");
-  }
+  pecasFiltradas(){const busca=this.busca.toLowerCase().trim();return this.pecas.filter(p=>(this.filtro==='Tudo'||(p.category||'').toLowerCase()===this.filtro.toLowerCase())&&(!busca||(p.name+' '+p.description).toLowerCase().includes(busca)));}
+  abrirPeca(p:Item){if(p.id)this.router.navigateByUrl('/item-detail/'+encodeURIComponent(p.id));}
+  abrirHistorico(){this.router.navigateByUrl('/historico');}
+  adicionar(){this.router.navigateByUrl('/adicionar-peca');}
 }

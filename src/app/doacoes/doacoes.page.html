@@ -1,0 +1,81 @@
+<ion-content class="pagina">
+  <div class="topo">
+    <button class="voltar" (click)="voltar()"><ion-icon name="arrow-back-outline"></ion-icon></button>
+    <h2>{{ modo === 'lista' ? 'Doações e Reaproveitamento' : 'Selecionar para doação' }}</h2>
+  </div>
+
+  <!-- TELA 1: lista de locais -->
+  <div class="corpo" *ngIf="modo === 'lista'">
+    <div class="banner">
+      <strong>Moda consciente</strong>
+      <p>Doe, venda ou reaproveite suas peças. Cada ação conta para um planeta mais sustentável.</p>
+    </div>
+
+    <div class="busca">
+      <ion-icon name="search-outline"></ion-icon>
+      <input [(ngModel)]="busca" placeholder="Buscar ONGs, brechós, pontos de coleta..." />
+    </div>
+
+    <div class="chips">
+      <button class="chip" *ngFor="let f of filtros" [class.ativo]="filtro === f" (click)="filtro = f">{{ f }}</button>
+    </div>
+
+    <div class="vazio" *ngIf="filtrados.length === 0">
+      <ion-icon name="search-outline"></ion-icon>
+      <strong>Nenhum resultado</strong>
+      <p>Tente outra busca.</p>
+    </div>
+
+    <div class="local" *ngFor="let l of filtrados">
+      <div class="local-icone"><ion-icon [name]="l.icone"></ion-icon></div>
+      <div class="local-info">
+        <strong>{{ l.nome }}</strong>
+        <span class="tipo">{{ l.tipo }}</span>
+        <p><ion-icon name="location-outline"></ion-icon> {{ l.end }}</p>
+        <p><ion-icon name="time-outline"></ion-icon> {{ l.horario }}</p>
+      </div>
+    </div>
+
+    <button class="verde" (click)="modo = 'selecionar'">Escolher peça(s) para doação</button>
+  </div>
+
+  <!-- TELA 2: selecionar peças -->
+  <div class="corpo" *ngIf="modo === 'selecionar'">
+    <p class="contador"><strong>{{ selecionadas.length }}</strong> selecionada{{ selecionadas.length !== 1 ? 's' : '' }}</p>
+
+    <div class="grade">
+      <button class="peca" *ngFor="let p of pecas" [class.sel]="selecionadas.includes(p.id)" (click)="alternar(p.id)">
+        <img [src]="img(p.img)" [alt]="p.nome" />
+        <div class="check" *ngIf="selecionadas.includes(p.id)"><ion-icon name="checkmark-outline"></ion-icon></div>
+        <div class="peca-info">
+          <strong>{{ p.nome }}</strong>
+          <small>{{ p.cat }}</small>
+        </div>
+      </button>
+    </div>
+
+    <button class="verde" *ngIf="selecionadas.length > 0" (click)="confirmando = true">
+      Remover peças ({{ selecionadas.length }})
+    </button>
+  </div>
+
+  <!-- Confirmação -->
+  <div class="overlay" *ngIf="confirmando">
+    <div class="sheet">
+      <strong>Confirmar doação?</strong>
+      <div class="botoes">
+        <button class="cancelar" (click)="confirmando = false">Cancelar</button>
+        <button class="ok" (click)="confirmar()">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sucesso -->
+  <div class="overlay centro" *ngIf="sucesso">
+    <div class="sucesso">
+      <ion-icon name="leaf-outline"></ion-icon>
+      <strong>Obrigada por dar um novo destino a suas roupas,</strong>
+      <span>o meio ambiente agradece.</span>
+    </div>
+  </div>
+</ion-content>

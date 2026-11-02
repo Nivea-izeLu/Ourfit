@@ -1,67 +1,175 @@
-$roxo: #7c3aed;
-$fundo: #ede9fe;
+$roxo: var(--destaque);
+$fundo: var(--superficie);
 
-ion-content { --background: #{$fundo}; --padding-start: 20px; --padding-end: 20px; }
+ion-content {
+  --background: #{$fundo};
+  --padding-start: 20px;
+  --padding-end: 20px;
+}
 
 .topo {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 20px; background: linear-gradient(#{$roxo}, #{$fundo});
-  h1 { color: #fff; font-size: 18px; font-weight: 600; margin: 0; }
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  background: linear-gradient(#{$roxo}, #{$fundo});
+  h1 {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+  }
 }
 .circulo {
-  width: 32px; height: 32px; border-radius: 50%; border: none;
-  background: rgba(255,255,255,.25); color: #fff; font-size: 18px;
-  display: flex; align-items: center; justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .card {
-  background: #fff; border-radius: 18px; margin-top: 24px;
-  border: 1px solid #ddd6fe; overflow: hidden;
+  background: var(--card);
+  border-radius: 18px;
+  margin-top: 24px;
+  border: 1px solid var(--borda);
+  overflow: hidden;
 }
 
-.semana, .dias { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
-.semana { background: #f5f3ff; padding: 12px 0; font-size: 10px; color: #555; border-bottom: 1px solid #ddd6fe; }
-.dias { padding: 12px 6px; row-gap: 8px; }
+.semana,
+.dias {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+.semana {
+  background: #f5f3ff;
+  padding: 12px 0;
+  font-size: 10px;
+  color: #555;
+  border-bottom: 1px solid var(--borda);
+}
+.dias {
+  padding: 12px 6px;
+  row-gap: 8px;
+}
 .dias span {
-  height: 40px; display: flex; align-items: center; justify-content: center;
-  font-size: 13px; position: relative;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  position: relative;
 }
 .dias .selecionado {
-  background: $roxo; color: #fff; font-weight: 700;
-  border-radius: 50%; width: 46px; height: 46px; margin: auto;
+  background: $roxo;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  margin: auto;
 }
-.dias .evento { font-weight: 700; }
+.dias .evento {
+  font-weight: 700;
+}
 .dias .evento::after {
-  content: ''; position: absolute; bottom: 2px;
-  width: 4px; height: 4px; border-radius: 50%; background: $roxo;
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: $roxo;
 }
 
-.compromisso { padding: 16px; }
-.linha { display: flex; align-items: center; gap: 8px; }
-.bolinha { width: 10px; height: 10px; border-radius: 50%; background: $roxo; }
-.hora { margin-left: auto; font-size: 12px; color: #555; }
-.compromisso p { margin: 6px 0 14px 20px; font-size: 12px; }
-.roxo { color: $roxo; }
+.compromisso {
+  padding: 16px;
+}
+.linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bolinha {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: $roxo;
+}
+.hora {
+  margin-left: auto;
+  font-size: 12px;
+  color: #555;
+}
+.compromisso p {
+  margin: 6px 0 14px 20px;
+  font-size: 12px;
+}
+.roxo {
+  color: $roxo;
+}
 
-.botoes { display: flex; gap: 8px; }
-.btn { flex: 1; padding: 10px; border-radius: 10px; font-size: 13px; border: 1px solid transparent; }
-.principal { background: $roxo; color: #fff; }
-.editar { background: $fundo; border-color: #ddd6fe; color: #444; }
-.excluir { background: #fef2f2; color: #dc2626; }
+.botoes {
+  display: flex;
+  gap: 8px;
+}
+.btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  border: 1px solid transparent;
+}
+.principal {
+  background: $roxo;
+  color: #fff;
+}
+.editar {
+  background: $fundo;
+  border-color: var(--borda);
+  color: #444;
+}
+.excluir {
+  background: #fef2f2;
+  color: #dc2626;
+}
 
 .abas {
-  display: flex; justify-content: space-around; background: #fff;
-  padding: 10px 0 18px; border-top: 1px solid #eee;
+  display: flex;
+  justify-content: space-around;
+  background: var(--card);
+  padding: 10px 0 18px;
+  border-top: 1px solid #eee;
   a {
-    display: flex; flex-direction: column; align-items: center;
-    font-size: 10px; color: #444; text-decoration: none;
-    ion-icon { font-size: 22px; margin-bottom: 2px; }
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 10px;
+    color: #444;
+    text-decoration: none;
+    ion-icon {
+      font-size: 22px;
+      margin-bottom: 2px;
+    }
   }
-  .ativo { color: $roxo; }
+  .ativo {
+    color: $roxo;
+  }
 }
 ion-datetime {
   width: 100%;
   min-height: 380px;
   border-radius: 18px;
-  --background: #ffffff;
+  --background: var(--card);
 }
+
+.dias button {height:40px; border:0; background:transparent; color:var(--texto); border-radius:50%; font:inherit; font-size:13px; cursor:pointer;}
+.dias button:disabled {opacity:0;pointer-events:none;}
+.dias button.selecionado {background:var(--destaque);color:white;font-weight:700;}
+.dias button.evento:not(.selecionado)::after {content:'•';display:block;position:absolute;bottom:0;left:50%;color:var(--destaque);}

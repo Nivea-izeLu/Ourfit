@@ -4,7 +4,7 @@ import {
   homeOutline, shirtOutline, starOutline, compassOutline, personOutline,
   addOutline, sparklesOutline, calendarOutline, chevronForwardOutline,
   chatbubbleOutline, bodyOutline, womanOutline, footstepsOutline,
-  diamondOutline, trashOutline, reorderTwoOutline, pricetagOutline
+  diamondOutline, trashOutline, layersOutline, pricetagOutline
 } from 'ionicons/icons';
 
 @Component({
@@ -19,7 +19,7 @@ export class TabsPage {
       homeOutline, shirtOutline, starOutline, compassOutline, personOutline,
       addOutline, sparklesOutline, calendarOutline, chevronForwardOutline,
       chatbubbleOutline, bodyOutline, womanOutline, footstepsOutline,
-      diamondOutline, trashOutline, reorderTwoOutline, pricetagOutline
+      diamondOutline, trashOutline, layersOutline, pricetagOutline
     });
   }
 }

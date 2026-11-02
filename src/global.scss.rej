@@ -1,0 +1,12 @@
+--- src/global.scss
++++ src/global.scss
+@@ -188,3 +188,9 @@
+ ion-content {
+   --background: var(--fundo);
+ }
++
++/* Os filtros simulam alterações na percepção das cores em TODA a aplicação,
++   inclusive fotos remotas de roupas e avatares. Não são ferramentas diagnósticas. */
++html[data-daltonismo="Deuteranopia"] ion-app { filter: url(#f-deuteranopia); }
++html[data-daltonismo="Protanopia"] ion-app { filter: url(#f-protanopia); }
++html[data-daltonismo="Tritanopia"] ion-app { filter: url(#f-tritanopia); }

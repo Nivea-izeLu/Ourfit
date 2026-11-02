@@ -1,0 +1,47 @@
+<ion-content class="pagina">
+  <div class="topo">
+    <button class="voltar" (click)="voltar()">←</button>
+    <h2>Adicionar peça</h2>
+  </div>
+
+  <div class="corpo">
+    <label class="foto" style="display:flex;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:6px">
+      <img *ngIf="previewFoto" [src]="previewFoto" alt="Prévia da peça" style="width:100%;max-height:220px;object-fit:contain" />
+      <span *ngIf="!previewFoto" class="mais">+</span>
+      <span>{{ previewFoto ? 'Trocar foto' : 'Adicionar foto' }}</span>
+      <input type="file" accept="image/jpeg,image/png,image/webp" (change)="selecionarFoto($event)" style="display:none" />
+    </label>
+
+    <label>Nome da peça *</label>
+    <input class="campo" [(ngModel)]="nome" placeholder="Ex: Blusa linho off-white" />
+
+    <label>Categoria *</label>
+    <div class="chips">
+      <button class="chip" *ngFor="let c of categorias"
+              [class.ativo]="categoria === c" (click)="categoria = c">{{ c }}</button>
+    </div>
+
+    <label>Estilo * <span class="aux">(até 3)</span></label>
+    <div class="chips">
+      <button class="chip" *ngFor="let e of listaEstilos"
+              [class.ativo]="estilos.includes(e)"
+              [class.apagado]="!estilos.includes(e) && estilos.length >= 3"
+              (click)="alternarEstilo(e)">{{ e }}</button>
+    </div>
+
+    <label>Cor principal *</label>
+    <div class="cores">
+      <button class="cor" *ngFor="let c of cores"
+              [style.background]="c" [class.ativa]="cor === c" (click)="cor = c"></button>
+      <button class="cor multi" [class.ativa]="cor === 'multicolor'" (click)="cor = 'multicolor'"></button>
+    </div>
+
+    <label>Estação *</label>
+    <div class="chips">
+      <button class="chip" *ngFor="let s of estacoes"
+              [class.ativo]="estacao === s" (click)="estacao = s">{{ s }}</button>
+    </div>
+
+    <button class="salvar" [disabled]="salvando" (click)="salvar()">{{ salvando ? 'Salvando...' : 'Salvar peça' }}</button>
+  </div>
+</ion-content>

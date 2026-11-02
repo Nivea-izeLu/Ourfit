@@ -1,14 +1,3 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in
- * the output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
-
 /* Core CSS required for Ionic components to work properly */
 @import "@ionic/angular/css/core.css";
 
@@ -18,7 +7,7 @@
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
 
-/* Optional CSS utils that can be commented out */
+/* Optional CSS utils */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
@@ -27,6 +16,36 @@
 
 :root {
   --ion-font-family: "Outfit", sans-serif;
+
+  --destaque: #7c3aed;
+  --fundo: #ebe4ff;
+  --superficie: #ede9fe;
+  --card: #ffffff;
+  --borda: #ddd6fe;
+  --texto: #1e1b2e;
+  --suave: #6b6480;
+  --grad-topo: linear-gradient(
+    to bottom,
+    var(--destaque) 0%,
+    #8b5cf6 35%,
+    #a78bfa 65%,
+    var(--fundo) 100%
+  );
+}
+
+html.escuro {
+  --fundo: #1c1124;
+  --superficie: #2a1e3f;
+  --card: #231637;
+  --borda: #3d2a5c;
+  --texto: #f5f3ff;
+  --suave: #a78bfa;
+  --grad-topo: linear-gradient(
+    to bottom,
+    #4c1d95 0%,
+    #2a1e3f 55%,
+    #1c1124 100%
+  );
 }
 
 ion-app,
@@ -35,18 +54,85 @@ ion-router-outlet {
   height: 100%;
 }
 
-.pagina { --background: #EBE4FF; }
-.topo-grad { background: linear-gradient(to bottom, #7C3AED 0%, #8B5CF6 35%, #A78BFA 65%, #EBE4FF 100%); padding: 48px 20px 44px; }
-.topo-grad h2 { margin: 0; color: #fff; font-size: 22px; font-weight: 700; }
-.topo-linha { display: flex; justify-content: space-between; align-items: center; }
-.btn-topo { background: rgba(255,255,255,.2); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 12px; padding: 6px 12px; font-size: 12px; font-weight: 600; }
-.corpo-pag { padding: 0 20px 24px; margin-top: -20px; }
-.chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 12px; }
-.chip { white-space: nowrap; padding: 6px 14px; border-radius: 999px; font-size: 12px; background: #EDE9FE; color: #6B6480; border: 1px solid #DDD6FE; }
-.chip.ativo { background: #7C3AED; color: #fff; border-color: #7C3AED; }
-.btn-roxo { width: 100%; padding: 14px; border: none; border-radius: 16px; color: #fff; font-weight: 600; font-size: 14px; background: linear-gradient(135deg, #7C3AED, #A78BFA); margin-top: 16px; }
-.btn-claro { width: 100%; padding: 12px; border-radius: 16px; font-size: 12px; font-weight: 600; color: #1E1B2E; background: #EDE9FE; border: 1px solid #DDD6FE; margin-top: 10px; }
-.titulo-sec { font-size: 12px; font-weight: 600; color: #6B6480; margin: 16px 0 12px; }
+.pagina {
+  --background: var(--fundo);
+}
+.topo-grad {
+  background: var(--grad-topo);
+  padding: 48px 20px 44px;
+}
+.topo-grad h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+}
+.topo-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.btn-topo {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.corpo-pag {
+  padding: 0 20px 24px;
+  margin-top: -20px;
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0 12px;
+}
+.chip {
+  white-space: nowrap;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--superficie);
+  color: var(--suave);
+  border: 1px solid var(--borda);
+}
+.chip.ativo {
+  background: var(--destaque);
+  color: #fff;
+  border-color: var(--destaque);
+}
+.btn-roxo {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 16px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  background: linear-gradient(135deg, var(--destaque), #a78bfa);
+  margin-top: 16px;
+}
+.btn-claro {
+  width: 100%;
+  padding: 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  margin-top: 10px;
+}
+.titulo-sec {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--suave);
+  margin: 16px 0 12px;
+}
 
 .btn-laranja {
   display: block !important;
@@ -60,6 +146,7 @@ ion-router-outlet {
   font-weight: 600 !important;
   font-size: 15px !important;
 }
+
 .acoes {
   ion-button {
     height: 48px;
@@ -89,3 +176,40 @@ ion-router-outlet {
     margin-top: 8px;
   }
 }
+
+html,
+body,
+ion-app,
+ion-tabs,
+ion-router-outlet {
+  background: var(--fundo);
+}
+
+ion-content {
+  --background: var(--fundo);
+}
+
+html[data-daltonismo="Normal"] ion-app {
+  filter: none;
+}
+
+html[data-daltonismo="Protanopia"] ion-app {
+  filter: sepia(22%) saturate(75%) hue-rotate(12deg);
+}
+
+html[data-daltonismo="Deuteranopia"] ion-app {
+  filter: sepia(16%) saturate(65%) hue-rotate(-12deg);
+}
+
+html[data-daltonismo="Tritanopia"] ion-app {
+  filter: sepia(18%) saturate(75%) hue-rotate(55deg);
+}
+
+/* Coerência entre controles nativos e componentes Ionic, inclusive no tema escuro. */
+:root { --ion-background-color: var(--fundo); --ion-text-color: var(--texto); }
+html,body { overflow-x:hidden; }
+button,input,textarea,select { font-family:inherit; }
+input,textarea,button { box-sizing:border-box; }
+button { cursor:pointer; }
+ion-content { --color:var(--texto); }
+.pagina::part(scroll) { padding-bottom:calc(76px + env(safe-area-inset-bottom,0px)); }

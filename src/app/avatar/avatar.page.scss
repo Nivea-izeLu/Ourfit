@@ -1,0 +1,64 @@
+.pagina { --background: var(--fundo); }
+
+.topo {
+  display: flex; align-items: center; gap: 12px;
+  padding: 48px 20px 36px;
+  background: var(--grad-topo);
+  h2 { margin: 0; color: #fff; font-size: 16px; font-weight: 600; flex: 1; }
+}
+.voltar {
+  width: 32px; height: 32px; border-radius: 50%; border: none;
+  background: rgba(255,255,255,.22); color: #fff; font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+}
+.pro { padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; color: #fff; background: linear-gradient(90deg, #F59E0B, #EF4444); }
+
+.corpo { padding: 0 20px 32px; margin-top: -16px; }
+
+.passos { display: flex; gap: 4px; margin-bottom: 24px; }
+.passo { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  .barra { width: 100%; height: 4px; border-radius: 999px; background: var(--borda); }
+  span { font-size: 8px; color: var(--suave); }
+  &.on .barra { background: var(--destaque); }
+  &.on span { color: var(--destaque); }
+}
+
+.upload {
+  width: 100%; height: 160px; border-radius: 24px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  background: var(--superficie); border: 2px dashed var(--borda); color: var(--suave); font-size: 14px;
+  ion-icon { font-size: 30px; }
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+.principal {
+  width: 100%; margin-top: 16px; padding: 16px; border: none; border-radius: 16px;
+  color: #fff; font-size: 14px; font-weight: 600;
+  background: linear-gradient(135deg, var(--destaque), #A78BFA);
+}
+
+.proc {
+  display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 40px 0;
+  strong { color: var(--texto); }
+}
+.spinner { width: 80px; height: 80px; border: 4px solid var(--destaque); border-top-color: transparent; border-radius: 50%; animation: gira 1s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.sec { padding: 10px 24px; border-radius: 16px; border: none; font-size: 12px; background: var(--superficie); color: var(--suave); }
+
+.palco {
+  position: relative; height: 220px; border-radius: 24px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  ion-icon { font-size: 96px; color: var(--destaque); }
+  img { width: 100%; height: 100%; object-fit: cover; }
+  &.claro { background: linear-gradient(135deg, var(--superficie), var(--borda)); }
+  &.escuro { background: linear-gradient(135deg, #4C1D95, #7C3AED, #A78BFA); ion-icon { color: #fff; } }
+}
+.etiqueta {
+  position: absolute; bottom: 12px; padding: 4px 12px; border-radius: 999px;
+  font-size: 12px; font-weight: 500; background: rgba(255,255,255,.9); color: #7C3AED;
+}
+
+.pecas { display: flex; gap: 8px; overflow-x: auto; padding: 16px 0 4px;
+  button { flex-shrink: 0; padding: 0; border: 2px solid var(--borda); border-radius: 12px; overflow: hidden; background: none; &.sel { border-color: var(--destaque); } }
+  img { width: 56px; height: 56px; object-fit: cover; display: block; }
+}

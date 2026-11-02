@@ -1,31 +1,31 @@
 <ion-content [fullscreen]="true" class="login-content">
   <div class="overlay">
     <div class="topo">
-      <span class="estrela">★</span>
-      <h1 class="logo">OurFit</h1>
+      <h1 class="logo">OurF<span class="letra-i">ı<span class="estrela" aria-hidden="true">★</span></span>t</h1>
       <p class="subtitulo">GUARDA-ROUPA DIGITAL</p>
     </div>
 
     <form class="form" (ngSubmit)="fazerLogin()">
-      <label>E-mail</label>
+      <label for="login-email">E-mail</label>
       <div class="campo">
-        <input type="email" name="email" placeholder="seu@email.com"
+        <input id="login-email" type="email" name="email" placeholder="seu@email.com"
                [(ngModel)]="email" autocomplete="email" />
       </div>
 
-      <label>Senha</label>
+      <label for="login-senha">Senha</label>
       <div class="campo">
         <input [type]="mostrarSenha ? 'text' : 'password'" name="senha"
                placeholder="••••••••" [(ngModel)]="senha" />
         <button type="button" class="ver" (click)="mostrarSenha = !mostrarSenha">
-          {{ mostrarSenha ? 'ocultar' : 'ver' }}
+          <ion-icon [name]="mostrarSenha ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
         </button>
       </div>
+      <p *ngIf="erro" class="auth-erro" role="alert">{{ erro }}</p>
     </form>
 
     <div class="rodape">
-     <button type="button" class="btn-login" (click)="fazerLogin()">
-  Fazer login
+     <button type="button" class="btn-login" [disabled]="enviando" (click)="fazerLogin()">
+  {{ enviando ? 'Entrando...' : 'Fazer login' }}
 </button>
 
       <p class="criar">

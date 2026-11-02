@@ -1,0 +1,15 @@
+<ion-content fullscreen="true" class="cadastro-content">
+  <div class="fundo">
+    <header class="cabecalho"><button type="button" (click)="voltar()" aria-label="Voltar">‹</button><span>Criar conta</span></header>
+    <h1 class="logo">OurF<span class="letra-i">ı<span class="estrela" aria-hidden="true">★</span></span>t</h1>
+    <form (ngSubmit)="cadastrar()" class="formulario">
+      <label for="nome">Nome completo</label><input id="nome" name="nome" type="text" [(ngModel)]="nome" autocomplete="name" placeholder="Seu nome" required>
+      <label for="email">E-mail</label><input id="email" name="email" type="email" [(ngModel)]="email" autocomplete="email" placeholder="seu@email.com" required>
+      <label for="senha">Senha</label><div class="senha"><input id="senha" name="senha" [type]="mostrarSenha?'text':'password'" [(ngModel)]="senha" autocomplete="new-password" placeholder="••••••••" required minlength="6"><button type="button" (click)="mostrarSenha=!mostrarSenha"><ion-icon [name]="mostrarSenha ? 'eye-off-outline' : 'eye-outline'"></ion-icon></button></div>
+      <label for="confirmar">Confirmar senha</label><div class="senha"><input id="confirmar" name="confirmar" [type]="mostrarConfirmar ? 'text' : 'password'" [(ngModel)]="confirmar" autocomplete="new-password" placeholder="••••••••" required><button type="button" (click)="mostrarConfirmar=!mostrarConfirmar" [attr.aria-label]="mostrarConfirmar ? 'Ocultar senha' : 'Mostrar senha'"><ion-icon [name]="mostrarConfirmar ? 'eye-off-outline' : 'eye-outline'"></ion-icon></button></div>
+      <p *ngIf="erro" class="auth-erro" role="alert">{{ erro }}</p>
+      <button class="criar" type="submit" [disabled]="enviando">{{enviando?'Criando conta...':'Criar conta'}}</button>
+    </form>
+    <p class="rodape">Já tem conta? <button type="button" (click)="entrar()">Entrar</button></p>
+  </div>
+</ion-content>

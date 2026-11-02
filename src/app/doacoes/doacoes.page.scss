@@ -1,0 +1,304 @@
+.pagina {
+  --background: var(--fundo);
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 20px 36px;
+  background: linear-gradient(
+    to bottom,
+    var(--destaque) 0%,
+    #8b5cf6 40%,
+    #a78bfa 75%,
+    var(--fundo) 100%
+  );
+  h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+.voltar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.corpo {
+  padding: 0 20px 32px;
+  margin-top: -16px;
+}
+
+.banner {
+  padding: 20px;
+  border-radius: 24px;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+  border: 1px solid #a7f3d0;
+  strong {
+    color: #065f46;
+  }
+  p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #047857;
+  }
+}
+
+.busca {
+  position: relative;
+  margin-bottom: 12px;
+  ion-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--suave);
+  }
+  input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 16px 12px 36px;
+    border-radius: 16px;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    color: var(--texto);
+    font-size: 14px;
+    outline: none;
+  }
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+.chip {
+  white-space: nowrap;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--superficie);
+  color: var(--suave);
+  border: 1px solid var(--borda);
+  &.ativo {
+    background: var(--destaque);
+    color: #fff;
+    border-color: var(--destaque);
+  }
+}
+
+.local {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  .local-icone {
+    font-size: 26px;
+    color: #10b981;
+    display: flex;
+    align-items: flex-start;
+  }
+  .local-info {
+    strong {
+      display: block;
+      font-size: 14px;
+      color: var(--texto);
+    }
+    .tipo {
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--superficie);
+      color: var(--suave);
+    }
+    p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--suave);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+  }
+}
+
+.vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px;
+  text-align: center;
+  gap: 6px;
+  ion-icon {
+    font-size: 48px;
+    color: #a78bfa;
+  }
+  strong {
+    color: var(--texto);
+    font-size: 14px;
+  }
+  p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--suave);
+  }
+}
+
+.verde {
+  width: 100%;
+  margin-top: 12px;
+  padding: 16px;
+  border: none;
+  border-radius: 16px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.contador {
+  font-size: 12px;
+  color: var(--suave);
+  margin: 8px 0 16px;
+  strong {
+    color: var(--destaque);
+  }
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.peca {
+  position: relative;
+  padding: 0;
+  text-align: left;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--card);
+  border: 2px solid var(--borda);
+  img {
+    width: 100%;
+    height: 128px;
+    object-fit: cover;
+    display: block;
+  }
+  .peca-info {
+    padding: 10px;
+    strong {
+      display: block;
+      font-size: 12px;
+      color: var(--texto);
+    }
+    small {
+      font-size: 9px;
+      color: var(--suave);
+    }
+  }
+  .check {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 128px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(16, 185, 129, 0.28);
+    color: #fff;
+    font-size: 32px;
+  }
+  &.sel {
+    border-color: #10b981;
+    .peca-info {
+      background: #f0fdf4;
+    }
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(0, 0, 0, 0.4);
+  &.centro {
+    align-items: center;
+    justify-content: center;
+    padding: 0 32px;
+  }
+}
+.sheet {
+  width: 100%;
+  padding: 24px;
+  background: var(--card);
+  border-radius: 24px 24px 0 0;
+  text-align: center;
+  strong {
+    display: block;
+    margin-bottom: 16px;
+    color: var(--texto);
+  }
+  .botoes {
+    display: flex;
+    gap: 12px;
+  }
+  button {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .cancelar {
+    background: var(--superficie);
+    color: var(--texto);
+  }
+  .ok {
+    background: #10b981;
+    color: #fff;
+  }
+}
+.sucesso {
+  width: 100%;
+  padding: 32px;
+  border-radius: 24px;
+  text-align: center;
+  background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+  ion-icon {
+    font-size: 48px;
+    color: #059669;
+    display: block;
+    margin: 0 auto 12px;
+  }
+  strong {
+    display: block;
+    color: #065f46;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+  span {
+    color: #047857;
+    font-size: 14px;
+  }
+}

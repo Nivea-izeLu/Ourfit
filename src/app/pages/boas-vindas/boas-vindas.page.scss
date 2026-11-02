@@ -37,7 +37,7 @@
 .estrela {
   position: absolute;
   top: -14px;
-  right: 26%;
+  right: auto;
   color: #f5d36b;
   font-size: 12px;
 }
@@ -90,3 +90,17 @@
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.05);
 }
+
+/* Estrela ancorada ao pingo do i, sem posicionamento relativo à tela */
+.logo .letra-i { position: relative; display: inline-block; }
+.logo .letra-i .estrela { position: absolute; display: block; top: -.24em; left: 50%; right: auto; margin: 0; transform: translateX(-50%); line-height: 1; font-size: .22em; color: #ffd660; pointer-events: none; }
+
+/* A estrela substitui o pingo do i sem ponto (U+0131). */
+.logo .letra-i { position: relative; display: inline-block; }
+.logo .letra-i .estrela { position: absolute; top: -.30em; left: 50%; right: auto; margin: 0; transform: translateX(-50%); display: block; line-height: 1; font-size: .22em; color: #ffd660; pointer-events: none; }
+
+.logo .letra-i .estrela { top: -.19em !important; font-size: .29em !important; }
+
+.logo .letra-i .estrela {top:.04em !important;font-size:.26em !important;}
+
+.logo .letra-i .estrela { top:.18em !important; }

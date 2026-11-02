@@ -1,3 +1,9 @@
-<ion-app>
-  <ion-router-outlet></ion-router-outlet>
+<ion-app><ion-router-outlet></ion-router-outlet>
+  <button *ngIf="mostrarBolha && !chat.aberto" class="ourfit-fab" type="button" (click)="chat.abrir()" aria-label="Abrir assistente Ourfit"><ion-icon name="sparkles-outline"></ion-icon></button>
+  <div *ngIf="mostrarChat" class="ourfit-shade" (click)="chat.fechar()" role="presentation"></div>
+  <section *ngIf="mostrarChat" class="ourfit-sheet" role="dialog" aria-modal="true" aria-label="Ourfit Assistente">
+    <div class="ourfit-grip"></div><header><div><strong>✦ Ourfit Assistente</strong><small>Seu assistente de estilo</small></div><button type="button" (click)="chat.fechar()" aria-label="Fechar"><ion-icon name="close-outline"></ion-icon></button></header>
+    <div class="ourfit-messages"><div class="ourfit-message" *ngFor="let m of mensagens" [class.user]="m.role==='user'">{{m.content}}</div><p *ngIf="carregando">Pensando…</p><p class="ourfit-error" *ngIf="erro">{{erro}}</p></div>
+    <form class="ourfit-compose" (ngSubmit)="enviar()"><input name="chat-texto" [(ngModel)]="texto" enterkeyhint="send" placeholder="Pergunte sobre seu look…" autocomplete="off"><button type="submit" [disabled]="!texto.trim() || carregando" aria-label="Enviar mensagem"><ion-icon name="send-outline"></ion-icon></button></form>
+  </section>
 </ion-app>

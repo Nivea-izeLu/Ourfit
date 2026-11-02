@@ -1,22 +1,10 @@
 <ion-content class="pagina">
-  <div class="topo-grad">
-    <div class="topo-linha">
-      <h2>Guarda-roupa</h2>
-      <button class="btn-topo" (click)="novaPasta()">+ Nova pasta</button>
-    </div>
-  </div>
-
-  <div class="corpo-pag">
-    <div class="pasta" *ngFor="let p of pastas">
-      <div class="pasta-img" [style.background-image]="'url(' + img(p.img, 800, 400) + ')'">
-        <div class="pasta-grad"></div>
-        <span class="fav" *ngIf="p.fav">Favorito</span>
-        <div class="pasta-txt"><strong>{{ p.nome }}</strong><small>{{ p.desc }}</small></div>
-      </div>
-      <div class="pasta-rod">
-        <div><span class="tag" *ngFor="let t of p.tags">#{{ t }}</span></div>
-        <span class="cont">{{ p.looks }} looks ›</span>
-      </div>
-    </div>
+  <div class="topo-grad armario-topo"><div class="topo-linha"><div><small class="eyebrow">SEU ESPAÇO</small><h2>Guarda-roupa</h2></div><button class="btn-topo" (click)="criando=!criando">+ Nova pasta</button></div><p>Organize peças e inspirações em coleções.</p></div>
+  <div class="corpo-pag armario-corpo">
+    <form class="criar-pasta" *ngIf="criando" (ngSubmit)="novaPasta()"><label for="pasta-nome">Nome da coleção</label><div><input id="pasta-nome" name="pasta-nome" [(ngModel)]="nomePasta" placeholder="Ex.: looks de inverno" maxlength="60" required/><button type="submit">Criar</button></div></form>
+    <p class="erro" *ngIf="erro" role="alert">{{erro}}</p>
+    <p class="muted" *ngIf="carregando">Carregando suas coleções...</p>
+    <div class="vazio" *ngIf="!carregando && !pastas.length && !erro"><span>✦</span><strong>Seu guarda-roupa começa aqui</strong><p>Crie uma pasta para guardar fotos do Pexels ou suas próprias peças.</p><button (click)="criando=true">Criar primeira pasta</button></div>
+    <div class="pastas-grid"><article class="pasta-card" *ngFor="let p of pastas"><button class="pasta-abrir" (click)="abrir(p)" [attr.aria-label]="'Abrir '+p.nome"><div class="pasta-capa" [style.background-image]="p.imageUrl ? 'url(&quot;' + p.imageUrl + '&quot;)' : 'none'"><span *ngIf="!p.imageUrl" class="folder-icon">✦</span></div><div class="pasta-detalhes"><strong>{{p.nome}}</strong><small>{{p.itemIds.length}} {{p.itemIds.length===1?'peça':'peças'}} salvas</small></div></button><button class="pasta-excluir" (click)="excluir(p,$event)" [attr.aria-label]="'Excluir '+p.nome">×</button></article></div>
   </div>
 </ion-content>

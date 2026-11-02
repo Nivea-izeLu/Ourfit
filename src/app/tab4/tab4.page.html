@@ -1,29 +1,20 @@
 <ion-content class="pagina">
-  <div class="topo-grad">
-    <div class="topo-linha">
-      <h2>Explore</h2>
-      <button class="btn-topo">via Pexels</button>
-    </div>
-    <input class="busca" placeholder="Buscar inspirações..." />
+  <div class="topo-grad explore-topo"><div class="topo-linha"><div><small>INSPIRE-SE</small><h2>Explore</h2></div></div>
+    <form (ngSubmit)="pesquisar()" class="busca-linha"><input class="busca" name="busca" [(ngModel)]="busca" (ngModelChange)="entrada()" placeholder="Ex.: gótico, streetwear, jeans..." autocomplete="off" enterkeyhint="search"/><button type="submit" aria-label="Pesquisar">⌕</button></form>
   </div>
-
-  <div class="corpo-pag">
-    <div class="chips">
-      <button
-        class="chip"
-        *ngFor="let f of filtros"
-        [class.ativo]="f === filtro"
-        (click)="filtro = f"
-      >
-        {{ f }}
-      </button>
-    </div>
-    <div class="mosaico">
-      <img
-        *ngFor="let id of imagens; let i = index"
-        [src]="img(id, 400, i % 3 === 0 ? 520 : 360)"
-        alt="Inspiração"
-      />
-    </div>
+  <div class="corpo-pag explore-corpo"><div class="chips"><button class="chip" *ngFor="let f of filtros" [class.ativo]="f===filtro" (click)="selecionarFiltro(f)">{{f}}</button></div>
+    <div *ngIf="pesquisando" class="buscando"><span class="spinner"></span> Buscando novas fotos de {{busca}}...</div>
+    <p *ngIf="erroBusca" class="erro-busca" role="status">{{erroBusca}}</p>
+    <div class="mosaico"><button type="button" class="card" *ngFor="let url of imagens" (click)="abrir(url)"><img [src]="url" alt="Inspiração de moda" loading="lazy"/><span class="mini-fav" *ngIf="curtida(url)">♥</span></button></div>
+    <div class="vazio" *ngIf="!pesquisando&&!erroBusca&&!imagens.length"><span>✦</span><strong>Encontre seu próximo look</strong><p>Pesquise roupas, peças ou estilos para explorar imagens do Pexels.</p></div>
   </div>
 </ion-content>
+<div class="tela-cheia" *ngIf="aberta">
+  <div class="principal"><img class="foto-desfocada" [src]="aberta" alt="" aria-hidden="true"/><img class="foto-principal" [src]="aberta" alt="Inspiração selecionada"/><div class="fade-topo"></div><div class="fade-base"></div><button class="fechar" type="button" (click)="fechar()" aria-label="Fechar">×</button>
+    <div class="acoes"><div class="acoes-linha"><button class="gerar" type="button" (click)="mostrarPastas=!mostrarPastas"><ion-icon name="folder-outline"></ion-icon> Salvar em pasta</button><button class="favoritar" type="button" [class.on]="curtida(aberta)" (click)="alternarCurtida(aberta)"><ion-icon [name]="curtida(aberta)?'heart':'heart-outline'"></ion-icon> {{curtida(aberta)?'Favoritado':'Favoritar'}}</button></div><button class="salvar-peca" type="button" [disabled]="salvando" (click)="salvarPexels()">+ Adicionar às minhas peças</button></div>
+  </div>
+  <section class="pasta-seletor" *ngIf="mostrarPastas"><h3>Salvar em uma coleção</h3><p>Escolha uma pasta do seu guarda-roupa ou crie uma nova.</p><select [(ngModel)]="pastaEscolhida" aria-label="Escolha uma pasta"><option value="">Selecione uma pasta</option><option *ngFor="let pasta of pastas" [value]="pasta.id">{{pasta.nome}}</option></select><input name="novaPasta" [(ngModel)]="novaPastaNome" placeholder="Ou nome da nova pasta" [disabled]="!!pastaEscolhida"/><button (click)="salvarNaPasta()" [disabled]="salvando">{{salvando?'Salvando...':'Salvar inspiração'}}</button></section>
+  <p *ngIf="erroSalvar" class="feedback" role="status">{{erroSalvar}}</p>
+  <p class="aviso-favoritos-publicos">Os looks favoritados aparecem no seu perfil público.</p>
+  <div class="similares"><strong>Outras inspirações desta pesquisa</strong><small>Toque para visualizar</small><div class="grade"><button *ngFor="let url of similares" (click)="abrir(url)"><img [src]="url" loading="lazy" alt="Outra inspiração"/></button></div></div>
+</div>

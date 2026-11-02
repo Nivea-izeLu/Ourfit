@@ -1,0 +1,7 @@
+<ion-content class="pagina"><div class="topo"><button class="voltar" (click)="voltar()"><ion-icon name="arrow-back-outline"></ion-icon></button><h2>Meu avatar</h2></div>
+<div class="corpo"><p>Crie um avatar ilustrado gratuito, sem enviar suas fotos pessoais.</p>
+<div class="palco claro"><img [src]="url" alt="Seu avatar ilustrado" referrerpolicy="no-referrer" /></div>
+<label for="estilo-avatar">Estilo do desenho</label><select id="estilo-avatar" [(ngModel)]="estilo" class="principal"><option *ngFor="let e of estilos" [value]="e">{{e}}</option></select>
+<button class="principal" (click)="gerar()"><ion-icon name="refresh-outline"></ion-icon> Gerar outro avatar</button>
+<button class="sec" (click)="salvar()"><ion-icon name="download-outline"></ion-icon> Abrir avatar em SVG</button>
+<small>Ilustrações geradas pela API gratuita DiceBear. Isto não é uma simulação de roupas em foto.</small></div></ion-content>

@@ -1,0 +1,11 @@
+<ion-content class="pagina">
+  <header class="pasta-header"><button class="voltar" (click)="voltar()" aria-label="Voltar"><ion-icon name="chevron-back-outline"></ion-icon></button><div><small>COLEÇÃO</small><h2>{{pasta?.nome || 'Minha pasta'}}</h2></div></header>
+  <main class="pasta-conteudo">
+    <div class="resumo"><strong>{{pecas.length}} {{pecas.length===1?'peça':'peças'}}</strong><span>Fotos, roupas e inspirações salvas</span></div>
+    <div class="acoes-pasta"><button (click)="adicionando=!adicionando">+ Adicionar do guarda-roupa</button><label class="upload">{{uploading?'Enviando...':'+ Enviar foto'}}<input type="file" accept="image/*" [disabled]="uploading" (change)="escolherImagem($event)" hidden /></label></div>
+    <p class="erro" *ngIf="erro" role="alert">{{erro}}</p>
+    <section *ngIf="adicionando" class="seletor"><h3>Escolha uma peça</h3><p *ngIf="!disponiveis.length">Todas as peças já estão nesta pasta. Você também pode salvar uma imagem diretamente no Explore.</p><div class="mini-grade"><button *ngFor="let p of disponiveis" (click)="adicionarExistente(p)"><img *ngIf="p.imageUrl" [src]="p.imageUrl" [alt]="p.name"/><span>{{p.name}} +</span></button></div></section>
+    <div class="vazio" *ngIf="!pecas.length"><span>✦</span><strong>Uma coleção esperando inspiração</strong><p>Adicione suas roupas, envie uma foto ou salve uma imagem do Explore nesta pasta.</p></div>
+    <div class="grade-pecas"><article class="peca-card" *ngFor="let p of pecas"><button class="abrir" (click)="abrir(p)"><img *ngIf="p.imageUrl" [src]="p.imageUrl" [alt]="p.name"/><span *ngIf="!p.imageUrl" class="noimage">✦</span><strong>{{p.name}}</strong></button><button class="remover" (click)="tirar(p)" [attr.aria-label]="'Remover '+p.name+' da pasta'">×</button></article></div>
+  </main>
+</ion-content>

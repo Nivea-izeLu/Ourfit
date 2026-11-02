@@ -1,0 +1,29 @@
+import { Component } from '@angular/core';
+import { NavController, ToastController } from '@ionic/angular';
+import { AuthService } from '../../services/auth.service';
+
+@Component
+({
+  selector:'app-cadastro',
+  templateUrl:'./cadastro.page.html',
+  styleUrls:['./cadastro.page.scss'],
+  standalone:false
+})
+export class CadastroPage {
+  nome=''; email=''; senha=''; confirmar=''; mostrarSenha=false; enviando=false;
+  constructor(private auth:AuthService,private nav:NavController,private toast:ToastController){}
+  async avisar(message:string) { const t=await this.toast.create({message,duration:3500,color:'danger'});await t.present(); }
+  async cadastrar() {
+    if(this.enviando)return;
+    if(this.nome.trim().length<2){await this.avisar('Digite seu nome.');return;}
+    if(!/^\S+@\S+\.\S+$/.test(this.email.trim())){await this.avisar('Informe um e-mail válido.');return;}
+    if(this.senha.length<6){await this.avisar('A senha precisa ter ao menos 6 caracteres.');return;}
+    if(this.senha!==this.confirmar){await this.avisar('As senhas não coincidem.');return;}
+    this.enviando=true;
+    try {await this.auth.cadastrar(this.nome,this.email,this.senha);this.nav.navigateRoot('/tabs/home');}
+    catch(error:any){await this.avisar(error.code==='auth/email-already-in-use'?'Este e-mail já está cadastrado.':error.code==='auth/operation-not-allowed'?'Ative Email/Senha no Firebase Authentication.':'Não foi possível criar a conta. Confira seus dados e a conexão.');}
+    finally{this.enviando=false;}
+  }
+  voltar(){this.nav.navigateBack('/boas-vindas');}
+  entrar(){this.nav.navigateForward('/login');}
+}
