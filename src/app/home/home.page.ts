@@ -38,10 +38,10 @@ export class HomePage implements OnInit {
 
   categorias = [
     { nome: "Tops", icone: "shirt-outline" },
-    { nome: "Calças", icone: "reorder-two-outline" },
-    { nome: "Vestidos", icone: "woman-outline" },
-    { nome: "Calçados", icone: "footsteps-outline" },
-    { nome: "Acessórios", icone: "diamond-outline" },
+    { nome: 'Calças', icone: 'assets/icon/calca.svg' },
+    { nome: 'Vestidos', icone: 'assets/icon/vestido.svg' },
+    { nome: 'Calçados', icone: 'assets/icon/calcados.svg' },
+    { nome: 'Acessórios', icone: 'assets/icon/acessorios.svg' },
   ];
 
   constructor(
