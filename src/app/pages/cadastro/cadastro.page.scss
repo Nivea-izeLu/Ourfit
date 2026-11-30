@@ -1,22 +1,297 @@
-.cadastro-content {--background:#26183f;--color:#fff}
-.fundo{min-height:100%;box-sizing:border-box;padding:38px 24px 28px;color:white;background:linear-gradient(180deg,rgba(123,67,217,.73),rgba(33,19,51,.94)),url('/assets/img/fundo.png') center/cover no-repeat;display:flex;flex-direction:column}
-.cabecalho{display:flex;align-items:center;gap:10px;font-weight:650;font-size:14px}.cabecalho button{border:0;border-radius:50%;width:34px;height:34px;color:#fff;background:#ffffff30;font-size:27px;line-height:1}
-.logo{text-align:center;margin:56px 0 24px;font:400 36px 'DM Serif Display',Georgia,serif}.letra-i{position:relative;display:inline-block}.estrela{position:absolute;left:50%;top:-.28em;transform:translateX(-50%);font-size:.22em;color:#ffd660;line-height:1}
-.formulario{display:flex;flex-direction:column;gap:8px}.formulario label{font-size:12px;color:#e4d6fb;margin-top:8px}.formulario input{box-sizing:border-box;width:100%;height:44px;border:1px solid #ffffff56;border-radius:13px;outline:0;padding:0 13px;background:#ffffff26;color:#fff;font:inherit;font-size:13px}.formulario input::placeholder{color:#ffffff8c}.formulario input:focus{border-color:white}.senha{position:relative}.senha input{padding-right:65px}.senha button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;color:#e5dafa;font-size:11px}.criar{margin-top:12px;background:#f7f4ff;color:#7838ef;border:0;border-radius:13px;height:46px;font-weight:750}.criar:disabled{opacity:.7}.rodape{text-align:center;color:#dbd0ef;font-size:12px;margin:16px 0 0}.rodape button{background:none;border:0;color:white;font:inherit;font-weight:750}
+.cadastro-content {
+  --background: #26183f;
+  --color: #fff;
+}
+.fundo {
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: 38px 24px 28px;
+  color: white;
+  background:
+    linear-gradient(180deg, rgba(123, 67, 217, 0.73), rgba(33, 19, 51, 0.94)),
+    url("/assets/img/fundo.png") center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+}
+.cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  font-size: 14px;
+}
+.cabecalho button {
+  border: 0;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  color: #fff;
+  background: #ffffff30;
+  font-size: 27px;
+  line-height: 1;
+}
+.logo {
+  text-align: center;
+  margin: 56px 0 24px;
+  font:
+    400 36px "DM Serif Display",
+    Georgia,
+    serif;
+}
+.letra-i {
+  position: relative;
+  display: inline-block;
+}
+.estrela {
+  position: absolute;
+  left: 50%;
+  top: -0.28em;
+  transform: translateX(-50%);
+  font-size: 0.22em;
+  color: #ffd660;
+  line-height: 1;
+}
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.formulario label {
+  font-size: 12px;
+  color: #e4d6fb;
+  margin-top: 8px;
+}
+.formulario input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  border: 1px solid #ffffff56;
+  border-radius: 13px;
+  outline: 0;
+  padding: 0 13px;
+  background: #ffffff26;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+}
+.formulario input::placeholder {
+  color: #ffffff8c;
+}
+.formulario input:focus {
+  border-color: white;
+}
+.senha {
+  position: relative;
+}
+.senha input {
+  padding-right: 65px;
+}
+.senha button {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  color: #e5dafa;
+  font-size: 11px;
+}
+.criar {
+  margin-top: 12px;
+  background: #f7f4ff;
+  color: #7838ef;
+  border: 0;
+  border-radius: 13px;
+  height: 46px;
+  font-weight: 750;
+}
+.criar:disabled {
+  opacity: 0.7;
+}
+.rodape {
+  text-align: center;
+  color: #dbd0ef;
+  font-size: 12px;
+  margin: 16px 0 0;
+}
+.rodape button {
+  background: none;
+  border: 0;
+  color: white;
+  font: inherit;
+  font-weight: 750;
+}
 
 /* A estrela substitui o pingo do i sem ponto (U+0131). */
-.logo .letra-i { position: relative; display: inline-block; }
-.logo .letra-i .estrela { position: absolute; top: -.30em; left: 50%; right: auto; margin: 0; transform: translateX(-50%); display: block; line-height: 1; font-size: .22em; color: #ffd660; pointer-events: none; }
+.logo .letra-i {
+  position: relative;
+  display: inline-block;
+}
+.logo .letra-i .estrela {
+  position: absolute;
+  top: -0.3em;
+  left: 50%;
+  right: auto;
+  margin: 0;
+  transform: translateX(-50%);
+  display: block;
+  line-height: 1;
+  font-size: 0.22em;
+  color: #ffd660;
+  pointer-events: none;
+}
 
-.logo .letra-i .estrela { top: -.19em !important; font-size: .29em !important; }
+.logo .letra-i .estrela {
+  top: -0.19em !important;
+  font-size: 0.29em !important;
+}
 
-.senha button { display:grid;place-items:center;width:38px;height:38px;right:4px;cursor:pointer; }
-.senha button ion-icon { font-size:20px;color:#f4ebff; }
-.logo .letra-i .estrela { top:.04em !important;font-size:.26em !important; }
+.senha button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  right: 4px;
+  cursor: pointer;
+}
+.senha button ion-icon {
+  font-size: 20px;
+  color: #f4ebff;
+}
+.logo .letra-i .estrela {
+  top: 0.04em !important;
+  font-size: 0.26em !important;
+}
 
-.auth-erro { padding:12px 14px; border-radius:12px; background:rgba(127,29,29,.80); color:#fff; border:1px solid #fca5a5; font-size:13px; margin:12px 0 0; }
-.logo .letra-i .estrela { top:.18em !important; }
+.auth-erro {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(127, 29, 29, 0.8);
+  color: #fff;
+  border: 1px solid #fca5a5;
+  font-size: 13px;
+  margin: 12px 0 0;
+}
+.logo .letra-i .estrela {
+  top: 0.18em !important;
+}
 
 /* Centralização precisa do ícone no botão circular */
-.cabecalho button { display: inline-flex; align-items: center; justify-content: center; padding: 0; line-height: 1; flex-shrink: 0; text-align: center; }
-.cabecalho button ion-icon { display:block; margin:0; }
+.cabecalho button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+  flex-shrink: 0;
+  text-align: center;
+}
+.cabecalho button ion-icon {
+  display: block;
+  margin: 0;
+}
+
+.aceite-linha {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 8px 0 4px;
+  p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.75);
+  }
+  a {
+    color: #c4b5fd;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}
+.aceite-caixa {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  &.on {
+    background: #7c3aed;
+    border-color: #7c3aed;
+  }
+}
+.termos-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+.termos-caixa {
+  width: 100%;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fff;
+  color: #1e1b2e;
+}
+.termos-abas {
+  display: flex;
+  background: #ede9fe;
+  button {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    background: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b6480;
+    &.ativa {
+      color: #7c3aed;
+      box-shadow: inset 0 -3px 0 #7c3aed;
+    }
+  }
+}
+.termos-texto {
+  padding: 16px 20px;
+  overflow-y: auto;
+  flex: 1;
+  p {
+    margin: 0 0 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #3b3552;
+  }
+}
+.termos-rodape {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid #ddd6fe;
+  button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .t-fechar {
+    background: #ede9fe;
+    color: #6b6480;
+  }
+  .t-aceitar {
+    background: linear-gradient(135deg, #7c3aed, #a78bfa);
+    color: #fff;
+  }
+}

@@ -8,8 +8,39 @@
       <label for="senha">Senha</label><div class="senha"><input id="senha" name="senha" [type]="mostrarSenha?'text':'password'" [(ngModel)]="senha" autocomplete="new-password" placeholder="••••••••" required minlength="6"><button type="button" (click)="mostrarSenha=!mostrarSenha"><ion-icon [name]="mostrarSenha ? 'eye-off-outline' : 'eye-outline'"></ion-icon></button></div>
       <label for="confirmar">Confirmar senha</label><div class="senha"><input id="confirmar" name="confirmar" [type]="mostrarConfirmar ? 'text' : 'password'" [(ngModel)]="confirmar" autocomplete="new-password" placeholder="••••••••" required><button type="button" (click)="mostrarConfirmar=!mostrarConfirmar" [attr.aria-label]="mostrarConfirmar ? 'Ocultar senha' : 'Mostrar senha'"><ion-icon [name]="mostrarConfirmar ? 'eye-off-outline' : 'eye-outline'"></ion-icon></button></div>
       <p *ngIf="erro" class="auth-erro" role="alert">{{ erro }}</p>
-      <button class="criar" type="submit" [disabled]="enviando">{{enviando?'Criando conta...':'Criar conta'}}</button>
+
+      <div class="aceite-linha">
+        <button type="button" class="aceite-caixa" [class.on]="aceito" (click)="aceito = !aceito" aria-label="Aceitar termos"><span *ngIf="aceito">✓</span></button>
+        <p>Li e concordo com os <a (click)="abrirTermos('termos')">Termos de Uso</a> e a <a (click)="abrirTermos('privacidade')">Política de Privacidade</a>.</p>
+      </div>
+
+      <button class="criar" type="submit" [disabled]="enviando || !aceito">{{enviando?'Criando conta...':'Criar conta'}}</button>
     </form>
     <p class="rodape">Já tem conta? <button type="button" (click)="entrar()">Entrar</button></p>
+  </div>
+
+  <div class="termos-overlay" *ngIf="modalAberto" (click)="modalAberto = false">
+    <div class="termos-caixa" (click)="$event.stopPropagation()">
+      <div class="termos-abas">
+        <button type="button" [class.ativa]="aba === 'termos'" (click)="aba = 'termos'">Termos de Uso</button>
+        <button type="button" [class.ativa]="aba === 'privacidade'" (click)="aba = 'privacidade'">Privacidade</button>
+      </div>
+      <div class="termos-texto" *ngIf="aba === 'termos'">
+        <p>O Ourfit é um aplicativo desenvolvido para facilitar a organização de roupas por meio de um guarda-roupa digital, oferecendo sugestões de combinações e recursos de acessibilidade.</p>
+        <p>Ao utilizar a plataforma, o usuário concorda em fornecer informações verdadeiras, respeitar as regras de utilização e não compartilhar conteúdos inadequados ou que violem direitos de terceiros.</p>
+        <p>O aplicativo poderá receber atualizações e passar por manutenções. Seu nome, identidade visual e elementos originais são protegidos por direitos autorais.</p>
+      </div>
+      <div class="termos-texto" *ngIf="aba === 'privacidade'">
+        <p>O Ourfit coleta informações como nome, e-mail, fotografias das roupas e preferências dos usuários para permitir o funcionamento do guarda-roupa digital e oferecer sugestões personalizadas.</p>
+        <p>Os dados são utilizados para melhorar a experiência no aplicativo e devem ser protegidos contra acessos não autorizados.</p>
+        <p>As informações não são comercializadas e seu compartilhamento deve ocorrer apenas quando necessário para o funcionamento da plataforma, respeitando a LGPD (Lei Geral de Proteção de Dados).</p>
+        <p>Os usuários têm direito de consultar, corrigir e solicitar a exclusão de seus dados, conforme a legislação vigente.</p>
+        <p>O Ourfit compromete-se a respeitar a privacidade e a segurança das informações de seus usuários.</p>
+      </div>
+      <div class="termos-rodape">
+        <button type="button" class="t-fechar" (click)="modalAberto = false">Fechar</button>
+        <button type="button" class="t-aceitar" (click)="aceitarEFechar()">Li e concordo</button>
+      </div>
+    </div>
   </div>
 </ion-content>

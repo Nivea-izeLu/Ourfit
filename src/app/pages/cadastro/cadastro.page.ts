@@ -13,12 +13,27 @@ import { AuthService } from '../../services/auth.service';
 })
 export class CadastroPage {
   nome=''; email=''; senha=''; confirmar=''; mostrarSenha=false; mostrarConfirmar=false; enviando=false;
+  aceito = false;
+  modalAberto = false;
+  aba: 'termos' | 'privacidade' = 'termos';
   constructor(private auth:AuthService,private nav:NavController){ addIcons({ eyeOutline, eyeOffOutline }); }
   erro = '';
   async avisar(message:string) { this.erro = message; }
+
+  abrirTermos(aba: 'termos' | 'privacidade') {
+    this.aba = aba;
+    this.modalAberto = true;
+  }
+
+  aceitarEFechar() {
+    this.aceito = true;
+    this.modalAberto = false;
+  }
+
   async cadastrar() {
     if(this.enviando)return;
     this.erro = '';
+    if(!this.aceito){await this.avisar('Aceite os Termos de Uso e a Política de Privacidade.');return;}
     if(this.nome.trim().length<2){await this.avisar('Digite seu nome.');return;}
     if(!/^\S+@\S+\.\S+$/.test(this.email.trim())){await this.avisar('Informe um e-mail válido.');return;}
     if(this.senha.length<6){await this.avisar('A senha precisa ter ao menos 6 caracteres.');return;}
