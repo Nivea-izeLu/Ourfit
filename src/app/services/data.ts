@@ -32,7 +32,7 @@ export interface Item {
   source?: 'pexels' | 'upload' | 'manual';
 }
 
-export interface CalendarEvent { id?:string; title:string; date:string; time:string; description?:string; }
+export interface CalendarEvent { id?:string; title:string; date:string; time:string; description?:string; roupas?:{id:string;name:string;imageUrl:string}[]; }
 
 export interface Pasta {
   id?: string;

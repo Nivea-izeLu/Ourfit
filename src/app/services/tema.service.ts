@@ -25,6 +25,12 @@ export class TemaService {
   definirDestaque(c: string) { this.destaque = c; this.aplicar(); }
   definirFonte(f: string) { this.fonte = f; this.aplicar(); }
 
+  personalizar(c: string, f: string, escuro: boolean) {
+    this.destaque = /^#[0-9a-f]{6}$/i.test(c) ? c : PADRAO;
+    this.fonte = ['Outfit','Poppins','Nunito'].includes(f) ? f : 'Outfit';
+    this.escuro = escuro;
+    this.aplicar();
+  }
   restaurar() {
     this.destaque = PADRAO;
     this.fonte = 'Outfit';
@@ -36,6 +42,8 @@ export class TemaService {
     r.classList.toggle('escuro', this.escuro);
     r.setAttribute('data-daltonismo', this.daltonismo);
     r.style.setProperty('--destaque', this.daltonismo === 'Normal' ? this.destaque : ({Deuteranopia:'#245ac6', Protanopia:'#245ac6', Tritanopia:'#ad3d60'}[this.daltonismo] || this.destaque));
+    const cor = r.style.getPropertyValue('--destaque');
+    r.style.setProperty('--ion-color-primary', cor);
     r.style.setProperty('--ion-font-family', `'${this.fonte}', sans-serif`);
     try {
       localStorage.setItem('tema', JSON.stringify({

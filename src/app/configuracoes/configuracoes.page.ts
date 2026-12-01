@@ -98,7 +98,8 @@ export class ConfiguracoesPage implements OnInit {
 
   irPremium() { this.router.navigateByUrl('/premium'); }
   irTema() { this.router.navigateByUrl('/tema'); }
-  emBreve() { alert('Em breve!'); }
+  abrirLegal(tipo:'termos'|'privacidade') { this.router.navigateByUrl('/legal/'+tipo); }
+  emBreve() { this.router.navigateByUrl('/ajuda'); }
 
   async salvar() {
     if (this.senhasDiferentes) return;

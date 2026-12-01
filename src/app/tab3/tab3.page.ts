@@ -20,5 +20,6 @@ export class Tab3Page implements OnInit,OnDestroy {
   pecasFiltradas(){const busca=this.busca.toLowerCase().trim();return this.pecas.filter(p=>(this.filtro==='Tudo'||(p.category||'').toLowerCase()===this.filtro.toLowerCase())&&(!busca||(p.name+' '+p.description).toLowerCase().includes(busca)));}
   abrirPeca(p:Item){if(p.id)this.router.navigateByUrl('/item-detail/'+encodeURIComponent(p.id));}
   abrirHistorico(){this.router.navigateByUrl('/historico');}
+  gerarLook(){this.router.navigateByUrl('/chat');}
   adicionar(){this.router.navigateByUrl('/adicionar-peca');}
 }

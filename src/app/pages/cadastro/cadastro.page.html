@@ -7,8 +7,11 @@
       <label for="email">E-mail</label><input id="email" name="email" type="email" [(ngModel)]="email" autocomplete="email" placeholder="seu@email.com" required>
       <label for="senha">Senha</label><div class="senha"><input id="senha" name="senha" [type]="mostrarSenha?'text':'password'" [(ngModel)]="senha" autocomplete="new-password" placeholder="••••••••" required minlength="6"><button type="button" (click)="mostrarSenha=!mostrarSenha"><ion-icon [name]="mostrarSenha ? 'eye-off-outline' : 'eye-outline'"></ion-icon></button></div>
       <label for="confirmar">Confirmar senha</label><div class="senha"><input id="confirmar" name="confirmar" [type]="mostrarConfirmar ? 'text' : 'password'" [(ngModel)]="confirmar" autocomplete="new-password" placeholder="••••••••" required><button type="button" (click)="mostrarConfirmar=!mostrarConfirmar" [attr.aria-label]="mostrarConfirmar ? 'Ocultar senha' : 'Mostrar senha'"><ion-icon [name]="mostrarConfirmar ? 'eye-off-outline' : 'eye-outline'"></ion-icon></button></div>
+      <div class="legal-links"><button type="button" (click)="abrirDocumento('termos')">Termos de uso</button><span>·</span><button type="button" (click)="abrirDocumento('privacidade')">Política de privacidade</button></div>
+      <section class="legal-texto" *ngIf="documento"><h2>{{documento==='privacidade'?'Política de privacidade':'Termos de uso'}}</h2><p *ngFor="let paragrafo of textoLegal">{{paragrafo}}</p><button type="button" (click)="documento=null">Fechar</button></section>
+      <label class="aceite"><input type="checkbox" name="aceitou" [(ngModel)]="aceitou" required/><span>Li e aceito os Termos de uso e estou ciente da Política de privacidade.</span></label>
       <p *ngIf="erro" class="auth-erro" role="alert">{{ erro }}</p>
-      <button class="criar" type="submit" [disabled]="enviando">{{enviando?'Criando conta...':'Criar conta'}}</button>
+      <button class="criar" type="submit" [disabled]="enviando || !aceitou">{{enviando?'Criando conta...':'Criar conta'}}</button>
     </form>
     <p class="rodape">Já tem conta? <button type="button" (click)="entrar()">Entrar</button></p>
   </div>

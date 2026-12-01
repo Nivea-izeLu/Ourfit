@@ -27,8 +27,8 @@
   --grad-topo: linear-gradient(
     to bottom,
     var(--destaque) 0%,
-    #8b5cf6 35%,
-    #a78bfa 65%,
+    color-mix(in srgb, var(--destaque) 75%, white) 35%,
+    color-mix(in srgb, var(--destaque) 45%, white) 65%,
     var(--fundo) 100%
   );
 }
@@ -42,7 +42,7 @@ html.escuro {
   --suave: #a78bfa;
   --grad-topo: linear-gradient(
     to bottom,
-    #4c1d95 0%,
+    color-mix(in srgb, var(--destaque) 65%, #1c1124) 0%,
     #2a1e3f 55%,
     #1c1124 100%
   );
@@ -213,3 +213,5 @@ input,textarea,button { box-sizing:border-box; }
 button { cursor:pointer; }
 ion-content { --color:var(--texto); }
 .pagina::part(scroll) { padding-bottom:calc(76px + env(safe-area-inset-bottom,0px)); }
+
+body, ion-app { font-family: var(--ion-font-family); }

@@ -3,7 +3,14 @@
   <div *ngIf="mostrarChat" class="ourfit-shade" (click)="chat.fechar()" role="presentation"></div>
   <section *ngIf="mostrarChat" class="ourfit-sheet" role="dialog" aria-modal="true" aria-label="Ourfit Assistente">
     <div class="ourfit-grip"></div><header><div><strong>✦ Ourfit Assistente</strong><small>Seu assistente de estilo</small></div><button type="button" (click)="chat.fechar()" aria-label="Fechar"><ion-icon name="close-outline"></ion-icon></button></header>
-    <div class="ourfit-messages"><div class="ourfit-message" *ngFor="let m of mensagens" [class.user]="m.role==='user'">{{m.content}}</div><p *ngIf="carregando">Pensando…</p><p class="ourfit-error" *ngIf="erro">{{erro}}</p></div>
+    <div class="ourfit-messages"><div class="ourfit-message" *ngFor="let m of mensagens" [class.user]="m.role==='user'" [class.com-look]="m.pecas?.length">{{m.content}}<section class="ourfit-lookbook" *ngIf="m.pecas?.length">
+      <div class="lookbook-titulo">✦ Referências do look</div><p class="lookbook-nota">{{m.automatico ? 'Referências selecionadas automaticamente.' : 'Fotos do Pexels para visualizar a combinação.'}}</p>
+      <div class="lookbook-grid"><article *ngFor="let p of m.pecas" class="lookbook-peca">
+        <a *ngIf="p.foto" href="#" (click)="$event.preventDefault(); abrirReferencia(p)"><img [src]="p.foto" [alt]="p.nome" loading="lazy" (error)="p.foto=undefined"><small>{{p.autor}} / Pexels</small></a>
+        <div *ngIf="!p.foto" class="lookbook-sem-foto">Foto indisponível</div><strong>{{p.nome}}</strong></article></div>
+      <p class="lookbook-nota" *ngIf="m.avisoFotos">{{m.avisoFotos}}</p>
+      <button class="lookbook-download" type="button" *ngIf="temFotos(m)" [disabled]="m.baixando" (click)="baixarLook(m)">{{m.baixando ? 'Montando imagem…' : 'Baixar combinação (PNG)'}}</button><p class="lookbook-nota" *ngIf="m.avisoDownload">{{m.avisoDownload}}</p>
+    </section></div><p *ngIf="carregando">Pensando…</p><p class="ourfit-error" *ngIf="erro">{{erro}}</p></div>
     <form class="ourfit-compose" (ngSubmit)="enviar()"><input name="chat-texto" [(ngModel)]="texto" enterkeyhint="send" placeholder="Pergunte sobre seu look…" autocomplete="off"><button type="submit" [disabled]="!texto.trim() || carregando" aria-label="Enviar mensagem"><ion-icon name="send-outline"></ion-icon></button></form>
   </section>
 </ion-app>

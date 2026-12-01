@@ -1,2 +1,12 @@
 node_modules/ 
 .angular/
+# Arquivos locais
+node_modules/
+.angular/
+dist/
+www/
+.env
+.env.*
+*.orig
+*.rej
+*.log

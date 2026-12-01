@@ -89,13 +89,14 @@
         >
         <ion-icon name="chevron-forward-outline"></ion-icon>
       </button>
-      <button class="linha topo-borda" (click)="emBreve()">
+      <button class="linha topo-borda" (click)="abrirLegal('termos')">
         <span class="rotulo"
           ><ion-icon name="document-text-outline"></ion-icon> Termos de
           uso</span
         >
         <ion-icon name="chevron-forward-outline"></ion-icon>
       </button>
+      <button class="linha topo-borda" (click)="abrirLegal('privacidade')"><span class="rotulo"><ion-icon name="document-text-outline"></ion-icon> Política de privacidade</span><ion-icon name="chevron-forward-outline"></ion-icon></button>
     </div>
 
     <button class="sair" (click)="confirmandoSaida = true">

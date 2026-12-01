@@ -2,7 +2,10 @@ import { authGuard } from './services/auth.guard';
 import { NgModule } from "@angular/core";
 import { PreloadAllModules, RouterModule, Routes } from "@angular/router";
 
-const routes: Routes = [  { path: "chat", canActivate: [authGuard], loadChildren: () => import("./chat/chat.module").then(m => m.ChatPageModule) },
+const routes: Routes = [
+  { path: "ajuda", canActivate: [authGuard], loadChildren: () => import("./ajuda/ajuda.module").then(m => m.AjudaPageModule) },
+  { path: 'legal/:tipo', loadChildren:()=>import('./legal/legal.module').then(m=>m.LegalPageModule) },
+  { path: "chat", canActivate: [authGuard], loadChildren: () => import("./chat/chat.module").then(m => m.ChatPageModule) },
   {
     path: "tabs", canActivate: [authGuard],
     loadChildren: () =>

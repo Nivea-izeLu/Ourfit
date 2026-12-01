@@ -1,3 +1,5 @@
+import { instalarBrechos } from './brechos.js';
+import { pedidoVisual, instrucaoVisual, extrairFotos, fotosParaLook } from './look-photos.js';
 import { cloudinaryRouter } from './cloudinary.js';
 
 import 'dotenv/config';
@@ -22,7 +24,8 @@ app.use('/api/', rateLimit({
   windowMs: 60_000,
   limit: 60,
   standardHeaders: 'draft-7',
-  legacyHeaders: false
+  legacyHeaders: false,
+  message: { error: 'Muitas solicitações. Aguarde um minuto.' }
 }));
 
 
@@ -35,7 +38,8 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
-app.get('/api/pexels/search', async (req, res) => {
+const pexelsLimiter = rateLimit({ windowMs: 60_000, limit: 20, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Muitas pesquisas. Aguarde um minuto.' } });
+app.get('/api/pexels/search', pexelsLimiter, async (req, res) => {
   try {
     const query = String(req.query.query || '').trim();
     const page = Math.max(
@@ -112,8 +116,7 @@ Seu objetivo é ajudar o usuário com:
 
 Seja amigável, natural e objetivo.
 
-Nunca invente peças que o usuário não informou possuir.
-Quando sugerir peças hipotéticas, deixe isso claro.
+Pode sugerir roupas que o usuário ainda não possui. Não afirme que elas já estão no guarda-roupa sem confirmação.
 `;
 
 const esperar = ms =>
@@ -122,13 +125,14 @@ new Promise(resolve => setTimeout(resolve, ms));
 function obterModelos() {
   return [
     process.env.GEMINI_MODEL || 'gemini-3.8-flash',
-    process.env.GEMINI_FALLBACK_MODEL
+    process.env.GEMINI_FALLBACK_MODEL,
+    "gemini-2.5-flash"
   ].filter((model, index, array) =>
   Boolean(model) && array.indexOf(model) === index
   );
 }
 
-async function chamarGemini(model, contents, apiKey) {
+async function chamarGemini(model, contents, apiKey, structured = false) {
   const url =
   `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
@@ -147,13 +151,14 @@ async function chamarGemini(model, contents, apiKey) {
       contents,
       generationConfig: {
         temperature: 0.7,
-        maxOutputTokens: 1024
+        maxOutputTokens: structured ? 4096 : 2048,
+        ...(structured ? {responseMimeType: "application/json"} : {})
       }
     }),
-    signal: AbortSignal.timeout(12000)
+    signal: AbortSignal.timeout(30000)
   });
 
-  const data = await response.json();
+  const data = await response.json().catch(() => { const e = new Error('Resposta não JSON do Gemini'); e.status = response.ok ? 502 : response.status; throw e; });
 
   if (!response.ok) {
     const error = new Error(
@@ -167,6 +172,7 @@ async function chamarGemini(model, contents, apiKey) {
   }
 
   const reply = (data.candidates?.[0]?.content?.parts || [])
+  .filter(part => !part.thought)
   .map(part => part.text || '')
   .join('')
   .trim();
@@ -180,7 +186,11 @@ async function chamarGemini(model, contents, apiKey) {
   return reply;
 }
 
-app.post('/api/chat', async (req, res) => {
+const chatLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000, limit: 15, standardHeaders: 'draft-7', legacyHeaders: false,
+  message: { error: 'Limite de 15 mensagens por hora atingido. Tente novamente mais tarde.' }
+});
+app.post('/api/chat', chatLimiter, async (req, res) => {
   const apiKey = process.env.GEMINI_API_KEY;
 
   if (!apiKey || apiKey.startsWith('coloque_')) {
@@ -222,9 +232,23 @@ app.post('/api/chat', async (req, res) => {
   }
 
   const models = obterModelos();
+  const ultimo = [...contents].reverse().find(m=>m.role==='user')?.parts[0].text || '';
+  const visual = req.body?.visual === true || pedidoVisual(ultimo);
+  const contexto = contents.filter(m=>m.role==='user').map(m=>m.parts[0].text).join('\n');
+  // Mesmo modelo e mesmo endpoint que o chat comum. Sem JSON e sem segunda geração.
+  if (visual) {
+    const visualContents = contents.map(m=>({...m,parts:m.parts.map(p=>({...p}))}));
+    const last=visualContents.findLast(m=>m.role==='user');
+    if(last) last.parts[0].text += '\n\n'+instrucaoVisual;
+    let reply='';
+    try { reply=await chamarGemini(models[0],visualContents,apiKey); }
+    catch(error) { console.warn('[Gemini visual]',error.status||error.name,error.message); }
+    const look=extrairFotos(reply,contexto);
+    return res.json(await fotosParaLook(look,process.env.PEXELS_API_KEY));
+  }
 
   for (const model of models) {
-    for (let tentativa = 1; tentativa <= 2; tentativa++) {
+    for (let tentativa = 1; tentativa <= 1; tentativa++) {
       try {
         console.log(
           `[Gemini] Modelo: ${model} | Tentativa: ${tentativa}`
@@ -283,6 +307,8 @@ app.post('/api/chat', async (req, res) => {
   });
 });
 
+
+instalarBrechos(app);
 
 app.listen(port, () => {
   console.log(`Ourfit API disponível em http://localhost:${port}`);

@@ -1,67 +1,10 @@
 <ion-content [fullscreen]="true" class="home-content">
-
-  
-  <div class="topo">
-    <div class="topo-linha">
-      <div>
-        <p class="data">{{ dataHoje }}</p>
-        <h2 class="ola">Olá, {{ auth.nome }}!</h2>
-      </div>
-      <img *ngIf="auth.foto" class="home-avatar" [src]="auth.foto" alt="Minha foto de perfil" routerLink="/tabs/tab5" />
-      <button *ngIf="!auth.foto" class="home-avatar home-iniciais" routerLink="/tabs/tab5" aria-label="Abrir meu perfil">{{ iniciais }}</button>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><strong>{{ items.length }}</strong><span>Peças</span></div>
-      <div class="stat"><strong>0</strong><span>Looks</span></div>
-      <div class="stat"><strong>{{ favoritos.length }}</strong><span>Favoritos</span></div>
-    </div>
-  </div>
-
-  <div class="corpo">
-
-
-    <div class="acoes-rapidas">
-      <button class="acao" (click)="addItem()">
-        <ion-icon name="add-outline"></ion-icon>
-        <span>Adicionar peça</span>
-      </button>
-      <button class="acao" (click)="irPara('/tabs/tab3')">
-        <ion-icon name="sparkles-outline"></ion-icon>
-        <span>Gerar look</span>
-      </button>
-      <button class="acao" (click)="irPara('/calendario')">
-        <ion-icon name="calendar-outline"></ion-icon>
-        <span>Calendário</span>
-      </button>
-    </div>
-
-    
-
-
-    <p class="titulo-secao">Categorias</p>
-    <div class="categorias">
-      <button class="categoria" *ngFor="let cat of categorias" (click)="irPara('/tabs/tab3')">
-        <ion-icon [name]="cat.icone"></ion-icon>
-        <span>{{ cat.nome }}</span>
-      </button>
-    </div>
-
-    
-    <button class="aviso-sem-uso" routerLink="/pecas-sem-uso">
-  <span class="emoji">⏰</span>
-  <div class="aviso-texto">
-    <strong>Veja suas peças pouco utilizadas</strong>
-    <small>Toque para criar looks com elas</small>
-  </div>
-  <ion-icon name="chevron-forward-outline"></ion-icon>
-</button>
-
-
-    <button class="btn-chat" (click)="chatOverlay.abrir()">
-      <ion-icon name="chatbubble-outline"></ion-icon>
-      Converse com o assistente de estilo
-    </button>
-
-  </div>
+  <main class="home-shell">
+    <header class="topo"><div class="topo-linha"><div><p class="marca">OURFIT <span>✦</span></p><p class="data">{{dataHoje}}</p><h1 class="ola">Olá, {{auth.nome || 'bem-vindo'}}!</h1></div><button class="perfil" routerLink="/tabs/tab5" aria-label="Abrir meu perfil"><img *ngIf="auth.foto" [src]="auth.foto" alt=""/><span *ngIf="!auth.foto">{{iniciais}}</span></button></div>
+    <p class="subtitulo">Seu estilo, suas escolhas.</p><div class="stats"><button class="stat" (click)="irPara('/tabs/tab3')"><strong>{{items.length}}</strong><span>Peças</span></button><div class="stat"><strong>{{pastas.length}}</strong><span>Coleções</span></div><button class="stat" (click)="irPara('/tabs/tab5')"><strong>{{favoritos.length}}</strong><span>Favoritos</span></button></div></header>
+    <div class="corpo"><section class="studio"><div class="studio-texto"><span class="eyebrow">✦ OURFIT IA</span><h2>O que vestir hoje?</h2><p>Crie combinações e imagens pelo chat de IA.</p><button class="studio-btn" routerLink="/chat">Criar look com IA <ion-icon name="chevron-forward-outline"></ion-icon></button></div><div class="studio-arte" aria-hidden="true"><div><ion-icon name="shirt-outline"></ion-icon></div><div><ion-icon name="layers-outline"></ion-icon></div><span>✦</span></div></section>
+    <div class="secao-cab"><h2>Seu dia, mais fácil</h2></div><div class="acoes-rapidas"><button class="acao" (click)="addItem()"><ion-icon name="add-outline"></ion-icon><span>Adicionar peça</span></button><button class="acao" routerLink="/tabs/tab3"><ion-icon name="shirt-outline"></ion-icon><span>Guarda-roupa</span></button><button class="acao" routerLink="/calendario"><ion-icon name="calendar-outline"></ion-icon><span>Calendário</span></button></div>
+    <div class="secao-cab"><h2>Suas últimas peças</h2><button routerLink="/tabs/tab3">Ver todas</button></div><div class="ultimas" *ngIf="items.length; else vazio"><button class="mini-peca" *ngFor="let item of items | slice:0:4" (click)="editItem(item)"><img *ngIf="item.imageUrl" [src]="item.imageUrl" [alt]="item.name"/><div class="sem-foto" *ngIf="!item.imageUrl"><ion-icon name="shirt-outline"></ion-icon></div><strong>{{item.name}}</strong><small>{{item.category || 'Minha peça'}}</small></button></div><ng-template #vazio><div class="vazio"><p>Seu guarda-roupa ainda está vazio.</p><button (click)="addItem()">Cadastrar primeira peça</button></div></ng-template>
+    <div class="secao-cab"><h2>Moda com propósito</h2></div><button class="atalho" routerLink="/doacoes"><span class="atalho-icon">♻</span><span><strong>Encontre brechós</strong><small>Encontre lojas de segunda mão no Google Maps.</small></span><ion-icon name="chevron-forward-outline"></ion-icon></button><button class="atalho" routerLink="/pecas-sem-uso"><span class="atalho-icon">◷</span><span><strong>Redescubra suas peças</strong><small>Veja as roupas pouco utilizadas.</small></span><ion-icon name="chevron-forward-outline"></ion-icon></button><button class="atalho" (click)="chatOverlay.abrir()"><span class="atalho-icon"><ion-icon name="chatbubble-outline"></ion-icon></span><span><strong>Assistente de estilo</strong><small>Converse com a IA do Ourfit.</small></span><ion-icon name="chevron-forward-outline"></ion-icon></button></div>
+  </main>
 </ion-content>

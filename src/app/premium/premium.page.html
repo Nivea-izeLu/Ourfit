@@ -1,39 +1,36 @@
 <ion-content [fullscreen]="true" class="premium-content">
-  <div class="topo">
-    <button class="circulo" (click)="voltar()">
-      <ion-icon name="arrow-back"></ion-icon>
-    </button>
-    <span class="titulo">OurFit Premium</span>
-  </div>
-
-  <div class="card-plano">
-    <ion-icon name="star" class="estrela"></ion-icon>
-    <h1>OurFit</h1>
-    <div class="preco">
-      <span class="reais">R$</span>
-      <span class="valor">14,90</span>
-      <span class="mes">/mês</span>
-    </div>
-  </div>
-
-  <div class="tabela">
-    <div class="linha cabecalho">
-      <span class="col-nome">Recurso</span>
-      <span class="col-free">Gratuito</span>
-      <span class="col-pro">Pro</span>
-    </div>
-    <div class="linha" *ngFor="let r of recursos">
-      <span class="col-nome">{{ r.nome }}</span>
-      <span class="col-free">
-        <ion-icon *ngIf="r.gratuito" name="checkmark"></ion-icon>
-        <span *ngIf="!r.gratuito" class="traco">—</span>
-      </span>
-      <span class="col-pro">
-        <ion-icon name="checkmark"></ion-icon>
-      </span>
-    </div>
-  </div>
-
-  <button class="assinar" (click)="assinar()">Assinar Premium</button>
-
+  <main class="premium-shell">
+    <header class="topo">
+      <button class="circulo" (click)="voltar()" aria-label="Voltar"><ion-icon name="arrow-back"></ion-icon></button>
+      <span>OURFIT <strong>✦</strong></span>
+    </header>
+    <section class="hero">
+      <div class="eyebrow"><ion-icon name="star"></ion-icon> OURFIT PREMIUM</div>
+      <h1>Seu estilo.<br>Mais possibilidades.</h1>
+      <p>Uma experiência pensada para quem ama explorar a moda.</p>
+      <div class="orbit" aria-hidden="true">✧</div>
+    </section>
+    <section class="card-plano">
+      <div class="plan-label">PLANO MENSAL <span>Proposta</span></div>
+      <div class="preco"><span>R$</span><strong>14,90</strong><span>/mês</span></div>
+      <p>Conheça os benefícios previstos para o Premium.</p>
+    </section>
+    <section class="beneficios">
+      <h2>Compare os planos</h2>
+      <p>O que já existe e o que está previsto.</p>
+      <div class="tabela">
+        <div class="linha cabecalho"><span>Recurso</span><span>Gratuito</span><span>Premium*</span></div>
+        <div class="linha" *ngFor="let r of recursos">
+          <span>{{ r.nome }}</span>
+          <span><ion-icon *ngIf="r.gratuito" name="checkmark" aria-label="Incluído"></ion-icon><span *ngIf="!r.gratuito">—</span></span>
+          <span><ion-icon *ngIf="r.pro" name="checkmark" aria-label="Previsto"></ion-icon></span>
+        </div>
+      </div>
+      <p class="nota">* Benefícios Premium planejados. Os limites atuais das APIs continuam válidos.</p>
+    </section>
+    <section class="cta">
+      <button class="assinar" disabled>Assinatura em breve <span>✦</span></button>
+      <p>Pagamento ainda indisponível. Nenhuma cobrança será realizada.</p>
+    </section>
+  </main>
 </ion-content>

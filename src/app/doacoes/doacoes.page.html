@@ -11,30 +11,26 @@
       <p>Doe, venda ou reaproveite suas peças. Cada ação conta para um planeta mais sustentável.</p>
     </div>
 
-    <div class="busca">
-      <ion-icon name="search-outline"></ion-icon>
-      <input [(ngModel)]="busca" placeholder="Buscar ONGs, brechós, pontos de coleta..." />
-    </div>
-
-    <div class="chips">
-      <button class="chip" *ngFor="let f of filtros" [class.ativo]="filtro === f" (click)="filtro = f">{{ f }}</button>
-    </div>
-
-    <div class="vazio" *ngIf="filtrados.length === 0">
-      <ion-icon name="search-outline"></ion-icon>
-      <strong>Nenhum resultado</strong>
-      <p>Tente outra busca.</p>
-    </div>
-
-    <div class="local" *ngFor="let l of filtrados">
-      <div class="local-icone"><ion-icon [name]="l.icone"></ion-icon></div>
-      <div class="local-info">
-        <strong>{{ l.nome }}</strong>
-        <span class="tipo">{{ l.tipo }}</span>
-        <p><ion-icon name="location-outline"></ion-icon> {{ l.end }}</p>
-        <p><ion-icon name="time-outline"></ion-icon> {{ l.horario }}</p>
-      </div>
-    </div>
+    <section class="busca-card">
+      <h3 class="busca-titulo">Encontre brechós</h3>
+      <p class="intro-busca">Informe um CEP para descobrir lojas de segunda mão na região.</p>
+      <form (ngSubmit)="buscarBrechos()" class="cep-form">
+        <label for="cep">CEP</label>
+        <div class="busca"><ion-icon name="location-outline"></ion-icon><input id="cep" name="cep" [ngModel]="cep" (ngModelChange)="formatarCep($event)" placeholder="00000-000" inputmode="numeric" maxlength="9" [disabled]="carregando" /></div>
+        <button type="submit" class="verde" [disabled]="carregando">{{carregando?'Buscando brechós…':'Buscar brechós'}}</button>
+      </form>
+      <p class="map-nota">Até 10 km da região do CEP informado.</p>
+    </section>
+    <div *ngIf="carregando" class="estado-busca" role="status"><span class="busca-spinner"></span><strong>Procurando na região</strong><p>Consultando endereços e lojas. A busca pode levar alguns segundos.</p></div>
+    <div *ngIf="erro" class="estado-busca" role="alert"><strong>Não foi possível concluir a busca</strong><p>{{erro}}</p><button class="botao-secundario" (click)="buscarBrechos()">Tentar novamente</button></div>
+    <section *ngIf="pesquisou" class="resultados">
+      <div class="resultado-cab"><small>REGIÃO PESQUISADA</small><h3>{{localidade}}</h3><p *ngIf="!parcial">{{locais.length}} {{locais.length === 1 ? 'brechó encontrado' : 'brechós encontrados'}}</p></div>
+      <div class="map-shell" *ngIf="center"><div #mapaBrechos class="mapa-brechos" aria-label="Mapa dos brechós encontrados"></div><div class="map-legenda"><span><i class="azul"></i> Região do CEP</span><span *ngIf="locais.length"><i class="verde-pin"></i> Brechós</span></div></div>
+      <div *ngIf="parcial" class="estado-busca" role="alert"><strong>Busca de lojas indisponível</strong><p>Localizamos o CEP, mas os serviços de busca não responderam. Isso não significa que não existam brechós na região.</p><button class="botao-secundario" (click)="buscarBrechos()">Tentar novamente</button></div>
+      <div class="estado-busca" *ngIf="!locais.length && !parcial"><ion-icon name="search-outline"></ion-icon><strong>Nenhum brechó cadastrado encontrado</strong><p>Experimente um CEP de outra região. Os dados podem estar incompletos.</p></div>
+      <div *ngIf="locais.length" class="lista-brechos"><h3>Mais próximos</h3><div class="local" *ngFor="let l of locais; let i=index" [class.local-ativo]="selecionado === l.id" ><button type="button" class="local-select" (click)="destacar(l)"><span class="numero-pin">{{i+1}}</span><span class="local-info"><strong>{{l.nome}}</strong><span class="endereco-local">{{l.end}}</span><span class="distancia-local">{{l.distancia | number:'1.1-1'}} km · linha reta</span></span></button><a class="map-pin-link" [href]="googleMapsUrl(l)" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Abrir ' + l.nome + ' no Google Maps'" title="Abrir no Google Maps"><ion-icon name="location-outline" class="ver-pin"></ion-icon></a></div></div>
+      <p class="map-nota">Dados do OpenStreetMap. Toque em um brechó para localizá-lo no mapa ou no ícone verde para abrir no Google Maps. Confirme o endereço e o horário antes de visitar.</p>
+    </section>
 
     <button class="verde" (click)="modo = 'selecionar'">Escolher peça(s) para doação</button>
   </div>

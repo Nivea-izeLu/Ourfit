@@ -4,10 +4,10 @@
       <ion-icon name="arrow-back-outline"></ion-icon>
     </button>
     <h2>Personalização</h2>
-    <span class="pro">PRO</span>
+    
   </div>
 
-  <div class="corpo">
+  <div class="corpo" (click)="salvo = false">
     <div class="preview">
       <div
         class="preview-topo"
@@ -49,6 +49,8 @@
       <ion-icon *ngIf="fonteSel === f" name="checkmark-outline"></ion-icon>
     </button>
 
-    <button class="restaurar" (click)="restaurar()">Restaurar padrão</button>
+    <button class="aplicar" (click)="salvar(); $event.stopPropagation()">Aplicar tema</button>
+    <p role="status" *ngIf="salvo" class="titulo">Tema salvo neste dispositivo.</p>
+    <button class="restaurar" (click)="restaurar(); $event.stopPropagation()">Restaurar padrão</button>
   </div>
 </ion-content>
