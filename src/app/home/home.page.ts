@@ -2,7 +2,7 @@
 import { ChangeDetectorRef, Component, OnInit, OnDestroy } from "@angular/core";
 import { Subscription } from "rxjs";
 
-import { DataService, Item } from "../services/data";
+import { DataService, Item, Pasta } from "../services/data";
 import { AuthService } from "../services/auth.service";
 import { Router } from "@angular/router";
 import { ChatOverlayService } from "../services/chat-overlay.service";
@@ -33,6 +33,8 @@ import {
 export class HomePage implements OnInit, OnDestroy {
   items: Item[] = [];
   favoritos: string[] = [];
+  pastas:Pasta[]=[];
+  private pastasSub?:Subscription;
 
   private authSub?: Subscription;
   private itemsSub?: Subscription;
@@ -87,6 +89,7 @@ export class HomePage implements OnInit, OnDestroy {
       footstepsOutline,
       diamondOutline,
       trashOutline,
+      layersOutline,
     });
   }
 
@@ -109,15 +112,17 @@ export class HomePage implements OnInit, OnDestroy {
     // Encerra as consultas anteriores
     this.itemsSub?.unsubscribe();
     this.favSub?.unsubscribe();
+    this.pastasSub?.unsubscribe();
 
     // Limpa os dados da conta anterior
     this.items = [];
-    this.favoritos = [];this.cdr.markForCheck();
+    this.favoritos = [];this.pastas=[];this.cdr.markForCheck();
 
     const uid = this.auth.usuario?.uid;
 
     if (!uid) return;
 
+    this.pastasSub=this.dataService.getFolders().subscribe({next:pastas=>{if(this.auth.usuario?.uid===uid){this.pastas=[...pastas];this.cdr.markForCheck();}},error:e=>console.error("Coleções:",e)});
     // Carrega somente as peças da conta atual
     this.itemsSub = this.dataService.getItems().subscribe({
       next: res => {
@@ -143,6 +148,7 @@ export class HomePage implements OnInit, OnDestroy {
     this.authSub?.unsubscribe();
     this.itemsSub?.unsubscribe();
     this.favSub?.unsubscribe();
+    this.pastasSub?.unsubscribe();
   }
 
   irPara(rota: string) {

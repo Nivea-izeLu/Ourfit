@@ -3,14 +3,15 @@
 <button class="circulo" type="button" (click)="mudarMes(-1)" aria-label="Mês anterior"><ion-icon name="chevron-back"></ion-icon></button>
 <h1 style="text-transform:capitalize">{{tituloMes}}</h1>
 <button class="circulo" type="button" (click)="mudarMes(1)" aria-label="Próximo mês"><ion-icon name="chevron-forward"></ion-icon></button>
-<button class="circulo" type="button" (click)="novoEvento()" aria-label="Novo compromisso"><ion-icon name="add"></ion-icon></button>
+<button class="circulo" type="button" (click)="abrirEditor()" aria-label="Novo compromisso"><ion-icon name="add"></ion-icon></button>
 </div></ion-header>
 <ion-content><div class="card calendario"><div class="semana"><span *ngFor="let d of semana">{{d}}</span></div>
 <div class="dias"><button type="button" *ngFor="let dia of dias" [disabled]="!dia" (click)="escolher(dia)" [class.selecionado]="dia && diaIso(dia)===selecionado" [class.evento]="dia && temEvento(dia)" [attr.aria-label]="dia ? 'Selecionar dia '+dia : 'Sem dia'">{{dia}}</button></div></div>
 <p *ngIf="erro" role="alert" style="color:#f9a8d4;margin-top:16px">{{erro}}</p>
+<section class="card compromisso editor" *ngIf="editando"><h2>Novo compromisso ou look</h2><label>Nome<input [(ngModel)]="titulo" placeholder="Ex.: passeio"></label><label>Horário<input type="time" [(ngModel)]="horario"></label><h3>Escolha peças do guarda-roupa</h3><p *ngIf="!roupas.length">Nenhuma peça disponível. Cadastre roupas primeiro.</p><div class="roupas-grade"><button type="button" *ngFor="let r of roupas" [class.marcada]="r.id && escolhidas.includes(r.id)" [attr.aria-pressed]="r.id && escolhidas.includes(r.id)" (click)="r.id && alternar(r.id)"><img *ngIf="r.imageUrl" [src]="r.imageUrl" [alt]="r.name"><span>{{r.name}}</span></button></div><div class="botoes"><button class="btn editar" (click)="editando=false" [disabled]="salvando">Cancelar</button><button class="btn principal" (click)="salvar()" [disabled]="salvando">{{salvando?'Salvando...':'Salvar'}}</button></div></section>
 <div class="card compromisso"><h2 style="color:var(--texto);font-size:16px;margin:0 0 14px">Compromissos de {{selecionado}}</h2>
 <p *ngIf="!eventosDia.length" style="color:var(--suave)">Nenhum compromisso. Use o botão + para adicionar.</p>
 <div *ngFor="let e of eventosDia" style="margin:12px 0;padding:12px;border:1px solid var(--borda);border-radius:12px">
 <div class="linha"><span class="bolinha"></span><strong style="color:var(--texto)">{{e.title}}</strong><span class="hora" style="color:var(--suave)">{{e.time}}</span></div>
-<div class="botoes" style="margin-top:12px"><button type="button" class="btn excluir" (click)="excluir(e)">Excluir</button></div></div></div>
+<div class="roupas-grade" *ngIf="e.roupas?.length"><div *ngFor="let r of e.roupas"><img *ngIf="r.imageUrl" [src]="r.imageUrl" [alt]="r.name"><span>{{r.name}}</span></div></div><div class="botoes" style="margin-top:12px"><button type="button" class="btn excluir" (click)="excluir(e)">Excluir</button></div></div></div>
 </ion-content>

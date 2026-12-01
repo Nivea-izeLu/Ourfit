@@ -1,3 +1,5 @@
+import { ChatOverlayService } from '../services/chat-overlay.service';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription, Subject, debounceTime, distinctUntilChanged, finalize, timeout } from 'rxjs';
 import { addIcons } from 'ionicons';
@@ -13,20 +15,23 @@ export class Tab4Page implements OnInit, OnDestroy {
   curtidas:string[]=[];pastas:Pasta[]=[];
   pesquisando=false;erroBusca='';erroSalvar='';salvando=false;
   pastaEscolhida='';novaPastaNome='';mostrarPastas=false;
+  private refSub?:Subscription;
+  private retornoChat: string|null = null;
+  private origemChat = "/tabs/tab4";
   private pesquisaSub?:Subscription;private favSub?:Subscription;private folderSub?:Subscription;private authSub?:Subscription;
   private input$=new Subject<string>();private inputSub?:Subscription;
   private uid:string|null=null;
   private pesquisaId=0;
   private ultimaBusca = '';
   private pendentes = new Map<string, boolean>();
-  constructor(private pexels:PexelsService,private data:DataService,private auth:AuthService, private cdr: ChangeDetectorRef){addIcons({closeOutline,heart,heartOutline,sparklesOutline,searchOutline,folderOutline});}
+  constructor(private chat:ChatOverlayService,private route:ActivatedRoute,private router:Router,private pexels:PexelsService,private data:DataService,private auth:AuthService, private cdr: ChangeDetectorRef){addIcons({closeOutline,heart,heartOutline,sparklesOutline,searchOutline,folderOutline});}
   ngOnInit(){
     this.inputSub=this.input$.pipe(debounceTime(500),distinctUntilChanged()).subscribe(()=>this.pesquisar());
     this.authSub=this.auth.usuario$.subscribe(u=>{if(u?.uid===this.uid)return;this.uid=u?.uid||null;this.assinar();});
   }
-  ionViewWillEnter(){if (!this.favSub && this.auth.usuario?.uid) this.assinar();}
-  ionViewWillLeave(){this.pesquisaSub?.unsubscribe();}
-  ngOnDestroy(){this.inputSub?.unsubscribe();this.authSub?.unsubscribe();this.favSub?.unsubscribe();this.folderSub?.unsubscribe();this.pesquisaSub?.unsubscribe();}
+  ionViewWillEnter(){if (!this.favSub && this.auth.usuario?.uid) this.assinar();this.refSub?.unsubscribe();this.refSub=this.route.queryParamMap.subscribe(q=>{const foto=q.get('foto');if(!foto||!/^https:\/\/images\.pexels\.com\//i.test(foto))return;this.retornoChat=q.get('retornoChat');const origem=q.get('origem');this.origemChat=origem && /^\/tabs\/(home|tab[1-5])(?:[?#]|$)/.test(origem)?origem:'/tabs/tab4';this.busca=q.get('busca')||'Inspiração Pexels';this.ultimaBusca='';this.abrir(foto);this.pesquisar();void this.router.navigate([],{relativeTo:this.route,queryParams:{foto:null,busca:null,retornoChat:null,origem:null},queryParamsHandling:'merge',replaceUrl:true});this.cdr.markForCheck();});}
+  ionViewWillLeave(){this.retornoChat=null;this.aberta=null;this.refSub?.unsubscribe();this.pesquisaSub?.unsubscribe();}
+  ngOnDestroy(){this.refSub?.unsubscribe();this.inputSub?.unsubscribe();this.authSub?.unsubscribe();this.favSub?.unsubscribe();this.folderSub?.unsubscribe();this.pesquisaSub?.unsubscribe();}
   private assinar(){
     this.favSub?.unsubscribe();this.folderSub?.unsubscribe();this.curtidas=[];this.pastas=[];
     const uid=this.auth.usuario?.uid;if(!uid)return;
@@ -63,7 +68,7 @@ export class Tab4Page implements OnInit, OnDestroy {
     });
   }
   abrir(url:string){this.aberta=url;this.erroSalvar='';this.mostrarPastas=false;this.pastaEscolhida='';}
-  fechar(){this.aberta=null;this.mostrarPastas=false;}
+  async fechar(){this.aberta=null;this.mostrarPastas=false;const retorno=this.retornoChat;this.retornoChat=null;if(retorno==='pagina'){await this.router.navigateByUrl('/chat');}else if(retorno==='overlay'){if(this.router.url.split('?')[0]!==this.origemChat.split('?')[0]){await this.router.navigateByUrl(this.origemChat);}this.chat.abrir();}this.cdr.markForCheck();}
   curtida(url:string){return this.curtidas.includes(url);}
   async alternarCurtida(url: string) {
     if (this.pendentes.has(url)) return;

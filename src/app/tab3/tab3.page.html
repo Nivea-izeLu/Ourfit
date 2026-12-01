@@ -6,6 +6,6 @@
     <p class="muted" *ngIf="carregando">Carregando peças...</p><p class="erro" role="alert" *ngIf="erro">{{erro}}</p>
     <div class="grade"><button class="peca" *ngFor="let p of pecasFiltradas()" (click)="abrirPeca(p)" [attr.aria-label]="'Abrir '+p.name"><img *ngIf="p.imageUrl" [src]="p.imageUrl" [alt]="p.name"/><span class="sem-foto" *ngIf="!p.imageUrl">✦</span><div class="peca-info"><strong>{{p.name}}</strong><small>{{p.category|| (p.source==='pexels'?'Pexels':'Minha peça')}}</small></div></button></div>
     <div class="vazio" *ngIf="!carregando&&!erro&&!pecasFiltradas().length"><strong>{{busca||filtro!=='Tudo'?'Nenhuma peça encontrada':'Seu guarda-roupa está vazio'}}</strong><p>Adicione uma peça ou salve inspirações na aba Explore.</p></div>
-    <div class="looks-info"><h3>Looks montados</h3><p>Seus looks aparecerão aqui quando você criar combinações.</p></div>
+    <div class="looks-info"><h3>Looks com IA</h3><p>Peça uma combinação com fotos de referência ao assistente.</p><button class="gerar-look" (click)="gerarLook()">✦ Criar look com IA</button></div>
   </main>
 </ion-content>

@@ -17,11 +17,11 @@ interface Recurso {
 })
 export class PremiumPage {
   recursos: Recurso[] = [
-    { nome: 'Armazenamento ilimitado', gratuito: false, pro: true },
-    { nome: 'IA ilimitada para looks', gratuito: false, pro: true },
-    { nome: 'Personalização de tema', gratuito: false, pro: true },
-    { nome: 'Cadastro de peças (50)', gratuito: true, pro: true },
-    { nome: 'Geração de looks (5/mês)', gratuito: true, pro: true },
+    { nome: 'Guarda-roupa digital', gratuito: true, pro: true },
+    { nome: 'Assistente de looks', gratuito: true, pro: true },
+    { nome: 'Personalização de tema', gratuito: true, pro: true },
+    { nome: 'Armazenamento ampliado', gratuito: false, pro: true },
+    { nome: 'Limites de IA ampliados', gratuito: false, pro: true },
   ];
 
   constructor(private location: Location) {

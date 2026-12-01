@@ -302,3 +302,10 @@
     font-size: 14px;
   }
 }
+
+
+
+
+.local-select { display:flex; align-items:center; gap:12px; flex:1; min-width:0; padding:0; border:0; background:transparent; color:inherit; text-align:left; font:inherit; cursor:pointer; }
+.map-pin-link { display:flex; align-items:center; justify-content:center; flex:0 0 36px; min-height:44px; align-self:center; color:#10b981; text-decoration:none; font-size:20px; }
+.map-pin-link:focus-visible, .local-select:focus-visible { outline:2px solid #10b981; outline-offset:2px; }
