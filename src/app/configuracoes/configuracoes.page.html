@@ -77,7 +77,6 @@
         >
         <ion-icon name="chevron-forward-outline"></ion-icon>
       </button>
-
     </div>
 
     <p class="secao">Suporte</p>
@@ -89,7 +88,7 @@
         >
         <ion-icon name="chevron-forward-outline"></ion-icon>
       </button>
-      <button class="linha topo-borda" (click)="emBreve()">
+      <button class="linha topo-borda" (click)="verTermos()">
         <span class="rotulo"
           ><ion-icon name="document-text-outline"></ion-icon> Termos de
           uso</span
@@ -108,16 +107,37 @@
     <div class="ok" *ngIf="salvo">Dados atualizados!</div>
 
     <label>Foto de perfil</label>
-    <div style="display:flex;align-items:center;gap:12px;margin:12px 0">
-      <img *ngIf="auth.foto" [src]="auth.foto" alt="Sua foto" style="width:72px;height:72px;border-radius:50%;object-fit:cover" />
-      <label style="cursor:pointer">Escolher foto
-        <input type="file" accept="image/*" (change)="selecionarFoto($event)" style="display:block;max-width:220px" />
+    <div style="display: flex; align-items: center; gap: 12px; margin: 12px 0">
+      <img
+        *ngIf="auth.foto"
+        [src]="auth.foto"
+        alt="Sua foto"
+        style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover"
+      />
+      <label style="cursor: pointer"
+        >Escolher foto
+        <input
+          type="file"
+          accept="image/*"
+          (change)="selecionarFoto($event)"
+          style="display: block; max-width: 220px"
+        />
       </label>
     </div>
-    <button *ngIf="auth.foto && !enviandoFoto" type="button" (click)="removerFoto()" class="remover-foto">Remover foto do perfil</button>
-    <small *ngIf="fotoErro" style="color:#d44">{{ fotoErro }}</small>
+    <button
+      *ngIf="auth.foto && !enviandoFoto"
+      type="button"
+      (click)="removerFoto()"
+      class="remover-foto"
+    >
+      Remover foto do perfil
+    </button>
+    <small *ngIf="fotoErro" style="color: #d44">{{ fotoErro }}</small>
     <small *ngIf="enviandoFoto">Enviando foto ao Cloudinary...</small>
-    <small *ngIf="!enviandoFoto">Sua foto fica vinculada à conta Firebase.</small>
+    <small *ngIf="!enviandoFoto"
+      >Sua foto fica vinculada à conta Firebase.</small
+    >
+
     <label>Nome completo</label>
     <input class="campo" [(ngModel)]="form.nome" />
 
@@ -155,7 +175,7 @@
     <button class="salvar" (click)="salvar()">Salvar alterações</button>
   </div>
 
-  <!-- aqui eh confirmar saida -->
+  <!-- confirmar saida -->
   <div class="overlay" *ngIf="confirmandoSaida">
     <div class="sheet">
       <strong>Sair da conta?</strong>
@@ -165,6 +185,37 @@
           Cancelar
         </button>
         <button class="perigo" (click)="sair()">Sair</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- termos de uso -->
+  <div
+    class="termos-overlay"
+    *ngIf="termosAberto"
+    (click)="termosAberto = false"
+  >
+    <div class="termos-caixa" (click)="$event.stopPropagation()">
+      <div class="termos-titulo">Termos de Uso</div>
+      <div class="termos-texto">
+        <p>
+          O Ourfit é um aplicativo desenvolvido para facilitar a organização de
+          roupas por meio de um guarda-roupa digital, oferecendo sugestões de
+          combinações e recursos de acessibilidade.
+        </p>
+        <p>
+          Ao utilizar a plataforma, o usuário concorda em fornecer informações
+          verdadeiras, respeitar as regras de utilização e não compartilhar
+          conteúdos inadequados ou que violem direitos de terceiros.
+        </p>
+        <p>
+          O aplicativo poderá receber atualizações e passar por manutenções. Seu
+          nome, identidade visual e elementos originais são protegidos por
+          direitos autorais.
+        </p>
+      </div>
+      <div class="termos-rodape">
+        <button type="button" (click)="termosAberto = false">Fechar</button>
       </div>
     </div>
   </div>
